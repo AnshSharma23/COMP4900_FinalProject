@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ce4cwccwffpcb"]
+
+[ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://player.tscn" id="1_1oj5k"]
+[ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
+
+[node name="Node2D" type="Node2D" unique_id=1791373978]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=906299430]
+modulate = Color(0.5764706, 0.41568628, 0.41568628, 1)
+position = Vector2(575.75, 316.25)
+scale = Vector2(1152.5, 633.5)
+texture = SubResource("CanvasTexture_ihbon")
+
+[node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
+position = Vector2(568, 249)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
+
+[node name="UserInterface" parent="Player" unique_id=459023877 instance=ExtResource("2_yx7mw")]
+position = Vector2(-575, -326)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dahod5fjl48ut"]
+
+[node name="UserInterface" type="Node2D" unique_id=459023877]
+
+[node name="Orders" type="TextEdit" parent="." unique_id=667924744]
+offset_right = 197.0
+offset_bottom = 47.0
+text = "Orders!"
+
+[node name="Day" type="TextEdit" parent="." unique_id=2035879171]
+offset_left = 1013.0
+offset_top = 3.0
+offset_right = 1149.0
+offset_bottom = 50.0
+text = "Day/Time info"
