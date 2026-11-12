@@ -1,15 +1,29 @@
 [gd_scene format=3 uid="uid://dahod5fjl48ut"]
 
-[node name="UserInterface" type="Node2D" unique_id=459023877]
+[ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://user_interface.gd" id="1_kxhmu"]
 
-[node name="Orders" type="TextEdit" parent="." unique_id=667924744]
+[node name="UserInterface" type="Node2D" unique_id=459023877]
+script = ExtResource("1_kxhmu")
+
+[node name="OrderInformation" type="CanvasLayer" parent="." unique_id=1204048602]
+
+[node name="Orders" type="TextEdit" parent="OrderInformation" unique_id=667924744]
 offset_right = 197.0
 offset_bottom = 47.0
 text = "Orders!"
 
-[node name="Day" type="TextEdit" parent="." unique_id=2035879171]
-offset_left = 1013.0
-offset_top = 3.0
-offset_right = 1149.0
-offset_bottom = 50.0
+[node name="Stats" type="CanvasLayer" parent="." unique_id=1240775639]
+
+[node name="LevelTime" type="TextEdit" parent="Stats" unique_id=2035879171]
+offset_left = 1016.0
+offset_top = 39.0
+offset_right = 1152.0
+offset_bottom = 86.0
 text = "Day/Time info"
+
+[node name="MoneyEarned" type="TextEdit" parent="Stats" unique_id=1868786603]
+offset_left = 938.0
+offset_top = -3.0
+offset_right = 1154.0
+offset_bottom = 44.0
+text = "Money"

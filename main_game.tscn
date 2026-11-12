@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://ce4cwccwffpcb"]
 
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://player.tscn" id="1_1oj5k"]
+[ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
+script = ExtResource("1_ykeeq")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
 modulate = Color(0.5764706, 0.41568628, 0.41568628, 1)
