@@ -5,6 +5,8 @@ var move_down;
 var move_left;
 var move_right;
 
+var hand_cleanliness = 1;
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	move_up = false;
@@ -39,8 +41,8 @@ func _input(event):
 		move_right = true;
 	if event.is_action_released("move_right"):
 		move_right = false;
-	
 
+#CHECKS WHICH WAY THE PLAYER IS MOVING BASED ON INPUT
 func movement_controller():
 	if move_up:
 		position.y -= 1.0
