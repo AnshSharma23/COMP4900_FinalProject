@@ -4,9 +4,14 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sh265"]
 
-[node name="Player" type="Node2D" unique_id=1811233065]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1902941362]
 script = ExtResource("1_4flbx")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1330436166]
 scale = Vector2(20, 20)
 texture = SubResource("CanvasTexture_sh265")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
+shape = SubResource("RectangleShape2D_dkp6t")

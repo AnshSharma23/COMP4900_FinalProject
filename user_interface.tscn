@@ -2,28 +2,51 @@
 
 [ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://user_interface.gd" id="1_kxhmu"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_ykeeq"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_6bm6p"]
+font_size = 24
+
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_kxhmu")
 
 [node name="OrderInformation" type="CanvasLayer" parent="." unique_id=1204048602]
 
-[node name="Orders" type="TextEdit" parent="OrderInformation" unique_id=667924744]
-offset_right = 197.0
-offset_bottom = 47.0
+[node name="Orders" type="Label" parent="OrderInformation" unique_id=314165097]
+offset_left = -1.0
+offset_right = 216.0
+offset_bottom = 55.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 10)
 text = "Orders!"
+label_settings = SubResource("LabelSettings_dugkq")
 
 [node name="Stats" type="CanvasLayer" parent="." unique_id=1240775639]
 
-[node name="LevelTime" type="TextEdit" parent="Stats" unique_id=2035879171]
-offset_left = 1016.0
-offset_top = 39.0
-offset_right = 1152.0
-offset_bottom = 86.0
-text = "Day/Time info"
+[node name="StatsVBox" type="VBoxContainer" parent="Stats" unique_id=1290653785]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -257.0
+offset_bottom = 112.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 10)
 
-[node name="MoneyEarned" type="TextEdit" parent="Stats" unique_id=1868786603]
-offset_left = 938.0
-offset_top = -3.0
-offset_right = 1154.0
-offset_bottom = 44.0
+[node name="MoneyEarned" type="Label" parent="Stats/StatsVBox" unique_id=1884456938]
+layout_mode = 2
+size_flags_vertical = 3
 text = "Money"
+label_settings = SubResource("LabelSettings_ykeeq")
+horizontal_alignment = 2
+
+[node name="LevelTime" type="Label" parent="Stats/StatsVBox" unique_id=290391788]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Day/Time info"
+label_settings = SubResource("LabelSettings_6bm6p")
+horizontal_alignment = 2
