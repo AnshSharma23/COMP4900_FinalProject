@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
+[ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://collidable_block.tscn" id="4_6bm6p"]
 
 [sub_resource type="Gradient" id="Gradient_ykeeq"]
 colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
@@ -33,3 +34,10 @@ position = Vector2(640, 360)
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="Block1" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
+position = Vector2(520, 460)
+
+[node name="Block2" parent="." unique_id=1249019854 instance=ExtResource("4_6bm6p")]
+position = Vector2(800, 450)
+scale = Vector2(0.5, 2)
