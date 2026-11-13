@@ -4,21 +4,32 @@
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
 
+[sub_resource type="Gradient" id="Gradient_ykeeq"]
+colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ykeeq"]
+gradient = SubResource("Gradient_ykeeq")
+width = 8
+height = 8
+
 [sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
+diffuse_texture = SubResource("GradientTexture2D_ykeeq")
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 script = ExtResource("1_ykeeq")
 
+[node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
+
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
-modulate = Color(0.5764706, 0.41568628, 0.41568628, 1)
-position = Vector2(575.75, 316.25)
-scale = Vector2(1152.5, 633.5)
+modulate = Color(0.42394415, 0.42394415, 0.42394415, 1)
+position = Vector2(640, 360)
+scale = Vector2(160, 90)
 texture = SubResource("CanvasTexture_ihbon")
 
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
-position = Vector2(568, 249)
+position = Vector2(640, 360)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-
-[node name="UserInterface" parent="Player" unique_id=459023877 instance=ExtResource("2_yx7mw")]
-position = Vector2(-575, -326)
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

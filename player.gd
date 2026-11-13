@@ -42,7 +42,7 @@ func _input(event):
 	if event.is_action_released("move_right"):
 		move_right = false;
 
-#CHECKS WHICH WAY THE PLAYER IS MOVING BASED ON INPUT
+# CHECKS WHICH WAY THE PLAYER IS MOVING BASED ON INPUT
 func movement_controller():
 	if move_up:
 		position.y -= 1.0
