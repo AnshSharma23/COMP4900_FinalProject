@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dkiwa85n3qbtd"]
+
+[ext_resource type="Script" uid="uid://b68b1k3vtwnuc" path="res://Scripts/FriendlyChefs/FriendlyChefController.gd" id="1_radbj"]
+[ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="2_4urcr"]
+[ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="3_4urcr"]
+[ext_resource type="Script" uid="uid://21ed55rf6oe2" path="res://Scripts/FriendlyChefs/StationData.gd" id="4_jifnw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4urcr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q3gwp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4urcr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3gwp"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_radbj"]
+vertices = PackedVector2Array(191.27344, -10, 192.71094, 41, 27.570313, 41, -18.132813, -10, -20.859375, 198.92188, 31.40625, 131.85156, 347.8672, 196.07031, 347.1172, 136.84375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5), PackedInt32Array(6, 4, 5, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-28, -20, 201, -20, 203, 51, 38, 51, 41, 122, 357, 127, 358, 206, -31, 209)])
+
+[node name="FriendlyTest" type="Node2D" unique_id=375010407]
+
+[node name="FriendlyChef" type="CharacterBody2D" parent="." unique_id=542292908]
+motion_mode = 1
+script = ExtResource("1_radbj")
+speed = 150.0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="FriendlyChef" unique_id=499556626]
+avoidance_enabled = true
+radius = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FriendlyChef" unique_id=2124563818]
+shape = SubResource("RectangleShape2D_4urcr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="FriendlyChef" unique_id=254107934]
+scale = Vector2(0.17187499, 0.17187499)
+sprite_frames = SubResource("SpriteFrames_q3gwp")
+
+[node name="StationManager" type="Node2D" parent="." unique_id=1355840276 node_paths=PackedStringArray("chef")]
+unique_name_in_owner = true
+script = ExtResource("3_4urcr")
+chef = NodePath("../FriendlyChef")
+
+[node name="Station1" type="Area2D" parent="StationManager" unique_id=436117068]
+position = Vector2(309, 152)
+script = ExtResource("4_jifnw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Station1" unique_id=428163374]
+shape = SubResource("RectangleShape2D_q3gwp")
+
+[node name="Station2" type="Area2D" parent="StationManager" unique_id=1149378114]
+position = Vector2(148, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Station2" unique_id=1866012146]
+shape = SubResource("RectangleShape2D_q3gwp")
+
+[node name="NavMesh" type="Node2D" parent="." unique_id=891760191]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="NavMesh" unique_id=1522842261]
+position = Vector2(-8, -13)
+navigation_polygon = SubResource("NavigationPolygon_radbj")
+
+[connection signal="velocity_computed" from="FriendlyChef/NavigationAgent2D" to="FriendlyChef" method="_on_navigation_agent_2d_velocity_computed"]
+[connection signal="body_entered" from="StationManager/Station1" to="StationManager/Station1" method="_on_body_entered"]
+[connection signal="body_exited" from="StationManager/Station1" to="StationManager/Station1" method="_on_body_exited"]

@@ -1,0 +1,39 @@
+extends CharacterBody2D
+
+@export var speed: float
+@onready var agent: NavigationAgent2D = $NavigationAgent2D
+
+var moving = false
+
+func _ready():
+	add_to_group("chefs")
+	MoveTo(Vector2(5,-20))
+	
+func GoToStation(station: Area2D):
+	print("going to " + station.name)
+	MoveTo(station.global_position)
+	moving = true
+
+func MoveTo(target: Vector2):
+	agent.target_position = target
+
+func _physics_process(delta: float):
+	if !moving:
+		return
+		
+	if agent.is_navigation_finished():
+		velocity = Vector2.ZERO
+		move_and_slide()
+		#print("now at " + str(global_position))
+		moving = false
+		return
+	
+	var nextPos = agent.get_next_path_position()
+	var dir = global_position.direction_to(nextPos)
+	
+	velocity = dir * speed
+	move_and_slide()
+
+func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
+	velocity = safe_velocity
+	move_and_slide()
