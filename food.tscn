@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://djk72xphjwxl3"]
+
+[ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_8txok"]
+[ext_resource type="Script" uid="uid://op7t7q0rr7sl" path="res://food.gd" id="2_pohk7"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_qip4b"]
+
+[node name="Food" unique_id=1815198845 instance=ExtResource("1_8txok")]
+script = ExtResource("2_pohk7")
+item = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=530459350]
+texture = SubResource("CanvasTexture_qip4b")

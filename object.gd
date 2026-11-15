@@ -1,6 +1,8 @@
 extends Node2D
+class_name usable_object
 
 @export var contaminated = false;
+@export var movable_item = true;
 @export var clean_level = 1;
 @export var object_name = "Nothing";
 

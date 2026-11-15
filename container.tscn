@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ujv11vv0hmly"]
+
+[ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_knnee"]
+[ext_resource type="Script" uid="uid://3u1261131p1e" path="res://container.gd" id="2_wndvp"]
+
+[node name="Container" unique_id=1815198845 instance=ExtResource("1_knnee")]
+script = ExtResource("2_wndvp")
+held_food = []

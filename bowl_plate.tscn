@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bosohvmb521qk"]
+
+[ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://container.tscn" id="1_ry5ex"]
+[ext_resource type="Script" uid="uid://ba3yb1wbst00f" path="res://bowl_plate.gd" id="2_hkgb7"]
+
+[node name="BowlPlate" unique_id=1815198845 instance=ExtResource("1_ry5ex")]
+script = ExtResource("2_hkgb7")
+held_food = null
+contaminated = null
+movable_item = null
+clean_level = null
+object_name = null
