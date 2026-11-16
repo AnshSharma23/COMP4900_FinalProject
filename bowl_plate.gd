@@ -39,6 +39,11 @@ func check_BanhMi() -> bool:
 	var washed_cucumber = false
 	var cut_cucumber = false
 	
+	var washed_tomato = false
+	var cooked_tomato = false
+	
+	var cooked_pasta = false
+	
 	for f:Food in held_food:
 		if f.item == Food.Item.Tomato:
 			if f.cooked:
@@ -59,7 +64,7 @@ func check_BanhMi() -> bool:
 		if cooked_tomato && cooked_pasta && held_food.size() == 2 && meal_type == Meal.Pasta:
 			completed = true;
 			return true;
-
+	return false
 
 func check_Pasta() -> bool:
 	var cooked_tomato = false
