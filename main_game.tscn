@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://collidable_block.tscn" id="4_6bm6p"]
 [ext_resource type="PackedScene" uid="uid://dkiwa85n3qbtd" path="res://Scenes/FriendlyChefs/ChefTestScene.tscn" id="5_dugkq"]
+[ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://food.tscn" id="6_2pltu"]
 
 [sub_resource type="Gradient" id="Gradient_ykeeq"]
 colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
@@ -45,3 +46,10 @@ scale = Vector2(0.5, 2)
 
 [node name="Node2D" parent="." unique_id=375010407 instance=ExtResource("5_dugkq")]
 position = Vector2(299, 179)
+
+[node name="DaApple" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
+position = Vector2(39, 11)
+contaminated = false
+movable_item = true
+clean_level = 1
+object_name = "Nothing"
