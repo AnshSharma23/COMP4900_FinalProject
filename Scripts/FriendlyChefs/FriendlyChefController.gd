@@ -16,16 +16,14 @@ func GoToStation(station: Area2D):
 
 func MoveTo(target: Vector2):
 	agent.target_position = target
+	agent.avoidance_enabled = true
 
 func _physics_process(delta: float):
 	if !moving:
 		return
 		
 	if agent.is_navigation_finished():
-		velocity = Vector2.ZERO
-		move_and_slide()
-		#print("now at " + str(global_position))
-		moving = false
+		ArriveAtStation()
 		return
 	
 	var nextPos = agent.get_next_path_position()
@@ -37,3 +35,10 @@ func _physics_process(delta: float):
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
 	move_and_slide()
+	
+func ArriveAtStation():
+	velocity = Vector2.ZERO
+	move_and_slide()
+	print("now at " + str(global_position))
+	moving = false
+	agent.avoidance_enabled = false
