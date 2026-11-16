@@ -2,11 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://container.tscn" id="1_ry5ex"]
 [ext_resource type="Script" uid="uid://ba3yb1wbst00f" path="res://bowl_plate.gd" id="2_hkgb7"]
+[ext_resource type="Texture2D" uid="uid://dsenlf51pyhq5" path="res://assets/placeholder_bowlplate.PNG" id="3_hkgb7"]
 
 [node name="BowlPlate" unique_id=1815198845 instance=ExtResource("1_ry5ex")]
 script = ExtResource("2_hkgb7")
-held_food = null
-contaminated = null
-movable_item = null
-clean_level = null
-object_name = null
+
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(0.04330269, 0.047278035)
+texture = ExtResource("3_hkgb7")
+
+[node name="BahnMi" type="CanvasLayer" parent="ObjectSprite" index="0" unique_id=2019820412]
+
+[node name="CaesarSalad" type="CanvasLayer" parent="ObjectSprite" index="1" unique_id=337257376]
+
+[node name="Pasta" type="CanvasLayer" parent="ObjectSprite" index="2" unique_id=844170007]
+
+[node name="RuinedMeal" type="CanvasLayer" parent="ObjectSprite" index="3" unique_id=700130507]

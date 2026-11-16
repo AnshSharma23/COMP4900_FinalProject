@@ -1,7 +1,7 @@
 extends usable_object
 class_name ContainerHolder
 
-@export var held_food = [];
+@export var held_item = [];
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,15 +15,27 @@ func _process(delta: float) -> void:
 
 func add_food(f:Food):
 	#Add food to list
-	held_food.append(f);
+	held_item.append(f);
 	
 	if(f.contaminated):
 		state_contaminated(true);
 
 func clear_food():
 	#clear all the food from the list
-	held_food.clear();
+	held_item.clear();
 
+func check_contaminated():
+	for f:Food in held_item:
+		if f.salmonella:
+			$ObjectSprite/Contaminated/salmonella.visible = true
+			state_contaminated(true)
+		if f.e_coli:
+			$ObjectSprite/Contaminated/e_coli.visible = true
+			state_contaminated(true)
+
+	if !contaminated:
+		$ObjectSprite/Contaminated/salmonella.visible = false
+		$ObjectSprite/Contaminated/e_coli.visible = false
 
 func state_contaminated(state:bool):
 	contaminated = state;

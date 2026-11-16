@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://player.gd" id="1_4flbx"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sh265"]
+specular_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
 

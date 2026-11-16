@@ -20,3 +20,13 @@ func pickup() -> bool:
 
 func drop() -> bool:
 	return true;
+
+#Hides sprite and disables collision
+func ghost():
+	$CollisionShape2D.disabled = true
+	$ObjectSprite.visible = false
+
+#Shows sprite and enables collision
+func unghost():
+	$CollisionShape2D.disabled = true
+	$ObjectSprite.visible = false
