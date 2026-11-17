@@ -90,6 +90,7 @@ func check_safe_to_eat():
 #CUT value functions
 func food_cut():
 	cut = true
+	$ObjectSprite/CUT.visible = true
 
 func food_is_cut() ->bool:
 	return cut
@@ -157,92 +158,72 @@ func check_bacteria():
 
 
 func initialize_food():
+	cut = false
+	cooked = false
+	temp = FRIDGE_TEMP
+	$ObjectSprite/CUT.visible = false
+	
 	if item == Item.Chicken:
 		#washable = false;
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
-		clean_level = 0
 		salmonella = true
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Beef:
 		#washable = false;
 		cuttable = true
 		cookable = true
-		
-		cut = false;
-		cooked = false
-		clean_level = 0
+
 		e_coli = true
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Pork:
 		#washable = false
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
-		clean_level = 0
 		e_coli = true
-		temp = FRIDGE_TEMP
+
 		
 	elif item == Item.Lettuce:
 		washable = true
 		cuttable = true
 		cookable = false
 		
-		cut = false
-		cooked = false
 		clean_level = 0
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Bell_Pepper:
 		washable = true
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
 		clean_level = 0
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Carrot:
-		washable = false
+		washable = true
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
 		clean_level = 0
 		contaminated = false
-		temp = FRIDGE_TEMP;
+		
 	elif item == Item.Tomato:
 		washable = true
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
 		clean_level = 0
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Cucumber:
 		washable = true
 		cuttable = true
-		cookable = true
+		cookable = false
 		
-		cut = false
-		cooked = false
 		clean_level = 0
 		contaminated = false
-		temp = FRIDGE_TEMP
 	
 	elif item == Item.Bread:
 		washable = false
@@ -250,51 +231,36 @@ func initialize_food():
 		cookable = true
 		
 		cut = false
-		cooked = false
-		clean_level = 0
+		clean_level = 1
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Tortilla:
 		washable = false
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
-		clean_level = 0
+		clean_level = 1
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Pasta:
 		washable = false
-		cuttable = true
+		cuttable = false
 		cookable = true
 		
-		cut = false
-		cooked = false
 		clean_level = 0
-		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Cheese:
 		washable = false
 		cuttable = true
 		cookable = true
 		
-		cut = false
-		cooked = false
-		clean_level = 0
+		clean_level = 1
 		contaminated = false
-		temp = FRIDGE_TEMP
 		
 	elif item == Item.Cream:
 		washable = false
-		cuttable = true
+		cuttable = false
 		cookable = true
 		
-		cut = false
-		cooked = false
-		clean_level = 0
+		clean_level = 1
 		contaminated = false
-		temp = FRIDGE_TEMP

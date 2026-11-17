@@ -30,3 +30,20 @@ func ghost():
 func unghost():
 	$CollisionShape2D.disabled = true
 	$ObjectSprite.visible = false
+
+#Used for placing item on another item while still being visiblec
+func visual_colission_emplace():
+	scale = Vector2(0.5,0.5)
+	position = Vector2(0,0.5)
+	$CollisionShape2D.disabled = true
+
+#Used when object is not placed on another object and in the world
+func visual_colission_reset_to_world():
+	scale = Vector2(1,1)
+	$CollisionShape2D.disabled = false
+
+#Used for item is held by the player
+func visual_colission_held():
+	position = Vector2(0,-8)
+	scale = Vector2(1,1)
+	$CollisionShape2D.disabled = true

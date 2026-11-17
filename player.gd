@@ -13,10 +13,16 @@ var holding_item = false
 var item_pick_up = false
 var item_drop_off = false
 var item_place_in_bowlplate = false
+var item_place_on_cutting_board= false
+var item_take_off_cutting_board= false
+var item_place_on_stove= false
+var item_place_on_sink= false
 var item_wash = false
 var item_cut = false
 var item_cook = false
 var item_check_temperature = false
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -29,9 +35,51 @@ func _process(delta):
 
 #Handles everything for different objects
 func object_controller():
+	cuttingboard_controller()
 	bowlplate_controller()
 	placement_controller()
 
+
+func cuttingboard_controller():
+	#check for interactable objects
+	var collided = $RayCast2D.get_collider()
+
+	#PUT ON CUTTING BOARD
+	if collided is CuttingBoard:
+		var cuttingboard = collided as CuttingBoard;
+		if $heldItem.get_child_count() == 1:
+			if $heldItem.get_child(0) is Food:
+				item_place_on_cutting_board = true
+				
+				if Input.is_action_just_pressed("drop_off"):
+						var food_item = $heldItem.get_child(0) as Food
+						$heldItem.remove_child(food_item)
+
+						cuttingboard.add_food(food_item)
+						cuttingboard.add_child(food_item)
+						food_item.visual_colission_emplace()
+						
+						print(cuttingboard.held_item.get(0));
+						item_place_on_cutting_board = false
+			
+		#CUTTING AND TAKING FOOD OFF BOARD
+		elif $heldItem.get_child_count() == 0:
+			item_take_off_cutting_board = true
+			
+			if cuttingboard.held_item.size() == 1:
+				if cuttingboard.held_item.get(0) is Food:
+					var f = cuttingboard.held_item.get(0) as Food
+					if !f.food_is_cut():
+						item_cut = true
+						if Input.is_action_just_pressed("cut_food"):
+							cuttingboard.cut_food()
+					
+					if Input.is_action_just_pressed("pick_up"):
+							var food_item =  cuttingboard.remove_food() as Food
+							food_item.get_parent().remove_child(food_item)
+							$heldItem.add_child(food_item)
+							food_item.visual_colission_held()
+							item_take_off_cutting_board = false
 
 #Handles putting food into a BowlPlate (meal) 
 func bowlplate_controller():
@@ -51,7 +99,7 @@ func bowlplate_controller():
 					bowlplate.add_child(food_item)
 					food_item.ghost()
 					
-					print(bowlplate.held_item.get(0));
+					#print(bowlplate.held_item.get(0));
 					item_place_in_bowlplate = false
 
 
@@ -68,7 +116,7 @@ func placement_controller():
 				collided = collided as usable_object
 				collided.get_parent().remove_child(collided)
 				$heldItem.add_child(collided)
-				collided.position = Vector2(0,-8)
+				collided.visual_colission_held()
 				item_pick_up = false
 	
 	#DROP OFF
@@ -78,6 +126,7 @@ func placement_controller():
 			var itemToDrop = $heldItem.get_child(0) as Node2D
 			$heldItem.remove_child(itemToDrop)
 			get_tree().root.add_child(itemToDrop)
+			itemToDrop.visual_colission_reset_to_world()
 			itemToDrop.position = self.position
 			item_drop_off = false
 	

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_8txok"]
 [ext_resource type="Script" uid="uid://op7t7q0rr7sl" path="res://food.gd" id="2_pohk7"]
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="3_q6vj8"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="4_v8piq"]
 
 [node name="Food" unique_id=1815198845 instance=ExtResource("1_8txok")]
 script = ExtResource("2_pohk7")
@@ -12,3 +13,11 @@ item = 0
 texture_filter = 1
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_q6vj8")
+
+[node name="CUT" type="TextureRect" parent="ObjectSprite" index="0" unique_id=2132816205]
+modulate = Color(0, 0, 0, 1)
+offset_left = -15.714286
+offset_top = -14.285715
+offset_right = 16.285713
+offset_bottom = 17.714285
+texture = ExtResource("4_v8piq")

@@ -11,12 +11,16 @@ held_item = []
 
 [node name="Contaminated" type="CanvasLayer" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=477299464]
 
-[node name="salmonella" type="Sprite2D" parent="ObjectSprite/Contaminated" index="0" unique_id=2027055953]
-position = Vector2(-7.152556e-07, 0)
-scale = Vector2(0.62499994, 0.62499994)
+[node name="salmonella" type="TextureRect" parent="ObjectSprite/Contaminated" index="0" unique_id=1446635553]
+offset_left = -14.0
+offset_top = -15.0
+offset_right = 18.0
+offset_bottom = 17.0
 texture = ExtResource("3_vcj71")
 
-[node name="e_coli" type="Sprite2D" parent="ObjectSprite/Contaminated" index="1" unique_id=1114124254]
-position = Vector2(9.536743e-07, 7.1525574e-07)
-scale = Vector2(0.625, 0.625)
+[node name="e_coli" type="TextureRect" parent="ObjectSprite/Contaminated" index="1" unique_id=1271050077]
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 17.0
+offset_bottom = 17.0
 texture = ExtResource("4_wl8kg")

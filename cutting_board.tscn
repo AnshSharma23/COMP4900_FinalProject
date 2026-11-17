@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://jw8wcgi6krha"]
+
+[ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://container.tscn" id="1_n7bx4"]
+[ext_resource type="Script" uid="uid://f8u3l0cktynu" path="res://cutting_board.gd" id="2_5hvax"]
+[ext_resource type="Texture2D" uid="uid://b21mbxe8f2ggp" path="res://assets/CuttingBoard.png" id="3_5hvax"]
+
+[node name="CuttingBoard" unique_id=1815198845 instance=ExtResource("1_n7bx4")]
+script = ExtResource("2_5hvax")
+type = 0
+
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+position = Vector2(0, 1)
+scale = Vector2(0.16914064, 0.17580247)
+
+[node name="CuttingBoardSprite" type="TextureRect" parent="ObjectSprite" index="0" unique_id=411943042]
+offset_left = -82.771355
+offset_top = -85.32304
+offset_right = 77.228645
+offset_bottom = 85.32302
+texture = ExtResource("3_5hvax")
+
+[node name="salmonella" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="0" unique_id=1446635553]
+offset_left = -7.999999
+offset_top = -8.999998
+offset_right = 24.0
+offset_bottom = 23.000002
+scale = Vector2(0.56249994, 0.56249994)
+
+[node name="e_coli" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="1" unique_id=1271050077]
+offset_left = -11.0
+offset_top = -4.0
+offset_right = 21.0
+offset_bottom = 28.0
+scale = Vector2(0.53124994, 0.53124994)

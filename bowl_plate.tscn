@@ -2,14 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://container.tscn" id="1_ry5ex"]
 [ext_resource type="Script" uid="uid://ba3yb1wbst00f" path="res://bowl_plate.gd" id="2_hkgb7"]
-[ext_resource type="Texture2D" uid="uid://dsenlf51pyhq5" path="res://assets/placeholder_bowlplate.PNG" id="3_hkgb7"]
+[ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_hkgb7"]
 
 [node name="BowlPlate" unique_id=1815198845 instance=ExtResource("1_ry5ex")]
 script = ExtResource("2_hkgb7")
 
 [node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
-position = Vector2(0, -4.7683716e-07)
-scale = Vector2(0.04330269, 0.047278035)
+position = Vector2(0, 2)
+scale = Vector2(0.1720795, 0.18165563)
 texture = ExtResource("3_hkgb7")
 
 [node name="BahnMi" type="CanvasLayer" parent="ObjectSprite" index="0" unique_id=2019820412]
@@ -19,3 +19,17 @@ texture = ExtResource("3_hkgb7")
 [node name="Pasta" type="CanvasLayer" parent="ObjectSprite" index="2" unique_id=844170007]
 
 [node name="RuinedMeal" type="CanvasLayer" parent="ObjectSprite" index="3" unique_id=700130507]
+
+[node name="salmonella" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="0" unique_id=1446635553]
+offset_left = -7.0
+offset_top = -6.0
+offset_right = 25.0
+offset_bottom = 26.0
+scale = Vector2(0.53124994, 0.49999997)
+
+[node name="e_coli" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="1" unique_id=1271050077]
+offset_left = -9.0
+offset_top = -8.0
+offset_right = 23.0
+offset_bottom = 24.0
+scale = Vector2(0.5625, 0.5)
