@@ -2,7 +2,7 @@ extends ContainerHolder
 class_name BowlPlate
 
 enum Meal {NONE, RUINED, PROGRESSING, CaesarSalad, BanhMi, Pasta}
-var meal_type; 
+var meal_type;
 var completed:bool = false;
 
 # Called when the node enters the scene tree for the first time.

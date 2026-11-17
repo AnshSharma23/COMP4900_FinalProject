@@ -48,7 +48,7 @@ func cuttingboard_controller():
 	if collided is CuttingBoard:
 		var cuttingboard = collided as CuttingBoard;
 		if $heldItem.get_child_count() == 1:
-			if $heldItem.get_child(0) is Food:
+			if $heldItem.get_child(0) is Food and cuttingboard.held_item.size() == 0:
 				item_place_on_cutting_board = true
 				
 				if Input.is_action_just_pressed("drop_off"):
