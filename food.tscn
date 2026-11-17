@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="3_q6vj8"]
 [ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="4_v8piq"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_o2krb"]
+
 [node name="Food" unique_id=1815198845 instance=ExtResource("1_8txok")]
 script = ExtResource("2_pohk7")
 item = 0
@@ -21,3 +23,11 @@ offset_top = -14.285715
 offset_right = 16.285713
 offset_bottom = 17.714285
 texture = ExtResource("4_v8piq")
+
+[node name="COOK" type="TextureRect" parent="ObjectSprite" index="1" unique_id=1639013781]
+modulate = Color(0.78500813, 0.5070696, 0.3663116, 0.50980395)
+offset_left = -11.428573
+offset_top = -10.0
+offset_right = 9.999995
+offset_bottom = 12.8571415
+texture = SubResource("CanvasTexture_o2krb")

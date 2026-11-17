@@ -35,11 +35,55 @@ func _process(delta):
 
 #Handles everything for different objects
 func object_controller():
+	stove_controller()
 	cuttingboard_controller()
 	bowlplate_controller()
 	placement_controller()
 
 
+#Handles cooking items on a burner stove
+func stove_controller():
+	#check for interactable objects
+	var collided = $RayCast2D.get_collider()
+
+	#PUT ON CUTTING BOARD
+	if collided is Stove:
+		var stove = collided as Stove;
+		if $heldItem.get_child_count() == 1:
+			if $heldItem.get_child(0) is Food and stove.held_item.size() == 0:
+				var food = $heldItem.get_child(0) as Food
+				if food.cookable:
+					item_place_on_cutting_board = true
+					
+					if Input.is_action_just_pressed("drop_off"):
+							var food_item = $heldItem.get_child(0) as Food
+							$heldItem.remove_child(food_item)
+
+							stove.add_food(food_item)
+							stove.add_child(food_item)
+							food_item.visual_colission_emplace()
+							
+							#print(stove.held_item.get(0));
+							item_place_on_cutting_board = false
+	
+			#CUTTING AND TAKING FOOD OFF BOARD
+		elif $heldItem.get_child_count() == 0:
+			item_take_off_cutting_board = true
+			
+			if stove.held_item.size() == 1:
+				if stove.held_item.get(0) is Food:
+					stove.cook_food()
+					
+					if Input.is_action_just_pressed("pick_up"):
+							var food_item =  stove.remove_food() as Food
+							food_item.get_parent().remove_child(food_item)
+							$heldItem.add_child(food_item)
+							food_item.visual_colission_held()
+							item_take_off_cutting_board = false
+
+
+
+#Handles using and moving cutting boards
 func cuttingboard_controller():
 	#check for interactable objects
 	var collided = $RayCast2D.get_collider()
@@ -47,20 +91,21 @@ func cuttingboard_controller():
 	#PUT ON CUTTING BOARD
 	if collided is CuttingBoard:
 		var cuttingboard = collided as CuttingBoard;
-		if $heldItem.get_child_count() == 1:
+		if $heldItem.get_child_count():
 			if $heldItem.get_child(0) is Food and cuttingboard.held_item.size() == 0:
-				item_place_on_cutting_board = true
-				
-				if Input.is_action_just_pressed("drop_off"):
-						var food_item = $heldItem.get_child(0) as Food
-						$heldItem.remove_child(food_item)
+				var food_item = $heldItem.get_child(0) as Food 
+				if food_item.cuttable:
+					item_place_on_cutting_board = true
+					
+					if Input.is_action_just_pressed("drop_off"):
+							$heldItem.remove_child(food_item)
 
-						cuttingboard.add_food(food_item)
-						cuttingboard.add_child(food_item)
-						food_item.visual_colission_emplace()
-						
-						print(cuttingboard.held_item.get(0));
-						item_place_on_cutting_board = false
+							cuttingboard.add_food(food_item)
+							cuttingboard.add_child(food_item)
+							food_item.visual_colission_emplace()
+							
+							print(cuttingboard.held_item.get(0));
+							item_place_on_cutting_board = false
 			
 		#CUTTING AND TAKING FOOD OFF BOARD
 		elif $heldItem.get_child_count() == 0:
@@ -80,6 +125,7 @@ func cuttingboard_controller():
 							$heldItem.add_child(food_item)
 							food_item.visual_colission_held()
 							item_take_off_cutting_board = false
+
 
 #Handles putting food into a BowlPlate (meal) 
 func bowlplate_controller():

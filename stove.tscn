@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ie24ni7u5ot"]
+
+[ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://container.tscn" id="1_3fsnh"]
+[ext_resource type="Script" uid="uid://c36vd4ln0dfsp" path="res://stove.gd" id="2_a3bkh"]
+[ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_a3bkh"]
+
+[node name="Stove" unique_id=1815198845 instance=ExtResource("1_3fsnh")]
+script = ExtResource("2_a3bkh")
+
+[node name="Burner" type="TextureRect" parent="." index="1" unique_id=423212201]
+modulate = Color(0.21199766, 0.14248022, 0.06937067, 1)
+offset_left = -16.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 17.0
+texture = ExtResource("3_a3bkh")
+expand_mode = 1
+
+[node name="Pan" type="TextureRect" parent="." index="2" unique_id=27278613]
+modulate = Color(0, 0, 0, 1)
+offset_left = -11.0
+offset_top = -10.0
+offset_right = 11.0
+offset_bottom = 12.709677
+texture = ExtResource("3_a3bkh")
+expand_mode = 1
+
+[node name="PanHandle" type="TextureRect" parent="Pan" index="0" unique_id=427250517]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 30.0
+offset_bottom = 13.0
+texture = ExtResource("3_a3bkh")
+expand_mode = 1
+
+[node name="Contaminated" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=477299464]
+visible = false
+
+[node name="DegreeChange" type="Timer" parent="." index="4" unique_id=1535384834]
+wait_time = 0.1
+one_shot = true
