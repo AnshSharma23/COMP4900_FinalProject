@@ -36,7 +36,7 @@ texture = SubResource("CanvasTexture_ihbon")
 position = Vector2(640, 360)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-zoom = Vector2(2, 2)
+zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
