@@ -82,7 +82,6 @@ func stove_controller():
 							item_take_off_cutting_board = false
 
 
-
 #Handles using and moving cutting boards
 func cuttingboard_controller():
 	#check for interactable objects

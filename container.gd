@@ -1,16 +1,19 @@
-extends usable_object
-class_name ContainerHolder
+class_name ContainerHolder extends usable_object
+
 
 @export var held_item = [];
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	check_contaminated()
+	super._ready()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	super._process(delta)
 	pass
 
 func add_food(f:Food):
@@ -27,9 +30,12 @@ func clear_food():
 func check_contaminated():
 	for f:Food in held_item:
 		if f.salmonella:
+			salmonella = true
 			$ObjectSprite/Contaminated/salmonella.visible = true
 			state_contaminated(true)
+		
 		if f.e_coli:
+			e_coli = true
 			$ObjectSprite/Contaminated/e_coli.visible = true
 			state_contaminated(true)
 

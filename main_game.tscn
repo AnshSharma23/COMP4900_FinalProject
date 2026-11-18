@@ -36,7 +36,7 @@ texture = SubResource("CanvasTexture_ihbon")
 position = Vector2(640, 360)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
@@ -54,10 +54,10 @@ position = Vector2(299, 179)
 position = Vector2(578, 241)
 
 [node name="BowlPlate" parent="." unique_id=1539697765 instance=ExtResource("7_f52ns")]
-position = Vector2(714, 288)
+position = Vector2(620, 231)
 
 [node name="CuttingBoard" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
-position = Vector2(526, 235)
+position = Vector2(526, 246)
 
 [node name="Lettuce" parent="." unique_id=218944300 instance=ExtResource("6_2pltu")]
 position = Vector2(729, 404)

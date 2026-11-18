@@ -35,8 +35,10 @@ offset_bottom = 13.0
 texture = ExtResource("3_a3bkh")
 expand_mode = 1
 
-[node name="Contaminated" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=477299464]
-visible = false
+[node name="Contaminated" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=122593969]
+scale = Vector2(0.5, 0.5)
+
+[node name="Node2D" type="Node2D" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="1" unique_id=55702288]
 
 [node name="DegreeChange" type="Timer" parent="." index="4" unique_id=1535384834]
 wait_time = 0.1

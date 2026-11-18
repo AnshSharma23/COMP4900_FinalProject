@@ -1,5 +1,5 @@
-extends ContainerHolder
-class_name CuttingBoard
+class_name CuttingBoard extends ContainerHolder
+
 
 enum BoardType {RawMeat, CookedMeat, SeaMeat, BakeDairy, FruitVeg, RootsUnwashed, FreeFrom}
 @export var type:BoardType
@@ -7,17 +7,20 @@ enum BoardType {RawMeat, CookedMeat, SeaMeat, BakeDairy, FruitVeg, RootsUnwashed
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	initialize_type()
+	
+	super._ready()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	check_contaminated()
+	super._process(delta)
 	pass
 
 func add_food(f:Food):
 	if held_item.is_empty():
 		movable_item = false;
-		check_contaminated()
 		super.add_food(f);
 		
 	else:

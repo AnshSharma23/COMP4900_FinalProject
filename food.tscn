@@ -18,13 +18,15 @@ texture = ExtResource("3_q6vj8")
 
 [node name="CUT" type="TextureRect" parent="ObjectSprite" index="0" unique_id=2132816205]
 modulate = Color(0, 0, 0, 1)
-offset_left = -15.714286
+offset_left = -12.857143
 offset_top = -14.285715
-offset_right = 16.285713
+offset_right = 12.85714
 offset_bottom = 17.714285
 texture = ExtResource("4_v8piq")
+expand_mode = 1
 
 [node name="COOK" type="TextureRect" parent="ObjectSprite" index="1" unique_id=1639013781]
+visible = false
 modulate = Color(0.78500813, 0.5070696, 0.3663116, 0.50980395)
 offset_left = -11.428573
 offset_top = -10.0

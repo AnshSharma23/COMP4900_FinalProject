@@ -7,6 +7,7 @@ const CHICKEN_CUT_SAFE_TEMP = 78.0
 const BEEF_PORK_WHOLE_SAFE_TEMP = 63.0
 const BEEF_PORK_CUT_SAFE_TEMP = 71.0 #Technically ground
 const PASTA_SAFE_TEMP = 71.0 
+const TOMATO_SAUCE_OPTIMAL_TEMP = 88.0
  
 enum FoodTypes {Vegetable, Dairy, Meat, Grain};
 
@@ -24,6 +25,7 @@ var cookable = false
 
 var cut= false
 var cooked = false
+var washed = false
 
 var temp = 0; #CELSIUS
 
@@ -45,6 +47,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func checked_washed():
+	if clean_level >= 1:
+		washed = true;
+		
+	else:
+		washed = false
 
 func check_safe_to_eat():
 	check_bacteria();
@@ -142,6 +150,14 @@ func check_cooked_temps():
 	elif (item == Item.Beef || item == Item.Pork) && !cut && temp >= BEEF_PORK_WHOLE_SAFE_TEMP:
 		cooked = true
 	
+	elif item == Item.Pasta && temp >= PASTA_SAFE_TEMP:
+		cooked = true
+	
+	elif item == Item.Pasta && temp >= TOMATO_SAUCE_OPTIMAL_TEMP:
+		cooked = true
+	
+	check_bacteria()
+	
 	if cooked:
 		$ObjectSprite/COOK.visible = true
 		#print("cooked food")
@@ -173,6 +189,7 @@ func initialize_food():
 		cookable = true
 		
 		salmonella = true
+		contaminated = true
 		
 	elif item == Item.Beef:
 		#washable = false;
@@ -180,6 +197,7 @@ func initialize_food():
 		cookable = true
 
 		e_coli = true
+		contaminated = true
 		
 	elif item == Item.Pork:
 		#washable = false
@@ -200,7 +218,7 @@ func initialize_food():
 	elif item == Item.Bell_Pepper:
 		washable = true
 		cuttable = true
-		cookable = true
+		#cookable = true
 		
 		clean_level = 0
 		contaminated = false
@@ -208,7 +226,7 @@ func initialize_food():
 	elif item == Item.Carrot:
 		washable = true
 		cuttable = true
-		cookable = true
+		#cookable = true
 		
 		clean_level = 0
 		contaminated = false
