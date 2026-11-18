@@ -1,5 +1,7 @@
-extends Node2D
-class_name usable_object
+#@abstract
+class_name usable_object extends Node2D
+
+
 
 @export var contaminated = false;
 @export var salmonella = false
@@ -10,6 +12,9 @@ class_name usable_object
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	contaminated = false;
+	salmonella = false
+	e_coli = false
 	pass # Replace with function body.
 
 
@@ -33,7 +38,7 @@ func unghost():
 	$CollisionShape2D.disabled = true
 	$ObjectSprite.visible = false
 
-#Used for placing item on another item while still being visiblec
+#Used for placing item on another item while still being visible
 func visual_colission_emplace():
 	scale = Vector2(0.5,0.5)
 	position = Vector2(0,0.5)
