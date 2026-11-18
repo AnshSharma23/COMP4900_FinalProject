@@ -1,5 +1,5 @@
-extends ContainerHolder
-class_name Stove
+class_name Stove extends ContainerHolder
+
 
 const TEMP_INCREMENT_TIMER = 0.4
 const TEMP_INCREMENT_AMOUNT = 0.5
@@ -16,7 +16,10 @@ var temp = ROOM_TEMP
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	temp = ROOM_TEMP
 	movable_item = false
+	
+	super._ready()
 	pass # Replace with function body.
 
 
@@ -27,6 +30,9 @@ func _process(delta: float) -> void:
 	else:
 		cool()
 	burner_colour_temp_change()
+	
+	check_contaminated()
+	super._process(delta)
 	pass
 
 func add_food(f:Food):
@@ -44,7 +50,7 @@ func cook_food():
 			f.food_increment_temp(TEMP_INCREMENT_AMOUNT)
 			f.check_cooked_temps()
 			raise_temp()
-			#print(f.temp)
+			print(temp)
 			if temp >= f.temp:
 				$DegreeChange.start(TEMP_INCREMENT_TIMER/2)
 			else:
@@ -79,17 +85,18 @@ func burner_colour_temp_change():
 
 func check_contaminated():
 	super.check_contaminated()
-	
-	if salmonella && temp > SURFACE_SALMONELLA_SAFE_TEMP:
+	if salmonella && temp >= SURFACE_SALMONELLA_SAFE_TEMP:
 		salmonella = false;
-		$ObjectSprite/contaminated/salmonella.visible = false
+		$ObjectSprite/Contaminated/salmonella.visible = false
 	
-	if e_coli && temp > SURFACE_ECOLI_INSTANT_SAFE_TEMP:
+	if e_coli && temp >= SURFACE_ECOLI_INSTANT_SAFE_TEMP:
 		e_coli = false;
-		$ObjectSprite/contaminated/e_coli.visible = false
+		$ObjectSprite/Contaminated/e_coli.visible = false
 		
 	if !(salmonella || e_coli):
 		contaminated = false
+	else:
+		contaminated = true
 		
 #func initialize_type():
 	#if type == BoardType.RawMeat:

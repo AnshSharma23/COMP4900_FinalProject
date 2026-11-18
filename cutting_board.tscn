@@ -18,17 +18,19 @@ offset_top = -85.32304
 offset_right = 77.228645
 offset_bottom = 85.32302
 texture = ExtResource("3_5hvax")
+expand_mode = 1
 
-[node name="salmonella" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="0" unique_id=1446635553]
-offset_left = -7.999999
-offset_top = -8.999998
-offset_right = 24.0
-offset_bottom = 23.000002
-scale = Vector2(0.56249994, 0.56249994)
+[node name="Contaminated" parent="ObjectSprite" index="1" unique_id=122593969]
+scale = Vector2(2.8, 2.8)
 
-[node name="e_coli" parent="ObjectSprite/Contaminated" parent_id_path=PackedInt32Array(477299464) index="1" unique_id=1271050077]
-offset_left = -11.0
-offset_top = -4.0
-offset_right = 21.0
-offset_bottom = 28.0
-scale = Vector2(0.53124994, 0.53124994)
+[node name="salmonella" parent="ObjectSprite/Contaminated" index="0" unique_id=1446635553]
+offset_left = -16.892115
+offset_top = -14.220506
+offset_right = 15.107885
+offset_bottom = 17.779495
+
+[node name="e_coli" parent="ObjectSprite/Contaminated" index="1" unique_id=1271050077]
+offset_left = -21.115143
+offset_top = -18.283508
+offset_right = 23.226654
+offset_bottom = 28.44101

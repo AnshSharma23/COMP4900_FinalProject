@@ -9,14 +9,15 @@
 script = ExtResource("2_wndvp")
 held_item = []
 
-[node name="Contaminated" type="CanvasLayer" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=477299464]
+[node name="Contaminated" type="Node2D" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=122593969]
 
 [node name="salmonella" type="TextureRect" parent="ObjectSprite/Contaminated" index="0" unique_id=1446635553]
-offset_left = -14.0
+offset_left = -12.0
 offset_top = -15.0
-offset_right = 18.0
+offset_right = 20.0
 offset_bottom = 17.0
 texture = ExtResource("3_vcj71")
+metadata/_edit_use_anchors_ = true
 
 [node name="e_coli" type="TextureRect" parent="ObjectSprite/Contaminated" index="1" unique_id=1271050077]
 offset_left = -15.0
