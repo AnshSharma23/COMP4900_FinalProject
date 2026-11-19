@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://stove.tscn" id="9_4srsv"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://food_spawner.tscn" id="11_02kkc"]
+[ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://sink.tscn" id="11_an1vu"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="13_qpaub"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
@@ -104,3 +105,6 @@ position = Vector2(743, 420)
 scale = Vector2(0.2, 0.2)
 food_item = 11
 preview_texture = ExtResource("14_an1vu")
+
+[node name="Usable_Object" parent="." unique_id=1798977111 instance=ExtResource("11_an1vu")]
+position = Vector2(458, 254)
