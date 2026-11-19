@@ -1,32 +1,38 @@
 #@abstract
 class_name usable_object extends Node2D
 
-
-
-@export var contaminated = false;
+@export var contaminated = false
 @export var salmonella = false
 @export var e_coli = false
-@export var movable_item = true;
-@export var clean_level = 1;
-@export var object_name = "Nothing";
+@export var floor_debris = false
+@export var movable_item = true
+@export var clean_level = 1
+@export var object_name = "Nothing"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	contaminated = false;
+	contaminated = false
 	salmonella = false
 	e_coli = false
-	pass # Replace with function body.
-
+	floor_debris = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func pickup() -> bool:
-	return true;
+	return true
 
 func drop() -> bool:
-	return true;
+	return true
+
+# maybe move this to container.gd
+func contaminate_floor_debris() -> void:
+	floor_debris = true
+	contaminated = true
+	var debris_node = get_node_or_null("ObjectSprite/Contaminated/floor_debris")
+	if debris_node:
+		debris_node.visible = true
 
 #Hides sprite and disables collision
 func ghost():
@@ -35,8 +41,8 @@ func ghost():
 
 #Shows sprite and enables collision
 func unghost():
-	$CollisionShape2D.disabled = true
-	$ObjectSprite.visible = false
+	$CollisionShape2D.disabled = false
+	$ObjectSprite.visible = true
 
 #Used for placing item on another item while still being visible
 func visual_colission_emplace():

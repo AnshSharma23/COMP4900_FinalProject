@@ -1,5 +1,4 @@
-extends Node2D
-class_name Order
+class_name Order extends Node2D
 
 const caesar_salad_time = 120.0
 const banh_mi_time = 180.0

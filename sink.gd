@@ -32,8 +32,8 @@ func wash_food():
 			f.washed = true
 			print(f.washed)	
 
-func wash_hands(player:Chef_Player):
-	player.handCleanliness = 1
+func wash_hands(player: Chef_Player):
+	player.hand_cleanliness = 1
 
 func wash_dish():
 	

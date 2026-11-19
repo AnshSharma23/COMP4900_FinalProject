@@ -8,25 +8,25 @@ var order_scene = preload("res://order.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	add_to_group("order_manager")
 	var order = order_scene.instantiate()
 	add_child(order)
-	order._ready()
-	active_orders.append(order);
+
+	active_orders.append(order)
 	print(order.order_type)
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_expired_orders()
 	check_make_new_order()
-	pass
+
 
 func check_make_new_order():
 	if $OrderTimer.is_stopped() || $OrderTimer.wait_time <= 0:
 		var order = order_scene.instantiate()
 		add_child(order)
-		order._ready()
+
 		active_orders.append(order);
 		for o in active_orders:
 			var current_order = o as Order
@@ -34,12 +34,12 @@ func check_make_new_order():
 		$OrderTimer.start()
 
 func check_expired_orders():
-	for o in active_orders:
+	for o in active_orders.duplicate():
 		if o is Order:
 			var meal_order = o as Order
 			if meal_order.check_expired():
 				active_orders.erase(o)
-				o.free()
+				o.queue_free()
 
 func check_order_submission(given_meal:BowlPlate):
 	recent_order_submission_mistakes.clear()
@@ -60,10 +60,16 @@ func check_order_submission(given_meal:BowlPlate):
 						mistakes_made += 1
 						recent_order_submission_mistakes.append("Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" )
 						print("E.Coli Contaminated Order Submitted")
+					if given_meal.floor_debris:
+						mistakes_made += 1
+						recent_order_submission_mistakes.append("Contaminated with Floor Debris, do not drop food on the floor!")
+						print("Floor Debris Contaminated Order Submitted")
+
 					
-				given_meal.clear_food()
+				given_meal.clear_plate()
 				active_orders.erase(o)
-				o.free()
+				o.queue_free()
+				break
 
 func _on_zone_body_entered(object: Node2D) -> void:
 	if object is Chef_Player:
