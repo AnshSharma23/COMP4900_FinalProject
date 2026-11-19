@@ -5,6 +5,8 @@ const ROTATION_SPEED = 30.0
 
 var hand_cleanliness = 1
 
+var UI
+
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var held_item_slot: Node2D = $heldItem
@@ -64,6 +66,12 @@ func object_controller():
 				if Input.is_action_just_pressed("pick_up"):
 					_take_food_from_station(stove)
 					return
+		if !stove.held_item.is_empty() and stove.held_item[0] is Food:
+			item_check_temperature = true
+			if Input.is_action_just_pressed("check_temp"):
+				_check_temperature(stove.held_item[0])
+				return
+		
 
 	# cuttingboard_controller() logic
 	elif target is CuttingBoard:
@@ -319,7 +327,10 @@ func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
 		# for food it removes from slot and deletes completely
 		held_item_slot.remove_child(held_node)
 		trash_can.dispose_held_item(held_node)
-
+		
+func _check_temperature(item: Node2D) -> void:
+	print(item.name + " is " + str(item.temp))
+	UI.TriggerThermometer(item)
 
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
 
@@ -334,3 +345,9 @@ func get_held_item() -> usable_object:
 	if is_holding_an_item():
 		return $heldItem.get_child(0) as usable_object
 	return null
+
+''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
+
+# allows linking to UI for conditional displaying
+func LinkUI(ui: Node2D):
+	UI = ui
