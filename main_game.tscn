@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://stove.tscn" id="9_4srsv"]
+[ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://food_spawner.tscn" id="11_02kkc"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
@@ -83,6 +84,9 @@ item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
 position = Vector2(486, 255)
+
+[node name="OrderManager" parent="." unique_id=1344228537 instance=ExtResource("10_mf81u")]
+position = Vector2(880, 455)
 collision_layer = 3
 
 [node name="Trash" parent="." unique_id=1811946630 instance=ExtResource("10_mf81u")]

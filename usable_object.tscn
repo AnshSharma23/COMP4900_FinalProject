@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cnv8h57b7g4xk"]
 
 [ext_resource type="Script" uid="uid://chn1edyrqao6t" path="res://object.gd" id="1_inkr0"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="2_0rwqs"]
+[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="3_m0i5e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8is"]
 
@@ -12,3 +14,20 @@ script = ExtResource("1_inkr0")
 shape = SubResource("RectangleShape2D_ga8is")
 
 [node name="ObjectSprite" type="Sprite2D" parent="." unique_id=1555670922]
+
+[node name="Contaminated" type="Node2D" parent="ObjectSprite" unique_id=672100723]
+
+[node name="salmonella" type="TextureRect" parent="ObjectSprite/Contaminated" unique_id=934457877]
+offset_left = -12.0
+offset_top = -15.0
+offset_right = 20.0
+offset_bottom = 17.0
+texture = ExtResource("2_0rwqs")
+metadata/_edit_use_anchors_ = true
+
+[node name="e_coli" type="TextureRect" parent="ObjectSprite/Contaminated" unique_id=806825142]
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("3_m0i5e")

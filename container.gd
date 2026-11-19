@@ -22,6 +22,12 @@ func add_food(f:Food):
 	
 	if(f.contaminated):
 		state_contaminated(true);
+	
+	if salmonella:
+		f.cross_salmonella()
+	
+	if e_coli:
+		f.cross_ecoli()
 
 func clear_food():
 	#clear all the food from the list
@@ -46,8 +52,11 @@ func check_contaminated():
 func state_contaminated(state:bool):
 	contaminated = state;
 
-func state_clean(clean_level:int):
-	contaminated = clean_level;
+func state_clean(clean_level_input:int):
+	clean_level = clean_level_input;
+
+func container_dirty(dirty_value:float = 0.0):
+	clean_level = dirty_value
 
 func container_wash():
 	state_contaminated(1);

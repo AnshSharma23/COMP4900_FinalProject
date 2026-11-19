@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Chef_Player
 
 const SPEED = 200.0
 const ROTATION_SPEED = 30.0
@@ -263,3 +264,18 @@ func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
 		# for food it removes from slot and deletes completely
 		held_item_slot.remove_child(held_node)
 		trash_can.dispose_held_item(held_node)
+
+
+''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
+
+# Checks if an object is currently being held
+func is_holding_an_item() -> bool:
+	if $heldItem.get_child_count() == 1:
+		return true
+	return false
+
+# RETURNS NULL IF NO OBJECT IS HELD
+func get_held_item() -> usable_object:
+	if is_holding_an_item():
+		return $heldItem.get_child(0) as usable_object
+	return null

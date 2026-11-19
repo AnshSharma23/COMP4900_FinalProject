@@ -20,6 +20,8 @@ scale = Vector2(0.078125, 0.078125)
 texture = ExtResource("2_onrkg")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
+light_mask = 3
+visibility_layer = 3
 shape = SubResource("RectangleShape2D_dkp6t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1175360377]

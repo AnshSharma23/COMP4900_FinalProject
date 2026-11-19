@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_8txok"]
 [ext_resource type="Script" uid="uid://op7t7q0rr7sl" path="res://food.gd" id="2_pohk7"]
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="3_q6vj8"]
-[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="4_v8piq"]
+[ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="4_v8piq"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_o2krb"]
 
@@ -16,16 +16,7 @@ texture_filter = 1
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("3_q6vj8")
 
-[node name="CUT" type="TextureRect" parent="ObjectSprite" index="0" unique_id=2132816205]
-modulate = Color(0, 0, 0, 1)
-offset_left = -12.857143
-offset_top = -14.285715
-offset_right = 12.85714
-offset_bottom = 17.714285
-texture = ExtResource("4_v8piq")
-expand_mode = 1
-
-[node name="COOK" type="TextureRect" parent="ObjectSprite" index="1" unique_id=1639013781]
+[node name="COOK" type="TextureRect" parent="ObjectSprite" index="0" unique_id=1639013781]
 visible = false
 modulate = Color(0.78500813, 0.5070696, 0.3663116, 0.50980395)
 offset_left = -11.428573
@@ -33,3 +24,51 @@ offset_top = -10.0
 offset_right = 9.999995
 offset_bottom = 12.8571415
 texture = SubResource("CanvasTexture_o2krb")
+
+[node name="CUT" type="Node2D" parent="ObjectSprite" index="2" unique_id=608506506]
+scale = Vector2(0.9999998, 0.9999998)
+
+[node name="CUT2" type="TextureRect" parent="ObjectSprite/CUT" index="0" unique_id=2066694547]
+modulate = Color(0, 0, 0, 1)
+offset_left = -2.857143
+offset_top = -22.857145
+offset_right = 4.28571
+offset_bottom = 34.85714
+texture = ExtResource("4_v8piq")
+expand_mode = 1
+
+[node name="CUT3" type="TextureRect" parent="ObjectSprite/CUT" index="1" unique_id=608397567]
+modulate = Color(0, 0, 0, 1)
+offset_left = 7.1428576
+offset_top = -20.000002
+offset_right = 14.285709
+offset_bottom = 27.142859
+texture = ExtResource("4_v8piq")
+expand_mode = 1
+
+[node name="CUT" type="TextureRect" parent="ObjectSprite/CUT" index="2" unique_id=2132816205]
+modulate = Color(0, 0, 0, 1)
+offset_left = -8.571426
+offset_top = -24.285717
+offset_right = -1.4285736
+offset_bottom = 33.42857
+texture = ExtResource("4_v8piq")
+expand_mode = 1
+
+[node name="CUT4" type="TextureRect" parent="ObjectSprite/CUT" index="3" unique_id=833368234]
+modulate = Color(0, 0, 0, 1)
+offset_left = 2.857143
+offset_top = -24.285717
+offset_right = 9.999996
+offset_bottom = 33.42857
+texture = ExtResource("4_v8piq")
+expand_mode = 1
+
+[node name="CUT5" type="TextureRect" parent="ObjectSprite/CUT" index="4" unique_id=1475754584]
+modulate = Color(0, 0, 0, 1)
+offset_left = -11.428573
+offset_top = -22.857145
+offset_right = -4.28572
+offset_bottom = 31.428576
+texture = ExtResource("4_v8piq")
+expand_mode = 1
