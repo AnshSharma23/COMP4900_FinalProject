@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://collidable_block.tscn" id="4_6bm6p"]
-[ext_resource type="PackedScene" uid="uid://dkiwa85n3qbtd" path="res://Scenes/FriendlyChefs/ChefTestScene.tscn" id="5_dugkq"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://food.tscn" id="6_2pltu"]
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://cutting_board.tscn" id="8_l5ukw"]
@@ -45,9 +44,6 @@ position = Vector2(640, 360)
 zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
-
-[node name="Node2D" parent="." unique_id=375010407 instance=ExtResource("5_dugkq")]
-position = Vector2(299, 179)
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
 position = Vector2(586, 136)

@@ -11,6 +11,9 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_6bm6p"]
 font_size = 24
 
+[sub_resource type="LabelSettings" id="LabelSettings_q3gwp"]
+font_size = 45
+
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_kxhmu")
 
@@ -50,3 +53,32 @@ size_flags_vertical = 3
 text = "Day/Time info"
 label_settings = SubResource("LabelSettings_6bm6p")
 horizontal_alignment = 2
+
+[node name="Thermometer" type="Node2D" parent="." unique_id=281987935]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Thermometer" unique_id=295555836]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Thermometer/CanvasLayer" unique_id=666218644]
+z_index = 5
+offset_top = 606.0
+offset_right = 309.0
+offset_bottom = 719.0
+color = Color(0.86761904, 0.017228907, 0.21411446, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Thermometer/CanvasLayer" unique_id=1540215088]
+z_index = 5
+offset_left = 18.0
+offset_top = 622.0
+offset_right = 203.0
+offset_bottom = 703.0
+color = Color(0.25895667, 0.00088086195, 0.037028324, 1)
+
+[node name="Label" type="Label" parent="Thermometer/CanvasLayer" unique_id=1814009259]
+z_index = 6
+offset_left = 32.0
+offset_top = 631.0
+offset_right = 131.0
+offset_bottom = 694.0
+text = "67°C"
+label_settings = SubResource("LabelSettings_q3gwp")
