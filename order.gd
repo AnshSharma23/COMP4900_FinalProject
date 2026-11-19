@@ -106,7 +106,5 @@ func get_gain()->int:
 func check_expired() -> bool:
 	return expired
 
-
 func _on_order_timer_timeout() -> void:
 	expired = true
-	pass # Replace with function body.

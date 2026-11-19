@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var ui: Node2D = $UserInterface
+
 # Signals
 signal orders_updated(has_active_orders)
 signal money_updated(new_amount)
@@ -23,7 +25,6 @@ signal money_updated(new_amount)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var ui = $UserInterface
 
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
@@ -37,7 +38,14 @@ func _ready() -> void:
 	money_earned = 100
 	active_orders = true
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	money_earned = $OrderManager.current_money
 	pass
+
+
+# Allows quitting the game by pressing escape
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("exit_game"):
+		get_tree().quit()

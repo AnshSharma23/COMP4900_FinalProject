@@ -1,5 +1,4 @@
-extends usable_object
-class_name Food;
+class_name Food extends usable_object
 
 const FRIDGE_TEMP = 0
 const CHICKEN_WHOLE_SAFE_TEMP = 74.0
@@ -64,7 +63,7 @@ func check_safe_to_eat():
 			safe_to_eat = false
 		
 	elif item == Item.Beef:
-		if !contaminated  && cooked:
+		if !contaminated && cooked:
 			safe_to_eat = true
 		else:
 			safe_to_eat = false
@@ -210,117 +209,104 @@ func initialize_food():
 	$ObjectSprite/COOK.visible = false
 	$ObjectSprite/Contaminated/salmonella.visible = false
 	$ObjectSprite/Contaminated/e_coli.visible = false
-	
-	
-	if item == Item.Chicken:
-		#washable = false;
-		cuttable = true
-		cookable = true
-		
-		salmonella = true
-		$ObjectSprite/Contaminated/salmonella.visible = true
-		contaminated = true
-		
-	elif item == Item.Beef:
-		#washable = false;
-		cuttable = true
-		cookable = true
 
-		e_coli = true
-		$ObjectSprite/Contaminated/e_coli.visible = true
-		contaminated = true
-		
-	elif item == Item.Pork:
-		#washable = false
-		cuttable = true
-		cookable = true
-		
-		e_coli = true
-		$ObjectSprite/Contaminated/e_coli.visible = true
-		contaminated = true
-		
-	elif item == Item.Lettuce:
-		washable = true
-		cuttable = true
-		cookable = false
-		
-		clean_level = 0
-		washed = false
-		contaminated = false
-		contaminated = false
-		
-	elif item == Item.Bell_Pepper:
-		washable = true
-		cuttable = true
-		#cookable = true
-		
-		clean_level = 0
-		washed = false
-		contaminated = false
-		
-	elif item == Item.Carrot:
-		washable = true
-		cuttable = true
-		#cookable = true
-		
-		clean_level = 0
-		washed = false
-		contaminated = false
-		
-	elif item == Item.Tomato:
-		washable = true
-		cuttable = true
-		cookable = true
-		
-		clean_level = 0
-		washed = false
-		contaminated = false
-		
-	elif item == Item.Cucumber:
-		washable = true
-		cuttable = true
-		cookable = false
-		
-		clean_level = 0
-		washed = false
-		contaminated = false
-	
-	elif item == Item.Bread:
-		washable = false
-		cuttable = true
-		cookable = true
-		
-		cut = false
-		clean_level = 1
-		contaminated = false
-		
-	elif item == Item.Tortilla:
-		washable = false
-		cuttable = true
-		cookable = true
-		
-		clean_level = 1
-		contaminated = false
-		
-	elif item == Item.Pasta:
-		washable = false
-		cuttable = false
-		cookable = true
-		
-		clean_level = 0
-		
-	elif item == Item.Cheese:
-		washable = false
-		cuttable = true
-		cookable = true
-		
-		clean_level = 1
-		contaminated = false
-		
-	elif item == Item.Cream:
-		washable = false
-		cuttable = false
-		cookable = true
-		
-		clean_level = 1
-		contaminated = false
+	# switch case (just for good practice)
+	match item:
+		Item.Chicken:
+			#washable = false
+			cuttable = true
+			cookable = true
+			salmonella = true
+			$ObjectSprite/Contaminated/salmonella.visible = true
+			contaminated = true
+
+		Item.Beef:
+			#washable = false
+			cuttable = true
+			cookable = true
+			e_coli = true
+			$ObjectSprite/Contaminated/e_coli.visible = true
+			contaminated = true
+
+		Item.Pork:
+			#washable = false
+			cuttable = true
+			cookable = true
+			e_coli = true
+			$ObjectSprite/Contaminated/e_coli.visible = true
+			contaminated = true
+
+		Item.Lettuce:
+			washable = true
+			cuttable = true
+			cookable = false
+			clean_level = 0
+			washed = false
+			contaminated = false
+
+		Item.Bell_Pepper:
+			washable = true
+			cuttable = true
+			#cookable = true
+			clean_level = 0
+			washed = false
+			contaminated = false
+
+		Item.Carrot:
+			washable = true
+			cuttable = true
+			#cookable = true
+			clean_level = 0
+			washed = false
+			contaminated = false
+
+		Item.Tomato:
+			washable = true
+			cuttable = true
+			cookable = true
+			clean_level = 0
+			washed = false
+			contaminated = false
+
+		Item.Cucumber:
+			washable = true
+			cuttable = true
+			cookable = false
+			clean_level = 0
+			washed = false
+			contaminated = false
+
+		Item.Bread:
+			washable = false
+			cuttable = true
+			cookable = true
+			cut = false
+			clean_level = 1
+			contaminated = false
+
+		Item.Tortilla:
+			washable = false
+			cuttable = true
+			cookable = true
+			clean_level = 1
+			contaminated = false
+
+		Item.Pasta:
+			washable = false
+			cuttable = false
+			cookable = true
+			clean_level = 0
+
+		Item.Cheese:
+			washable = false
+			cuttable = true
+			cookable = true
+			clean_level = 1
+			contaminated = false
+
+		Item.Cream:
+			washable = false
+			cuttable = false
+			cookable = true
+			clean_level = 1
+			contaminated = false
