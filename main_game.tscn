@@ -10,14 +10,19 @@
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://stove.tscn" id="9_4srsv"]
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="10_mf81u"]
+[ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://trash.tscn" id="10_mf81u"]
+[ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://food_spawner.tscn" id="11_02kkc"]
+[ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
+[ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="13_qpaub"]
+[ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
 
 [sub_resource type="Gradient" id="Gradient_ykeeq"]
 colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ykeeq"]
 gradient = SubResource("Gradient_ykeeq")
-width = 8
-height = 8
+width = 6
+height = 6
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
 diffuse_texture = SubResource("GradientTexture2D_ykeeq")
@@ -37,19 +42,28 @@ texture = SubResource("CanvasTexture_ihbon")
 position = Vector2(640, 360)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-zoom = Vector2(2, 2)
+zoom = Vector2(2.5, 2.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="Block1" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
-position = Vector2(520, 460)
-
-[node name="Block2" parent="." unique_id=1249019854 instance=ExtResource("4_6bm6p")]
-position = Vector2(800, 450)
-scale = Vector2(0.5, 2)
-
 [node name="Node2D" parent="." unique_id=375010407 instance=ExtResource("5_dugkq")]
 position = Vector2(299, 179)
+
+[node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
+position = Vector2(586, 136)
+scale = Vector2(5, 0.2)
+
+[node name="WallRight" parent="." unique_id=1249019854 instance=ExtResource("4_6bm6p")]
+position = Vector2(894, 316)
+scale = Vector2(0.2, 3)
+
+[node name="WallBottom" parent="." unique_id=1271944241 instance=ExtResource("4_6bm6p")]
+position = Vector2(586, 498)
+scale = Vector2(5, 0.2)
+
+[node name="WallLeft" parent="." unique_id=1783045866 instance=ExtResource("4_6bm6p")]
+position = Vector2(278, 317)
+scale = Vector2(0.2, 3)
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
 position = Vector2(578, 241)
@@ -61,11 +75,11 @@ position = Vector2(620, 231)
 position = Vector2(526, 246)
 
 [node name="Lettuce" parent="." unique_id=218944300 instance=ExtResource("6_2pltu")]
-position = Vector2(729, 404)
+position = Vector2(660, 249)
 item = 3
 
 [node name="Cheese" parent="." unique_id=2136241032 instance=ExtResource("6_2pltu")]
-position = Vector2(865, 364)
+position = Vector2(696, 263)
 item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
@@ -73,3 +87,25 @@ position = Vector2(486, 255)
 
 [node name="OrderManager" parent="." unique_id=1344228537 instance=ExtResource("10_mf81u")]
 position = Vector2(880, 455)
+collision_layer = 3
+
+[node name="Trash" parent="." unique_id=1811946630 instance=ExtResource("10_mf81u")]
+position = Vector2(743, 310)
+scale = Vector2(0.2, 0.2)
+
+[node name="ChickenSpawner" parent="." unique_id=1315647313 instance=ExtResource("11_02kkc")]
+position = Vector2(743, 349)
+scale = Vector2(0.2, 0.2)
+preview_texture = ExtResource("12_jgkyn")
+
+[node name="LettuceSpawner" parent="." unique_id=1078897837 instance=ExtResource("11_02kkc")]
+position = Vector2(743, 384)
+scale = Vector2(0.2, 0.2)
+food_item = 3
+preview_texture = ExtResource("13_qpaub")
+
+[node name="CheeseSpawner" parent="." unique_id=2020751378 instance=ExtResource("11_02kkc")]
+position = Vector2(743, 420)
+scale = Vector2(0.2, 0.2)
+food_item = 11
+preview_texture = ExtResource("14_an1vu")

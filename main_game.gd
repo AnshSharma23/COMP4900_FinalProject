@@ -37,7 +37,14 @@ func _ready() -> void:
 	money_earned = 100
 	active_orders = true
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	money_earned = $OrderManager.current_money
 	pass
+
+
+# Allows quitting the game by pressing escape
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("exit_game"):
+		get_tree().quit()
