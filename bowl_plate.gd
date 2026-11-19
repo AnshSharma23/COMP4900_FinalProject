@@ -233,9 +233,6 @@ func clear_plate() -> void:
 	meal_type = Meal.NONE
 	completed = false
 	safe_meal = false
-	contaminated = false
-	salmonella = false
-	e_coli = false
 
 	var components := [
 		$ObjectSprite/Pasta/component_pasta,

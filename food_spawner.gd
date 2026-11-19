@@ -19,7 +19,7 @@ func _ready() -> void:
 	if preview_sprite and preview_texture:
 		preview_sprite.z_index = 1 # ensure proper draw order
 		preview_sprite.texture = preview_texture
-		preview_sprite.scale = Vector2(4.0, 4.0)
+		preview_sprite.scale = Vector2(3.2, 3.2)
 
 # Main functionality, spawns food for the player
 func spawn_food() -> Food:

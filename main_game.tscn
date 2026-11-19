@@ -83,6 +83,7 @@ item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
 position = Vector2(486, 255)
+collision_layer = 3
 
 [node name="Trash" parent="." unique_id=1811946630 instance=ExtResource("10_mf81u")]
 position = Vector2(743, 310)

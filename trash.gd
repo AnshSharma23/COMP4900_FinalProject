@@ -10,7 +10,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 # Main functionality, disposes of food or all food on a plate
 func dispose_held_item(held_item: Node2D) -> void:
 
