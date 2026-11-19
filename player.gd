@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Chef_Player
 
 const SPEED = 200.0
 var hand_cleanliness = 1
@@ -39,6 +40,18 @@ func object_controller():
 	cuttingboard_controller()
 	bowlplate_controller()
 	placement_controller()
+
+#Checks if an object is currently being held
+func is_holding_an_item() -> bool:
+	if $heldItem.get_child_count() == 1:
+		return true
+	return false
+
+#RETURNS NULL IF NO OBJECT IS HELD
+func get_held_item() -> usable_object:
+	if is_holding_an_item():
+		return $heldItem.get_child(0) as usable_object
+	return null
 
 
 #Handles cooking items on a burner stove

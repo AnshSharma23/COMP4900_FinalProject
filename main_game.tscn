@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://stove.tscn" id="9_4srsv"]
+[ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="10_mf81u"]
 
 [sub_resource type="Gradient" id="Gradient_ykeeq"]
 colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
@@ -69,3 +70,6 @@ item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
 position = Vector2(486, 255)
+
+[node name="OrderManager" parent="." unique_id=1344228537 instance=ExtResource("10_mf81u")]
+position = Vector2(880, 455)

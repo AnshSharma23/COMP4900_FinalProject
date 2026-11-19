@@ -1,7 +1,7 @@
 class_name BowlPlate extends ContainerHolder
 
 
-enum Meal {NONE, RUINED, PROGRESSING, CaesarSalad, BanhMi, Pasta}
+enum Meal {NONE, RUINED, CaesarSalad, BanhMi, Pasta}
 var meal_type : Meal
 var completed:bool = false;
 
@@ -37,6 +37,27 @@ func _process(delta: float) -> void:
 	
 	super._process(delta)
 	pass
+	
+func clear_food():
+	#clear all the food from the list
+	$ObjectSprite/Pasta/component_pasta.visible = false
+	$ObjectSprite/Pasta/component_tomato.visible = false
+	
+	$ObjectSprite/CaesarSalad/component_lettuce.visible = false
+	$ObjectSprite/CaesarSalad/component_chicken.visible = false
+	$ObjectSprite/CaesarSalad/component_cheese.visible = false
+	
+	$ObjectSprite/BahnMi/component_bread.visible = false
+	$ObjectSprite/BahnMi/component_pork.visible = false
+	$ObjectSprite/BahnMi/component_cucumber.visible = false
+	$ObjectSprite/BahnMi/component_carrot.visible = false
+	
+	completed = false
+	meal_type = Meal.NONE;
+	
+	super.container_dirty()
+	
+	super.clear_food()
 
 func check_safe_to_eat_meal() -> bool:
 	for f in held_item:
@@ -47,7 +68,6 @@ func check_safe_to_eat_meal() -> bool:
 		else:
 			return false
 	
-	print("Safe Meal")
 	safe_meal = true
 	return true;
 
@@ -104,8 +124,6 @@ func check_CaesarSalad() -> bool:
 	if cut_lettuce && cut_chicken && cut_cheese && held_item.size() == 3 && meal_type == Meal.CaesarSalad:
 		completed = true;
 		return true;
-	if meal_type == Meal.CaesarSalad:
-		return true
 	else:
 		return false;
 	
@@ -114,6 +132,7 @@ func check_CaesarSalad() -> bool:
 		#completed = true;
 		#return true;
 	#return false;
+
 
 func check_BanhMi() -> bool:
 	var cut_pork = false
@@ -181,9 +200,6 @@ func check_BanhMi() -> bool:
 	if cut_pork && cut_cucumber && cut_carrot && bread & meal_type == Meal.BanhMi && held_item.size() == 4:
 		completed = true;
 		return true;
-		
-	if meal_type == Meal.BanhMi:
-		return true
 	else:
 		return false;
 
@@ -218,7 +234,5 @@ func check_Pasta() -> bool:
 		completed = true;
 		return true;
 		
-	if meal_type == Meal.Pasta:
-		return true
 	else:
 		return false;

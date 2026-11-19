@@ -2,26 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_knnee"]
 [ext_resource type="Script" uid="uid://3u1261131p1e" path="res://container.gd" id="2_wndvp"]
-[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="3_vcj71"]
-[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="4_wl8kg"]
 
 [node name="Container" unique_id=1815198845 instance=ExtResource("1_knnee")]
 script = ExtResource("2_wndvp")
 held_item = []
-
-[node name="Contaminated" type="Node2D" parent="ObjectSprite" parent_id_path=PackedInt32Array(1555670922) index="0" unique_id=122593969]
-
-[node name="salmonella" type="TextureRect" parent="ObjectSprite/Contaminated" index="0" unique_id=1446635553]
-offset_left = -12.0
-offset_top = -15.0
-offset_right = 20.0
-offset_bottom = 17.0
-texture = ExtResource("3_vcj71")
-metadata/_edit_use_anchors_ = true
-
-[node name="e_coli" type="TextureRect" parent="ObjectSprite/Contaminated" index="1" unique_id=1271050077]
-offset_left = -15.0
-offset_top = -15.0
-offset_right = 17.0
-offset_bottom = 17.0
-texture = ExtResource("4_wl8kg")

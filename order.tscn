@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://01nngrqr32h6"]
+
+[ext_resource type="Script" uid="uid://juj2wa4xula0" path="res://order.gd" id="1_vwbfx"]
+
+[node name="Order" type="Node2D" unique_id=1752156340]
+script = ExtResource("1_vwbfx")
+
+[node name="Timer" type="Timer" parent="." unique_id=1641671355]
+wait_time = 120.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_order_timer_timeout"]

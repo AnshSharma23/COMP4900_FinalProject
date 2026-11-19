@@ -130,5 +130,5 @@ flip_h = true
 
 [node name="Node2D" type="Node2D" parent="ObjectSprite" index="3" unique_id=55702288]
 
-[node name="Contaminated" parent="ObjectSprite" index="4" unique_id=122593969]
+[node name="Contaminated" parent="ObjectSprite" index="4" unique_id=672100723]
 scale = Vector2(2.5, 2.5)
