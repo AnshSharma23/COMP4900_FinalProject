@@ -9,7 +9,7 @@
 radius = 13.0
 height = 44.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1902941362]
+[node name="Player" type="CharacterBody2D" unique_id=1902941362 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_4flbx")
 

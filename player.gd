@@ -5,6 +5,8 @@ const ROTATION_SPEED = 30.0
 
 var hand_cleanliness = 1
 
+var UI
+
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var held_item_slot: Node2D = $heldItem
@@ -68,6 +70,12 @@ func object_controller():
 				if Input.is_action_just_pressed("pick_up"):
 					_take_food_from_station(stove)
 					return
+		if !stove.held_item.is_empty() and stove.held_item[0] is Food:
+			item_check_temperature = true
+			if Input.is_action_just_pressed("check_temp"):
+				_check_temperature(stove.held_item[0])
+				return
+		
 
 	# cuttingboard_controller() logic
 	elif target is CuttingBoard:
@@ -90,6 +98,45 @@ func object_controller():
 				if Input.is_action_just_pressed("pick_up"):
 					_take_food_from_station(board)
 					item_take_off_cutting_board = false
+					return
+
+	elif target is Sink: 
+		var sink := target as Sink
+		if held_food and held_food.washable and sink.held_item.is_empty():
+			item_place_on_sink = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_food_on_station(held_food, sink)
+				return
+		elif held_node is BowlPlate and sink.held_item.is_empty():
+			item_place_on_sink = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_dish_on_station(held_node, sink)
+				return
+		elif held_node == null:
+			if sink.held_item.size() <1:
+				if Input.is_action_just_pressed("cut_food"):
+					sink.wash_hands(self)
+					return
+					
+			item_take_off_sink = true
+			if sink.held_item.size() == 1 and sink.held_item[0] is Food:
+				var f := sink.held_item[0] as Food
+				if not f.food_is_clean():
+					item_wash = true
+					if Input.is_action_just_pressed("cut_food"):
+						sink.wash_food()
+				if Input.is_action_just_pressed("pick_up"):
+					_take_food_from_station(sink)
+					return
+			if sink.held_item.size() == 1 and sink.held_item[0] is BowlPlate:
+				var p := sink.held_item[0] as BowlPlate
+				item_wash = true
+				if Input.is_action_just_pressed("cut_food"):
+					sink.wash_dish()
+					#wash_dish doesn't do anything right now
+					print("dish washed")
+				if Input.is_action_just_pressed("pick_up"):
+					_take_dish_from_station(sink)
 					return
 
 	# bowlplate_controller() logic
@@ -293,6 +340,18 @@ func _place_food_on_station(food_item: Food, station: Node) -> void:
 	station.add_food(food_item)
 	station.add_child(food_item)
 	food_item.visual_colission_emplace()
+	item_place_on_cutting_board = false
+	item_place_on_stove = false
+	item_place_on_sink = false;
+	
+func _place_dish_on_station(dish: BowlPlate, station: Node) -> void:
+	held_item_slot.remove_child(dish)
+	station.add_dish(dish)
+	station.add_child(dish)
+	dish.visual_colission_emplace()
+	item_place_on_cutting_board = false
+	item_place_on_stove = false
+	item_place_on_sink = false;
 
 func _take_food_from_station(station: Node) -> void:
 	var food_item := station.remove_food() as Food
@@ -307,6 +366,14 @@ func _place_item_on_counter(item: usable_object, counter: Countertop) -> void:
 func _take_item_from_counter(counter: Countertop) -> void:
 	var item := counter.remove_item()
 	if item: _hold_item(item)
+		item_take_off_cutting_board = false
+		
+func _take_dish_from_station(station: Sink) -> void:
+	var dish := station.remove_dish() as BowlPlate
+	if dish:
+		dish.get_parent().remove_child(dish)
+		_hold_item(dish)
+		item_take_off_sink = false
 
 func _hold_item(item: usable_object) -> void:
 	if item.get_parent():
@@ -330,7 +397,10 @@ func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
 		# for food it removes from slot and deletes completely
 		held_item_slot.remove_child(held_node)
 		trash_can.dispose_held_item(held_node)
-
+		
+func _check_temperature(item: Node2D) -> void:
+	print(item.name + " is " + str(item.temp))
+	UI.TriggerThermometer(item)
 
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
 
@@ -345,3 +415,9 @@ func get_held_item() -> usable_object:
 	if is_holding_an_item():
 		return $heldItem.get_child(0) as usable_object
 	return null
+
+''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
+
+# allows linking to UI for conditional displaying
+func LinkUI(ui: Node2D):
+	UI = ui

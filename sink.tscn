@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d0mp41otyxh5w"]
+
+[ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_0f0hj"]
+[ext_resource type="Script" uid="uid://dljxjbx0dcg7r" path="res://sink.gd" id="2_hg6cf"]
+[ext_resource type="Texture2D" uid="uid://brhlr5f8824rf" path="res://assets/sink_clean.png" id="3_0ia01"]
+
+[node name="Usable_Object" unique_id=1798977111 instance=ExtResource("1_0f0hj")]
+script = ExtResource("2_hg6cf")
+type = 0
+held_item = []
+
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+texture_filter = 1
+texture = ExtResource("3_0ia01")
