@@ -28,6 +28,9 @@ var item_cook = false
 var item_check_temperature = false
 var item_take_from_spawner = false
 var item_throw_away = false
+var item_place_on_counter = false
+var item_take_off_counter = false
+var item_submit_dish = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -169,6 +172,9 @@ func _reset_context_actions() -> void:
 	item_check_temperature = false
 	item_take_from_spawner = false
 	item_throw_away = false
+	item_place_on_counter = false
+	item_take_off_counter = false
+	item_submit_dish = false
 
 
 # Add interactable objects here so _get_interactable() works, this helper exists for modularity
@@ -180,6 +186,7 @@ func _is_valid_interactable(node: Node) -> bool:
 		or node is BowlPlate
 		or node is FoodSpawner
 		or node is TrashCan
+		or node is Countertop
 	)
 
 
@@ -215,7 +222,7 @@ func _get_interactable() -> Node2D:
 		var dist_sq := global_position.distance_squared_to(target.global_position)
 
 		# prioritize stations when holding an item so dropping onto a station feels more responsive
-		if is_holding and (target is Stove or target is CuttingBoard or target is BowlPlate):
+		if is_holding and (target is Stove or target is CuttingBoard or target is BowlPlate or target is Countertop):
 			dist_sq *= 0.5
 
 		if dist_sq < best_dist_sq:

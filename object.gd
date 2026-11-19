@@ -1,8 +1,6 @@
 #@abstract
 class_name usable_object extends Node2D
 
-
-
 @export var contaminated = false;
 @export var salmonella = false
 @export var e_coli = false
@@ -15,8 +13,6 @@ func _ready() -> void:
 	contaminated = false;
 	salmonella = false
 	e_coli = false
-	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

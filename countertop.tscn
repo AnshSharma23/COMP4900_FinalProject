@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ckdrt4btlbn77"]
+
+[ext_resource type="Script" uid="uid://crucsq2ox765j" path="res://countertop.gd" id="1_gip20"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_o3ra7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3ra7"]
+size = Vector2(126, 126)
+
+[node name="Countertop" type="StaticBody2D" unique_id=1976386498]
+scale = Vector2(0.2, 0.2)
+collision_layer = 2
+script = ExtResource("1_gip20")
+
+[node name="CounterVisualBoundary" type="Sprite2D" parent="." unique_id=1722199418]
+modulate = Color(0.70980394, 0.6666667, 0.6, 1)
+z_index = 1
+position = Vector2(1.0192394e-05, -2.6226044e-06)
+scale = Vector2(116, 116)
+texture = SubResource("CanvasTexture_o3ra7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763861909]
+scale = Vector2(1.15, 1.15)
+shape = SubResource("RectangleShape2D_o3ra7")
+
+[node name="TempLabel" type="Label" parent="." unique_id=943590146]
+z_index = 2
+offset_left = -51.0
+offset_top = -37.0
+offset_right = 51.0
+offset_bottom = 38.0
+text = "countertop
+surface
+(placeholder)"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

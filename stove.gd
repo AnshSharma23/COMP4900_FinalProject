@@ -1,6 +1,5 @@
 class_name Stove extends ContainerHolder
 
-
 const TEMP_INCREMENT_TIMER = 0.4
 const TEMP_INCREMENT_AMOUNT = 0.5
 
@@ -20,7 +19,6 @@ func _ready() -> void:
 	movable_item = false
 	
 	super._ready()
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -33,7 +31,6 @@ func _process(delta: float) -> void:
 	
 	check_contaminated()
 	super._process(delta)
-	pass
 
 func add_food(f:Food):
 	if held_item.is_empty():

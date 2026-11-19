@@ -1,6 +1,5 @@
 class_name ContainerHolder extends usable_object
 
-
 @export var held_item = [];
 
 

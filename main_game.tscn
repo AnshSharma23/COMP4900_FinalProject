@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="13_qpaub"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="15_ordmg"]
+[ext_resource type="PackedScene" uid="uid://ckdrt4btlbn77" path="res://countertop.tscn" id="16_borgi"]
+[ext_resource type="PackedScene" uid="uid://dy4j0igusd2pw" path="res://submission_countertop.tscn" id="17_ih6an"]
 
 [sub_resource type="Gradient" id="Gradient_ykeeq"]
 colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
@@ -26,6 +28,9 @@ height = 6
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
 diffuse_texture = SubResource("GradientTexture2D_ykeeq")
+
+[sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
+font_size = 12
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 script = ExtResource("1_ykeeq")
@@ -108,3 +113,56 @@ position = Vector2(743, 420)
 scale = Vector2(0.2, 0.2)
 food_item = 11
 preview_texture = ExtResource("14_an1vu")
+
+[node name="StandardCTopGroup" type="Node2D" parent="." unique_id=1034969915]
+
+[node name="TempCountertopSurface" parent="StandardCTopGroup" unique_id=2071475959 instance=ExtResource("4_6bm6p")]
+position = Vector2(504.99997, 351.00003)
+scale = Vector2(0.825, 0.2)
+
+[node name="TempCountertopLabel" type="Label" parent="StandardCTopGroup" unique_id=717856107]
+offset_left = 445.0
+offset_top = 366.0
+offset_right = 566.0
+offset_bottom = 383.0
+text = "normal counter here"
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CTop1" parent="StandardCTopGroup" unique_id=1976386498 instance=ExtResource("16_borgi")]
+position = Vector2(466.00003, 351.00003)
+
+[node name="CTop2" parent="StandardCTopGroup" unique_id=114008636 instance=ExtResource("16_borgi")]
+position = Vector2(492, 351)
+
+[node name="CTop3" parent="StandardCTopGroup" unique_id=325865332 instance=ExtResource("16_borgi")]
+position = Vector2(518.00006, 351.00003)
+
+[node name="CTop4" parent="StandardCTopGroup" unique_id=720824476 instance=ExtResource("16_borgi")]
+position = Vector2(544, 351)
+
+[node name="SubmissionCTopGroup" type="Node2D" parent="." unique_id=1527930637]
+
+[node name="TempSubmissionCTSurface" parent="SubmissionCTopGroup" unique_id=2030004788 instance=ExtResource("4_6bm6p")]
+position = Vector2(798, 208)
+scale = Vector2(0.62, 0.2)
+
+[node name="TempSubmissionCTLabel" type="Label" parent="SubmissionCTopGroup" unique_id=83709853]
+offset_left = 726.0
+offset_top = 223.0
+offset_right = 871.0
+offset_bottom = 240.0
+text = "submission counter here"
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubCTop1" parent="SubmissionCTopGroup" unique_id=466837656 instance=ExtResource("17_ih6an")]
+position = Vector2(770.99994, 207.99998)
+
+[node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=1056950095 instance=ExtResource("17_ih6an")]
+position = Vector2(797.99994, 207.99998)
+
+[node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=23640183 instance=ExtResource("17_ih6an")]
+position = Vector2(824.99994, 207.99998)

@@ -13,14 +13,13 @@ func _ready() -> void:
 	order._ready()
 	active_orders.append(order);
 	print(order.order_type)
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_expired_orders()
 	check_make_new_order()
-	pass
+
 
 func check_make_new_order():
 	if $OrderTimer.is_stopped() || $OrderTimer.wait_time <= 0:
