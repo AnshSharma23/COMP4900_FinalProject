@@ -39,6 +39,7 @@ script = ExtResource("1_ykeeq")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
 modulate = Color(0.42394415, 0.42394415, 0.42394415, 1)
+z_index = -9
 position = Vector2(640, 360)
 scale = Vector2(160, 90)
 texture = SubResource("CanvasTexture_ihbon")
@@ -71,31 +72,32 @@ position = Vector2(278, 317)
 scale = Vector2(0.2, 3)
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
-position = Vector2(578, 241)
+position = Vector2(648, 244)
 
 [node name="BowlPlate" parent="." unique_id=1539697765 instance=ExtResource("7_f52ns")]
-position = Vector2(620, 231)
+position = Vector2(614, 240)
 
 [node name="CuttingBoard" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
-position = Vector2(526, 246)
+position = Vector2(581, 235)
 
 [node name="Lettuce" parent="." unique_id=218944300 instance=ExtResource("6_2pltu")]
-position = Vector2(660, 249)
+position = Vector2(681, 249)
 item = 3
 
 [node name="Cheese" parent="." unique_id=2136241032 instance=ExtResource("6_2pltu")]
-position = Vector2(696, 263)
+position = Vector2(714, 254)
 item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
-position = Vector2(486, 255)
+position = Vector2(547, 235)
+scale = Vector2(1.25, 1.25)
 
 [node name="Trash" parent="." unique_id=1811946630 instance=ExtResource("10_mf81u")]
 position = Vector2(743, 310)
 scale = Vector2(0.2, 0.2)
 
 [node name="OrderManager" parent="." unique_id=1344228537 instance=ExtResource("15_ordmg")]
-position = Vector2(820, 372)
+position = Vector2(967, 354)
 
 [node name="ChickenSpawner" parent="." unique_id=1315647313 instance=ExtResource("11_02kkc")]
 position = Vector2(743, 349)
@@ -115,6 +117,7 @@ food_item = 11
 preview_texture = ExtResource("14_an1vu")
 
 [node name="StandardCTopGroup" type="Node2D" parent="." unique_id=1034969915]
+position = Vector2(-26, -116)
 
 [node name="TempCountertopSurface" parent="StandardCTopGroup" unique_id=2071475959 instance=ExtResource("4_6bm6p")]
 position = Vector2(504.99997, 351.00003)

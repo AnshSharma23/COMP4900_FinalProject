@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ckdrt4btlbn77"]
 
 [ext_resource type="Script" uid="uid://crucsq2ox765j" path="res://countertop.gd" id="1_gip20"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="2_salm"]
+[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="3_ecoli"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_o3ra7"]
 
@@ -14,7 +16,7 @@ script = ExtResource("1_gip20")
 
 [node name="CounterVisualBoundary" type="Sprite2D" parent="." unique_id=1722199418]
 modulate = Color(0.70980394, 0.6666667, 0.6, 1)
-z_index = 1
+z_index = -2
 position = Vector2(1.0192394e-05, -2.6226044e-06)
 scale = Vector2(116, 116)
 texture = SubResource("CanvasTexture_o3ra7")
@@ -24,7 +26,7 @@ scale = Vector2(1.15, 1.15)
 shape = SubResource("RectangleShape2D_o3ra7")
 
 [node name="TempLabel" type="Label" parent="." unique_id=943590146]
-z_index = 2
+z_index = -1
 offset_left = -51.0
 offset_top = -37.0
 offset_right = 51.0
@@ -35,3 +37,33 @@ surface
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="ObjectSprite" type="Node2D" parent="."]
+z_index = 0
+
+[node name="Contaminated" type="Node2D" parent="ObjectSprite"]
+scale = Vector2(3, 3)
+
+[node name="salmonella" type="TextureRect" parent="ObjectSprite/Contaminated"]
+visible = false
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("2_salm")
+
+[node name="e_coli" type="TextureRect" parent="ObjectSprite/Contaminated"]
+visible = false
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("3_ecoli")
+
+[node name="floor_debris" type="TextureRect" parent="ObjectSprite/Contaminated"]
+visible = false
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("2_salm")

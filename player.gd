@@ -59,6 +59,7 @@ func object_controller():
 			item_place_on_stove = true
 			if Input.is_action_just_pressed("drop_off"):
 				_place_food_on_station(held_food, stove)
+				item_place_on_stove = false
 				return
 		elif held_node == null:
 			item_take_off_stove = true
@@ -75,6 +76,7 @@ func object_controller():
 			item_place_on_cutting_board = true
 			if Input.is_action_just_pressed("drop_off"):
 				_place_food_on_station(held_food, board)
+				item_place_on_cutting_board = false
 				print(board.held_item[0])
 				return
 		elif held_node == null:
@@ -87,6 +89,7 @@ func object_controller():
 						board.cut_food()
 				if Input.is_action_just_pressed("pick_up"):
 					_take_food_from_station(board)
+					item_take_off_cutting_board = false
 					return
 
 	# bowlplate_controller() logic
@@ -122,6 +125,53 @@ func object_controller():
 				_trash_item(held_node, target as TrashCan)
 				item_throw_away = false
 				return
+	
+	# submission countertop logic (must come before Countertop since it extends Countertop)
+	elif target is SubmissionCountertop:
+		var sub_counter := target as SubmissionCountertop
+		if held_node is usable_object and sub_counter.can_place_item(held_node as usable_object):
+			item_submit_dish = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_item_on_counter(held_node as usable_object, sub_counter)
+				item_submit_dish = false
+				return
+		elif held_node == null and sub_counter.can_remove_item():
+			item_take_off_counter = true
+			if Input.is_action_just_pressed("pick_up"):
+				_take_item_from_counter(sub_counter)
+				item_take_off_counter = false
+				return
+
+	# standard countertop logic
+	elif target is Countertop:
+		var counter := target as Countertop
+		var placed_item := counter.get_placed_item()
+
+		if held_node is usable_object and counter.can_place_item(held_node as usable_object):
+			item_place_on_counter = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_item_on_counter(held_node as usable_object, counter)
+				item_place_on_counter = false
+				return
+		elif held_food != null and placed_item is BowlPlate:
+			# Allow plating food directly onto a plate sitting on a countertop
+			item_place_in_bowlplate = true
+			if Input.is_action_just_pressed("drop_off"):
+				var bowlplate := placed_item as BowlPlate
+				held_item_slot.remove_child(held_food)
+				bowlplate.add_food(held_food)
+				bowlplate.add_child(held_food)
+				held_food.ghost()
+				item_place_in_bowlplate = false
+				return
+		elif held_node == null and counter.can_remove_item():
+			item_take_off_counter = true
+			if Input.is_action_just_pressed("pick_up"):
+				_take_item_from_counter(counter)
+				item_take_off_counter = false
+				return
+
+
 
 	# placement_controller() logic
 	if held_node == null and target is usable_object and target.movable_item:
@@ -210,13 +260,17 @@ func _get_interactable() -> Node2D:
 	for candidate in candidates:
 
 		var target: Node2D = candidate
+
 		# unwrap collision child if the script is on the parent node
 		if not _is_valid_interactable(target) and target.get_parent() is Node2D:
-			if target.get_parent() is Node2D:
-				target = target.get_parent()
+			target = target.get_parent()
 
 		# this is needed so walls (and other collidable non-interactables) get ignored
 		if not _is_valid_interactable(target):
+			continue
+		
+		# skip empty countertops when hands are empty so they don't block nearby loose items
+		if not is_holding and target is Countertop and not (target as Countertop).can_remove_item():
 			continue
 
 		var dist_sq := global_position.distance_squared_to(target.global_position)
@@ -239,15 +293,20 @@ func _place_food_on_station(food_item: Food, station: Node) -> void:
 	station.add_food(food_item)
 	station.add_child(food_item)
 	food_item.visual_colission_emplace()
-	item_place_on_cutting_board = false
-	item_place_on_stove = false
 
 func _take_food_from_station(station: Node) -> void:
 	var food_item := station.remove_food() as Food
 	if food_item:
 		food_item.get_parent().remove_child(food_item)
 		_hold_item(food_item)
-		item_take_off_cutting_board = false
+
+func _place_item_on_counter(item: usable_object, counter: Countertop) -> void:
+	held_item_slot.remove_child(item)
+	counter.place_item(item)
+
+func _take_item_from_counter(counter: Countertop) -> void:
+	var item := counter.remove_item()
+	if item: _hold_item(item)
 
 func _hold_item(item: usable_object) -> void:
 	if item.get_parent():
@@ -260,6 +319,7 @@ func _drop_held_item(item: Node2D) -> void:
 	get_tree().root.add_child(item)
 	if item is usable_object:
 		item.visual_colission_reset_to_world()
+		item.contaminate_floor_debris()
 	item.global_position = global_position
 
 func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:

@@ -13,7 +13,7 @@ item = 0
 
 [node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
 texture_filter = 1
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.85, 0.85)
 texture = ExtResource("3_q6vj8")
 
 [node name="COOK" type="TextureRect" parent="ObjectSprite" index="0" unique_id=1639013781]
