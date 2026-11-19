@@ -26,7 +26,8 @@ var item_wash = false
 var item_cut = false
 var item_cook = false
 var item_check_temperature = false
-
+var item_take_from_spawner = false
+var item_throw_away = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -96,6 +97,28 @@ func object_controller():
 			held_food.ghost()
 			item_place_in_bowlplate = false
 			return
+	
+	# getting food from a food spawner logic
+	elif target is FoodSpawner:
+		var spawner := target as FoodSpawner
+		if held_node == null:
+			item_take_from_spawner = true
+			if Input.is_action_just_pressed("pick_up"):
+				var new_food = spawner.spawn_food()
+				if new_food:
+					_hold_item(new_food)
+				item_take_from_spawner = false
+				return
+	
+	# throwing away food or the food on a dish logic
+	elif target is TrashCan:
+		var can_trash_plate := held_node is BowlPlate and not (held_node as BowlPlate).held_item.is_empty()
+		if held_food != null or can_trash_plate:
+			item_throw_away = true
+			if Input.is_action_just_pressed("drop_off"):
+				_trash_item(held_node, target as TrashCan)
+				item_throw_away = false
+				return
 
 	# placement_controller() logic
 	if held_node == null and target is usable_object and target.movable_item:
@@ -129,7 +152,7 @@ func movement_controller(delta):
 
 ''' ===== INTERACTION HELPERS & HANDLERS ===== '''
 
-# resets all the flag states
+# Resets all the flag states
 func _reset_context_actions() -> void:
 	item_pick_up = false
 	item_drop_off = false
@@ -144,6 +167,8 @@ func _reset_context_actions() -> void:
 	item_cut = false
 	item_cook = false
 	item_check_temperature = false
+	item_take_from_spawner = false
+	item_throw_away = false
 
 
 # Add interactable objects here so _get_interactable() works, this helper exists for modularity
@@ -153,6 +178,8 @@ func _is_valid_interactable(node: Node) -> bool:
 		or node is Stove 
 		or node is CuttingBoard 
 		or node is BowlPlate
+		or node is FoodSpawner
+		or node is TrashCan
 	)
 
 
@@ -227,3 +254,12 @@ func _drop_held_item(item: Node2D) -> void:
 	if item is usable_object:
 		item.visual_colission_reset_to_world()
 	item.global_position = global_position
+
+func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
+	if held_node is BowlPlate:
+		# keeps the plate in the player's heldItem slot
+		trash_can.dispose_held_item(held_node)
+	elif held_node is Food:
+		# for food it removes from slot and deletes completely
+		held_item_slot.remove_child(held_node)
+		trash_can.dispose_held_item(held_node)

@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://c20ssckmsmb51"]
 
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://player.gd" id="1_4flbx"]
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_sh265"]
-specular_color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+[ext_resource type="Texture2D" uid="uid://x4mxo8ld7ldb" path="res://assets/player_placeholder.png" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
 
@@ -15,9 +13,10 @@ height = 44.0
 motion_mode = 1
 script = ExtResource("1_4flbx")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1330436166]
-scale = Vector2(20, 20)
-texture = SubResource("CanvasTexture_sh265")
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1833549700]
+position = Vector2(5.9604645e-07, -2.3841858e-07)
+scale = Vector2(0.078125, 0.078125)
+texture = ExtResource("2_onrkg")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 shape = SubResource("RectangleShape2D_dkp6t")

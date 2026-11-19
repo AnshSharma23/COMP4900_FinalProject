@@ -222,3 +222,32 @@ func check_Pasta() -> bool:
 		return true
 	else:
 		return false;
+
+# helper to make the trash work
+func clear_plate() -> void:
+	for food in held_item:
+		if is_instance_valid(food):
+			food.queue_free()
+	held_item.clear()
+
+	meal_type = Meal.NONE
+	completed = false
+	safe_meal = false
+	contaminated = false
+	salmonella = false
+	e_coli = false
+
+	var components := [
+		$ObjectSprite/Pasta/component_pasta,
+		$ObjectSprite/Pasta/component_tomato,
+		$ObjectSprite/CaesarSalad/component_lettuce,
+		$ObjectSprite/CaesarSalad/component_chicken,
+		$ObjectSprite/CaesarSalad/component_cheese,
+		$ObjectSprite/BahnMi/component_bread,
+		$ObjectSprite/BahnMi/component_pork,
+		$ObjectSprite/BahnMi/component_cucumber,
+		$ObjectSprite/BahnMi/component_carrot,
+	]
+	for comp in components:
+		comp.visible = false
+		comp.modulate = Color.WHITE
