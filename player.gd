@@ -86,6 +86,45 @@ func object_controller():
 					_take_food_from_station(board)
 					return
 
+	elif target is Sink: 
+		var sink := target as Sink
+		if held_food and held_food.washable and sink.held_item.is_empty():
+			item_place_on_sink = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_food_on_station(held_food, sink)
+				return
+		elif held_node is BowlPlate and sink.held_item.is_empty():
+			item_place_on_sink = true
+			if Input.is_action_just_pressed("drop_off"):
+				_place_dish_on_station(held_node, sink)
+				return
+		elif held_node == null:
+			if sink.held_item.size() <1:
+				if Input.is_action_just_pressed("cut_food"):
+					sink.wash_hands(self)
+					return
+					
+			item_take_off_sink = true
+			if sink.held_item.size() == 1 and sink.held_item[0] is Food:
+				var f := sink.held_item[0] as Food
+				if not f.food_is_clean():
+					item_wash = true
+					if Input.is_action_just_pressed("cut_food"):
+						sink.wash_food()
+				if Input.is_action_just_pressed("pick_up"):
+					_take_food_from_station(sink)
+					return
+			if sink.held_item.size() == 1 and sink.held_item[0] is BowlPlate:
+				var p := sink.held_item[0] as BowlPlate
+				item_wash = true
+				if Input.is_action_just_pressed("cut_food"):
+					sink.wash_dish()
+					#wash_dish doesn't do anything right now
+					print("dish washed")
+				if Input.is_action_just_pressed("pick_up"):
+					_take_dish_from_station(sink)
+					return
+
 	# bowlplate_controller() logic
 	elif target is BowlPlate and held_food != null:
 		var bowlplate := target as BowlPlate
@@ -234,6 +273,16 @@ func _place_food_on_station(food_item: Food, station: Node) -> void:
 	food_item.visual_colission_emplace()
 	item_place_on_cutting_board = false
 	item_place_on_stove = false
+	item_place_on_sink = false;
+	
+func _place_dish_on_station(dish: BowlPlate, station: Node) -> void:
+	held_item_slot.remove_child(dish)
+	station.add_dish(dish)
+	station.add_child(dish)
+	dish.visual_colission_emplace()
+	item_place_on_cutting_board = false
+	item_place_on_stove = false
+	item_place_on_sink = false;
 
 func _take_food_from_station(station: Node) -> void:
 	var food_item := station.remove_food() as Food
@@ -241,6 +290,13 @@ func _take_food_from_station(station: Node) -> void:
 		food_item.get_parent().remove_child(food_item)
 		_hold_item(food_item)
 		item_take_off_cutting_board = false
+		
+func _take_dish_from_station(station: Sink) -> void:
+	var dish := station.remove_dish() as BowlPlate
+	if dish:
+		dish.get_parent().remove_child(dish)
+		_hold_item(dish)
+		item_take_off_sink = false
 
 func _hold_item(item: usable_object) -> void:
 	if item.get_parent():
