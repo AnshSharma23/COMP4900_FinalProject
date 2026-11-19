@@ -5,6 +5,7 @@ var current_money = 0
 var mistakes_made = 0
 var recent_order_submission_mistakes = []
 var order_scene = preload("res://order.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var order = order_scene.instantiate()
@@ -71,4 +72,3 @@ func _on_zone_body_entered(object: Node2D) -> void:
 			if player.get_held_item() is BowlPlate:
 				var bowlplate = player.get_held_item() as BowlPlate
 				check_order_submission(bowlplate)
-	pass # Replace with function body.

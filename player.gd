@@ -1,5 +1,4 @@
-extends CharacterBody2D
-class_name Chef_Player
+class_name Chef_Player extends CharacterBody2D
 
 const SPEED = 200.0
 const ROTATION_SPEED = 30.0
@@ -99,7 +98,7 @@ func object_controller():
 			item_place_in_bowlplate = false
 			return
 	
-	# getting food from a food spawner logic
+	# getting food from a spawner logic
 	elif target is FoodSpawner:
 		var spawner := target as FoodSpawner
 		if held_node == null:
@@ -200,7 +199,7 @@ func _get_interactable() -> Node2D:
 	var best_dist_sq := INF
 	var is_holding := held_item_slot.get_child_count() > 0
 
-	# iterate through interacting objects to find which is closest, essentially a tie-breaker
+	# iterate through interacting objects to find which is closest
 	for candidate in candidates:
 
 		var target: Node2D = candidate
