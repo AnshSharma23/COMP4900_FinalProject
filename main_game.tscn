@@ -168,4 +168,4 @@ position = Vector2(797.99994, 207.99998)
 position = Vector2(824.99994, 207.99998)
 
 [node name="Usable_Object" parent="." unique_id=1798977111 instance=ExtResource("11_an1vu")]
-position = Vector2(458, 254)
+position = Vector2(411, 233)

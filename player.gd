@@ -366,7 +366,6 @@ func _place_item_on_counter(item: usable_object, counter: Countertop) -> void:
 func _take_item_from_counter(counter: Countertop) -> void:
 	var item := counter.remove_item()
 	if item: _hold_item(item)
-		item_take_off_cutting_board = false
 		
 func _take_dish_from_station(station: Sink) -> void:
 	var dish := station.remove_dish() as BowlPlate
