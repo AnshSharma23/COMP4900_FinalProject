@@ -60,10 +60,10 @@ func object_controller():
 			# print("got here, object is " + str(target))
 			target.container_disinfect()
 
-			# allow disinfecting a cutting board (or any ContainerHolder) on a counter
+			# allow disinfecting a cutting boards
 			if target is Countertop:
 				var placed := (target as Countertop).get_placed_item()
-				if placed is ContainerHolder:
+				if placed is CuttingBoard:
 					(placed as ContainerHolder).container_disinfect()
 	
 	# stove_controller() logic
