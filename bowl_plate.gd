@@ -302,3 +302,5 @@ func clear_plate() -> void:
 	for comp in components:
 		comp.visible = false
 		comp.modulate = Color.WHITE
+	clear_food()
+	

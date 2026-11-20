@@ -69,6 +69,8 @@ func state_clean(clean_level_input:float = 1.0):
 
 func container_dirty(dirty_value:float = 0.0):
 	clean_level = dirty_value
+	floor_debris = true
+	contaminated = true
 
 func container_wash():
 	floor_debris = false
