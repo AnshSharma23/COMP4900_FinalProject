@@ -62,7 +62,7 @@ var washable = false
 var cuttable = false
 var cookable = false
 
-var cut= false
+var cut = false
 var cooked = false
 var washed = false
 
@@ -189,7 +189,11 @@ func food_wash():
 		
 func food_dirty(clean_input:float = 0):
 	clean_level = clean_input
+	$ObjectSprite/Contaminated/floor_debris.visible = true
 	washed = false
+	floor_debris = true
+	food_contaminate()
+	clean_level = 0
 
 func food_is_clean() -> bool:
 	return clean_level == 1 && washed
@@ -305,41 +309,36 @@ func initialize_food():
 			washable = true
 			cuttable = true
 			cookable = false
-			clean_level = 0
-			washed = false
-			contaminated = false
+
+			food_dirty()
 
 		Item.Bell_Pepper:
 			washable = true
 			cuttable = true
 			#cookable = true
-			clean_level = 0
-			washed = false
-			contaminated = false
+
+			food_dirty()
 
 		Item.Carrot:
 			washable = true
 			cuttable = true
 			#cookable = true
-			clean_level = 0
-			washed = false
-			contaminated = false
+
+			food_dirty()
 
 		Item.Tomato:
 			washable = true
 			cuttable = true
 			cookable = true
-			clean_level = 0
-			washed = false
-			contaminated = false
+
+			food_dirty()
 
 		Item.Cucumber:
 			washable = true
 			cuttable = true
 			cookable = false
-			clean_level = 0
-			washed = false
-			contaminated = false
+
+			food_dirty()
 
 		Item.Bread:
 			washable = false
