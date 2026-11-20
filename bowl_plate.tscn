@@ -97,7 +97,7 @@ metadata/_edit_use_anchors_ = true
 scale = Vector2(5, 5)
 
 [node name="component_lettuce" type="TextureRect" parent="ObjectSprite/CaesarSalad" index="0" unique_id=483706406]
-modulate = Color(0.5282358, 0.8061398, 0.21689582, 1)
+modulate = Color(0.5294118, 0.80784315, 0.21568628, 1)
 offset_left = -32.673244
 offset_top = -14.458014
 offset_right = 76.503235
@@ -107,7 +107,7 @@ texture = ExtResource("5_hxfly")
 expand_mode = 1
 
 [node name="component_chicken" type="TextureRect" parent="ObjectSprite/CaesarSalad" index="1" unique_id=204309626]
-modulate = Color(0.8964606, 0.6477444, 0.5193352, 1)
+modulate = Color(0.8980392, 0.64705884, 0.5176471, 1)
 offset_left = 33.326756
 offset_top = -16.458014
 offset_right = 146.5313
@@ -118,7 +118,7 @@ texture = ExtResource("5_hxfly")
 expand_mode = 1
 
 [node name="component_cheese" type="TextureRect" parent="ObjectSprite/CaesarSalad" index="2" unique_id=1956626249]
-modulate = Color(0.837522, 0.81523865, 0.5384335, 1)
+modulate = Color(0.8392157, 0.8156863, 0.5372549, 1)
 offset_left = -25.673243
 offset_top = -13.458012
 offset_right = 89.15031
@@ -128,7 +128,35 @@ texture = ExtResource("5_hxfly")
 expand_mode = 1
 flip_h = true
 
-[node name="Node2D" type="Node2D" parent="ObjectSprite" index="3" unique_id=55702288]
+[node name="MealRuined" type="Node2D" parent="ObjectSprite" index="3" unique_id=412199795]
+scale = Vector2(1, 1.0000001)
+
+[node name="component_ruined" type="TextureRect" parent="ObjectSprite/MealRuined" index="0" unique_id=326993916]
+modulate = Color(0, 0, 0, 1)
+offset_left = -63.923943
+offset_top = -71.56397
+offset_right = 198.60861
+offset_bottom = 203.6821
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("3_hkgb7")
+expand_mode = 1
+flip_h = true
 
 [node name="Contaminated" parent="ObjectSprite" index="4" unique_id=672100723]
 scale = Vector2(2.5, 2.5)
+
+[node name="salmonella" parent="ObjectSprite/Contaminated" index="0" unique_id=934457877]
+visible = true
+
+[node name="e_coli" parent="ObjectSprite/Contaminated" index="1" unique_id=806825142]
+visible = true
+
+[node name="floor_debris" parent="ObjectSprite/Contaminated" index="2" unique_id=202385722]
+modulate = Color(0.36995804, 0.52206707, 0.26789907, 1)
+offset_left = -22.0
+offset_top = -15.0
+offset_right = 22.0
+offset_bottom = 17.0
+expand_mode = 0
+flip_h = false
+flip_v = false
