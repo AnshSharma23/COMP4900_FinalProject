@@ -15,7 +15,6 @@ font_size = 24
 font_size = 45
 
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
-font_size = 50
 
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_kxhmu")
@@ -120,3 +119,10 @@ text = "Game Over"
 label_settings = SubResource("LabelSettings_ga8is")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TempOrders" type="CanvasLayer" parent="." unique_id=344878084]
+
+[node name="GridContainer" type="GridContainer" parent="TempOrders" unique_id=633026838]
+offset_top = 44.0
+offset_right = 171.0
+offset_bottom = 145.0
