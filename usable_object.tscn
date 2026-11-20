@@ -34,10 +34,13 @@ offset_right = 17.0
 offset_bottom = 17.0
 texture = ExtResource("3_m0i5e")
 
-[node name="floor_debris" type="TextureRect" parent="ObjectSprite/Contaminated"]
-visible = false
-offset_left = -12.0
-offset_top = -15.0
-offset_right = 20.0
-offset_bottom = 17.0
+[node name="floor_debris" type="TextureRect" parent="ObjectSprite/Contaminated" unique_id=851254554]
+modulate = Color(0.23585719, 0.2882877, 0.10545217, 1)
+offset_left = -17.0
+offset_top = -11.0
+offset_right = 18.21875
+offset_bottom = 12.0
 texture = ExtResource("2_0rwqs")
+expand_mode = 1
+flip_h = true
+flip_v = true

@@ -25,12 +25,14 @@ func add_dish(d:BowlPlate):
 		print("Cannot Add to Sink")
 
 func wash_food():
-	print("FOOD WASHED!!!!!!!!!!")
 	if held_item.size() == 1:
 		var f:Food = held_item.get(0)
 		if f.washable:
 			f.washed = true
-			print(f.washed)	
+			f.food_wash()
+			f.check_safe_to_eat()
+			floor_debris = false
+			container_wash()
 
 func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1

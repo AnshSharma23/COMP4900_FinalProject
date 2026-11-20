@@ -49,6 +49,7 @@ func check_contaminated():
 				e_coli = true
 				state_contaminated(true)
 			if f.floor_debris:
+				container_dirty(0.0)
 				floor_debris = true
 				state_contaminated(true)
 
@@ -63,18 +64,24 @@ func check_contaminated():
 func state_contaminated(state:bool):
 	contaminated = state
 
-func state_clean(clean_level_input:int):
+func state_clean(clean_level_input:float = 1.0):
 	clean_level = clean_level_input
 
 func container_dirty(dirty_value:float = 0.0):
 	clean_level = dirty_value
 
 func container_wash():
-	state_contaminated(true);
-
+	floor_debris = false
+	state_clean()
+	check_contaminated()
+	
 func container_disinfect():
 	salmonella = false
 	e_coli = false
 	floor_debris = false
+	$ObjectSprite/Contaminated/salmonella.visible = false
+	$ObjectSprite/Contaminated/floor_debris.visible = false
+	$ObjectSprite/Contaminated/e_coli.visible = false
+	state_clean()
 	state_contaminated(false)
 	check_contaminated()
