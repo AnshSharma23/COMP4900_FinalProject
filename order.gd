@@ -89,15 +89,13 @@ func _ready() -> void:
 			
 			timer.wait_time = pasta_time
 			timer.start()
-			
-	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass 
 
-func get_gain()->int:
+func get_gain() -> int:
 	if timer.time_left > timer.wait_time/2:
 		return gain * 2
 	return gain;

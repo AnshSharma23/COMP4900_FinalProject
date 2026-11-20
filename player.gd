@@ -200,8 +200,9 @@ func object_controller():
 				_place_item_on_counter(held_node as usable_object, counter)
 				item_place_on_counter = false
 				return
+
+		# allows plating food directly onto a plate sitting on a countertop
 		elif held_food != null and placed_item is BowlPlate:
-			# Allow plating food directly onto a plate sitting on a countertop
 			item_place_in_bowlplate = true
 			if Input.is_action_just_pressed("drop_off"):
 				var bowlplate := placed_item as BowlPlate
@@ -211,14 +212,41 @@ func object_controller():
 				held_food.ghost()
 				item_place_in_bowlplate = false
 				return
+		
+		# allows using a cutting board when it is on a countertop, duplicates some logic but wtv
+		elif placed_item is CuttingBoard:
+			var board := placed_item as CuttingBoard
+			if held_food and held_food.cuttable and board.held_item.is_empty():
+				item_place_on_cutting_board = true
+				if Input.is_action_just_pressed("drop_off"):
+					_place_food_on_station(held_food, board)
+					item_place_on_cutting_board = false
+					return
+			elif held_node == null:
+				if board.held_item.size() == 1 and board.held_item[0] is Food:
+					item_take_off_cutting_board = true
+					var f := board.held_item[0] as Food
+					if not f.food_is_cut():
+						item_cut = true
+						if Input.is_action_just_pressed("cut_food"):
+							board.cut_food()
+					if Input.is_action_just_pressed("pick_up"):
+						_take_food_from_station(board)
+						item_take_off_cutting_board = false
+						return
+				elif counter.can_remove_item():
+					item_take_off_counter = true
+					if Input.is_action_just_pressed("pick_up"):
+						_take_item_from_counter(counter)
+						item_take_off_counter = false
+						return
+
 		elif held_node == null and counter.can_remove_item():
 			item_take_off_counter = true
 			if Input.is_action_just_pressed("pick_up"):
 				_take_item_from_counter(counter)
 				item_take_off_counter = false
 				return
-
-
 
 	# placement_controller() logic
 	if held_node == null and target is usable_object and target.movable_item:
@@ -322,8 +350,8 @@ func _get_interactable() -> Node2D:
 
 		var dist_sq := global_position.distance_squared_to(target.global_position)
 
-		# prioritize stations when holding an item so dropping onto a station feels more responsive
-		if is_holding and (target is Stove or target is CuttingBoard or target is BowlPlate or target is Countertop):
+		# prioritize these stations to be dropped into
+		if is_holding and (target is Stove or target is CuttingBoard or target is BowlPlate or target is Countertop or target is Sink):
 			dist_sq *= 0.5
 
 		if dist_sq < best_dist_sq:

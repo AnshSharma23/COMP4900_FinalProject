@@ -34,9 +34,8 @@ func _ready() -> void:
 	money_updated.emit(money_earned)
 	orders_updated.emit(active_orders)
 
-	# for testing, delete later
-	money_earned = 100
-	active_orders = true
+	# place all the starting items on countertops
+	_place_starting_items()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,3 +48,12 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()
+
+
+# Handles automatically placing items on countertops when the game starts
+func _place_starting_items() -> void:
+	$StandardCTopGroup1/CTop4.place_item($CuttingBoard)
+	$StandardCTopGroup2/CTop1.place_item($BowlPlate)
+	$StandardCTopGroup2/CTop2.place_item($Chicken)
+	$StandardCTopGroup2/CTop3.place_item($Lettuce)
+	$StandardCTopGroup2/CTop4.place_item($Cheese)

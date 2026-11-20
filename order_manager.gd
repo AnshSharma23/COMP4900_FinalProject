@@ -62,10 +62,9 @@ func check_order_submission(given_meal:BowlPlate):
 						print("E.Coli Contaminated Order Submitted")
 					if given_meal.floor_debris:
 						mistakes_made += 1
-						recent_order_submission_mistakes.append("Contaminated with Floor Debris, do not drop food on the floor!")
+						recent_order_submission_mistakes.append("Contaminated with Floor Debris, do not drop stuff on the floor!")
 						print("Floor Debris Contaminated Order Submitted")
 
-					
 				given_meal.clear_plate()
 				active_orders.erase(o)
 				o.queue_free()
