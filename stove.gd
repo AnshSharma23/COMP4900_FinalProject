@@ -47,7 +47,7 @@ func cook_food():
 			f.food_increment_temp(TEMP_INCREMENT_AMOUNT)
 			f.check_cooked_temps()
 			raise_temp()
-			print(temp)
+			# print(temp) # commenting this out just to clear the messages a bit
 			if temp >= f.temp:
 				$DegreeChange.start(TEMP_INCREMENT_TIMER/2)
 			else:
