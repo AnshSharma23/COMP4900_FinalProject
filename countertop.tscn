@@ -9,6 +9,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o3ra7"]
 size = Vector2(126, 126)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6akyk"]
+font_size = 90
+
 [node name="Countertop" type="StaticBody2D" unique_id=1976386498]
 scale = Vector2(0.2, 0.2)
 collision_layer = 2
@@ -27,13 +30,12 @@ shape = SubResource("RectangleShape2D_o3ra7")
 
 [node name="TempLabel" type="Label" parent="." unique_id=943590146]
 z_index = -1
-offset_left = -51.0
-offset_top = -37.0
-offset_right = 51.0
-offset_bottom = 38.0
-text = "countertop
-surface
-(placeholder)"
+offset_left = -50.0
+offset_top = -65.0
+offset_right = 52.0
+offset_bottom = 59.0
+text = "C"
+label_settings = SubResource("LabelSettings_6akyk")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

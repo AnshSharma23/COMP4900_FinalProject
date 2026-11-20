@@ -51,10 +51,13 @@ func check_order_submission(given_meal:BowlPlate):
 		if o is Order:
 			var meal_order = o as Order
 			if !meal_order.check_expired() && given_meal.completed && given_meal.meal_type == meal_order.order:
+
+				# good dish
 				if given_meal.check_safe_to_eat_meal():
 					current_money += meal_order.get_gain()
 					print("Good Order Submitted! Current Money = $" + str(current_money))
-					
+
+				# bad dish
 				else:
 					if given_meal.salmonella:
 						mistakes_made += 1

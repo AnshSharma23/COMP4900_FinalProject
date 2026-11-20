@@ -1,8 +1,8 @@
 class_name Food extends usable_object
 
 const FRIDGE_TEMP = 0
-const CHICKEN_WHOLE_SAFE_TEMP = 74.0
-const CHICKEN_CUT_SAFE_TEMP = 78.0
+const CHICKEN_WHOLE_SAFE_TEMP = 78.0
+const CHICKEN_CUT_SAFE_TEMP = 74.0
 const BEEF_PORK_WHOLE_SAFE_TEMP = 63.0
 const BEEF_PORK_CUT_SAFE_TEMP = 71.0 #Technically ground
 const PASTA_SAFE_TEMP = 71.0 

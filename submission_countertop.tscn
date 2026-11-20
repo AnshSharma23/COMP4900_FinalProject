@@ -8,9 +8,5 @@ script = ExtResource("2_igidd")
 
 [node name="TempLabel" parent="." index="2" unique_id=943590146]
 offset_left = -67.0
-offset_top = -39.0
 offset_right = 68.0
-offset_bottom = 36.0
-text = "submit order
-ctop surface
-(placeholder)"
+text = "S"

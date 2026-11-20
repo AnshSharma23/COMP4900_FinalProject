@@ -14,6 +14,9 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_q3gwp"]
 font_size = 45
 
+[sub_resource type="LabelSettings" id="LabelSettings_40hph"]
+font_size = 24
+
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
 
 [node name="UserInterface" type="Node2D" unique_id=459023877]
@@ -56,34 +59,42 @@ text = "Day/Time info"
 label_settings = SubResource("LabelSettings_6bm6p")
 horizontal_alignment = 2
 
-[node name="Thermometer" type="Node2D" parent="." unique_id=281987935]
+[node name="Thermometer" type="CanvasLayer" parent="." unique_id=295555836]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Thermometer" unique_id=295555836]
-visible = false
+[node name="ThermometerControl" type="Control" parent="Thermometer" unique_id=995474263]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
 
-[node name="ColorRect" type="ColorRect" parent="Thermometer/CanvasLayer" unique_id=666218644]
+[node name="ColorRect" type="ColorRect" parent="Thermometer/ThermometerControl" unique_id=666218644]
 z_index = 5
-offset_top = 606.0
+layout_mode = 0
+offset_top = -113.0
 offset_right = 309.0
-offset_bottom = 719.0
 color = Color(0.86761904, 0.017228907, 0.21411446, 1)
 
-[node name="ColorRect2" type="ColorRect" parent="Thermometer/CanvasLayer" unique_id=1540215088]
+[node name="ColorRect2" type="ColorRect" parent="Thermometer/ThermometerControl" unique_id=1540215088]
 z_index = 5
+layout_mode = 0
 offset_left = 18.0
-offset_top = 622.0
+offset_top = -97.0
 offset_right = 203.0
-offset_bottom = 703.0
+offset_bottom = -16.0
 color = Color(0.25895667, 0.00088086195, 0.037028324, 1)
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Thermometer/CanvasLayer" unique_id=1814009259]
+[node name="Label" type="Label" parent="Thermometer/ThermometerControl" unique_id=1814009259]
 z_index = 6
+layout_mode = 0
 offset_left = 32.0
-offset_top = 631.0
+offset_top = -88.0
 offset_right = 131.0
-offset_bottom = 694.0
+offset_bottom = -25.0
 text = "67°C"
 label_settings = SubResource("LabelSettings_q3gwp")
+metadata/_edit_use_anchors_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1063443188]
 
@@ -93,16 +104,21 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -163.0
-offset_top = -127.0
+offset_left = -315.0
+offset_top = -301.0
+offset_right = -14.0
+offset_bottom = -17.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "W,A,S,D = Move
-Q,E = Wipe surface
-R = Drop off
-1 = action to object
+E = Pickup Item
+R = Drop Item
+Q = Disinfect surface
+1 = Action to object
 2 = Check meat temp"
+label_settings = SubResource("LabelSettings_40hph")
 horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 

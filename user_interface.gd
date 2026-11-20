@@ -3,8 +3,8 @@ extends Node2D
 const thermometerTime: float = 2.0
 
 @onready var playerData = get_tree().get_first_node_in_group("player")
-@onready var thermometerDisplay = $Thermometer/CanvasLayer
-@onready var thermometerText = $Thermometer/CanvasLayer/Label
+@onready var thermometerDisplay = $Thermometer/ThermometerControl
+@onready var thermometerText = $Thermometer/ThermometerControl/Label
 
 var checkingTemp: bool = false
 var checkingFood: Food = null
@@ -14,7 +14,10 @@ var timer: float = 0.0
 func _ready() -> void:
 	print(playerData)
 	playerData.LinkUI(self)
+
+	# preset visibility so I can still see stuff in the inspector
 	$GameOver/Label.visible = false
+	thermometerDisplay.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -63,4 +66,4 @@ func OnGameEnd(win:bool):
 		$GameOver/Label.text = "You Lose"
 		
 func _on_time_updated(time: float) -> void:
-	$Stats/StatsVBox/LevelTime.text = str(snapped(time, 1)) + " Time Remaining"
+	$Stats/StatsVBox/LevelTime.text = "Time Remaining: " + str(snapped(time, 1))

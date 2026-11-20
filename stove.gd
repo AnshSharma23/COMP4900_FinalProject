@@ -7,8 +7,6 @@ const SURFACE_SALMONELLA_SAFE_TEMP = 74.0 #kills salmonella on the surface
 const SURFACE_ECOLI_INSTANT_SAFE_TEMP = 71.0 #Kills instanly
 const SURFACE_ECOLI_CARRYOVER_SAFE_TEMP = 65.0 #Kills within 3 minutes
 
-
-
 const ROOM_TEMP = 20
 const MAX_TEMP = 200
 var temp = ROOM_TEMP
@@ -19,7 +17,6 @@ func _ready() -> void:
 	movable_item = false
 	
 	super._ready()
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

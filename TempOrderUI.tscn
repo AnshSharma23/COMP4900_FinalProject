@@ -3,39 +3,44 @@
 [ext_resource type="Script" uid="uid://cgj1e7akh5wr6" path="res://temp_order_ui.gd" id="1_40hph"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="1_tnvtv"]
 
-[node name="Control" type="Label" unique_id=899421201]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.0
-offset_right = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Caesar Salad 
-Cut & Cooked Chicken
-Cut Lettuce
-Cut Cheese"
+[sub_resource type="LabelSettings" id="LabelSettings_40hph"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_8ag38"]
+font_size = 20
+
+[node name="OrderCanvas" type="MarginContainer" unique_id=447075458]
 script = ExtResource("1_40hph")
+
+[node name="OrderText" type="Label" parent="." unique_id=899421201]
+layout_mode = 2
+text = "Caesar Salad
+> Chicken (Cut & Cooked)
+> Lettuce (Cut)
+> Cheese (Cut)
+"
+label_settings = SubResource("LabelSettings_40hph")
+
+[node name="TextureRect" type="TextureRect" parent="OrderText" unique_id=266411387]
+texture_filter = 1
+layout_mode = 0
+offset_left = 151.0
+offset_top = 1.0
+offset_right = 185.0
+offset_bottom = 35.0
+texture = ExtResource("1_tnvtv")
+stretch_mode = 3
+
+[node name="Time" type="Label" parent="OrderText" unique_id=823372202]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 4.0
+offset_right = 234.0
+offset_bottom = 32.0
+text = "Time"
+label_settings = SubResource("LabelSettings_8ag38")
 
 [node name="Timer" type="Timer" parent="." unique_id=637553558]
 wait_time = 120.0
 one_shot = true
 autostart = true
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=266411387]
-texture_filter = 1
-layout_mode = 0
-offset_left = 99.0
-offset_top = -5.0
-offset_right = 139.0
-offset_bottom = 35.0
-texture = ExtResource("1_tnvtv")
-stretch_mode = 3
-
-[node name="Time" type="Label" parent="." unique_id=823372202]
-layout_mode = 0
-offset_left = 136.0
-offset_top = 3.0
-offset_right = 176.0
-offset_bottom = 26.0
-text = "Time"
