@@ -14,6 +14,7 @@ var timer: float = 0.0
 func _ready() -> void:
 	print(playerData)
 	playerData.LinkUI(self)
+	$GameOver/Label.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -53,3 +54,13 @@ func _on_orders_updated(has_active_orders: bool) -> void:
 # Checks if there are orders for the player to tackle (hides UI if none)
 func _on_money_updated(new_amount: int) -> void:
 	$Stats/StatsVBox/MoneyEarned.text = "Money Earned: $" + str(new_amount)
+
+func OnGameEnd(win:bool):
+	$GameOver/Label.visible = true
+	if win:
+		$GameOver/Label.text = "You Win!"
+	else:
+		$GameOver/Label.text = "You Lose"
+		
+func _on_time_updated(time: float) -> void:
+	$Stats/StatsVBox/LevelTime.text = str(snapped(time, 1)) + " Time Remaining"

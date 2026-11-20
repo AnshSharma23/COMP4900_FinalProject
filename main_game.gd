@@ -22,6 +22,8 @@ signal money_updated(new_amount)
 @export var context_menu = false
 @export var store_rating = 0
 
+@export var gameOver = false
+@export var quota = 200
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,7 +43,18 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	money_earned = $OrderManager.current_money
-	pass
+	if !gameOver:
+		ui._on_time_updated($GameTimer.time_left)
+	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
+		if !gameOver:
+			gameOver = true
+			ui.OnGameEnd(money_earned>=quota)
+			$GameTimer.wait_time = 5
+			$GameTimer.start()
+		else:
+			get_tree().quit()
+
+			
 
 
 # Allows quitting the game by pressing escape
