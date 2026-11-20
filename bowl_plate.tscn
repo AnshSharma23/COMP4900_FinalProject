@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://5u77cfle13nq" path="res://assets/MealProgress/quarter.png" id="4_xyk3u"]
 [ext_resource type="Texture2D" uid="uid://bfl6mtgxgcha0" path="res://assets/MealProgress/Third.png" id="5_hxfly"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="6_tbs6q"]
+[ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="7_hxfly"]
 
 [node name="BowlPlate" unique_id=1815198845 instance=ExtResource("1_ry5ex")]
 script = ExtResource("2_hkgb7")
@@ -127,6 +128,15 @@ scale = Vector2(0.53124994, 0.49999997)
 texture = ExtResource("5_hxfly")
 expand_mode = 1
 flip_h = true
+
+[node name="component_full" type="TextureRect" parent="ObjectSprite/CaesarSalad" index="3" unique_id=1299938131]
+offset_left = -32.673244
+offset_top = -14.458014
+offset_right = 76.503235
+offset_bottom = 87.18906
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("7_hxfly")
+expand_mode = 1
 
 [node name="MealRuined" type="Node2D" parent="ObjectSprite" index="3" unique_id=412199795]
 scale = Vector2(1, 1.0000001)

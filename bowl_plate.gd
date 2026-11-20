@@ -24,6 +24,8 @@ func _ready() -> void:
 	
 	$ObjectSprite/MealRuined/component_ruined.visible = false
 	
+	$ObjectSprite/CaesarSalad/component_full.visible = false
+	
 	meal_type = Meal.NONE;
 	
 	super._ready()
@@ -46,6 +48,8 @@ func _process(delta: float) -> void:
 		$ObjectSprite/BahnMi/component_pork.visible = false
 		$ObjectSprite/BahnMi/component_cucumber.visible = false
 		$ObjectSprite/BahnMi/component_carrot.visible = false
+		
+		$ObjectSprite/CaesarSalad/component_full.visible = false
 	
 		
 		$ObjectSprite/MealRuined/component_ruined.visible = true
@@ -74,6 +78,8 @@ func clear_food():
 	$ObjectSprite/BahnMi/component_carrot.visible = false
 	
 	$ObjectSprite/MealRuined/component_ruined.visible = false
+	
+	$ObjectSprite/CaesarSalad/component_full.visible = false
 	
 	completed = false
 	meal_type = Meal.NONE;
@@ -151,6 +157,12 @@ func check_CaesarSalad() -> bool:
 			
 	if cut_lettuce && cut_chicken && cut_cheese && held_item.size() == 3 && meal_type == Meal.CaesarSalad:
 		completed = true;
+		
+		$ObjectSprite/CaesarSalad/component_lettuce.visible = false
+		$ObjectSprite/CaesarSalad/component_chicken.visible = false
+		$ObjectSprite/CaesarSalad/component_cheese.visible = false
+		$ObjectSprite/CaesarSalad/component_full.visible = true
+		
 		return true;
 	else:
 		return false;
