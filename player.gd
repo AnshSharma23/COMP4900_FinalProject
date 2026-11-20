@@ -53,7 +53,14 @@ func object_controller():
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
 	var held_food := held_node as Food # type cast if the held object is food
-
+	
+	if target is ContainerHolder:
+		if Input.is_action_just_pressed("wipe_surface"):
+			#if target is Countertop:
+				#target.$ObjectSprite/Contaminated/salmonella
+			#else
+				target.container_disinfect()
+	
 	# stove_controller() logic
 	if target is Stove:
 		var stove := target as Stove

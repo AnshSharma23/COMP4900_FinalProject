@@ -135,7 +135,7 @@ func check_safe_to_eat():
 			safe_to_eat = false
 			
 	elif item == Item.Lettuce || item == Item.Bell_Pepper || item == Item.Carrot || item == Item.Tomato || item == Item.Cucumber:
-		if !contaminated:# && clean_level == 1:
+		if !contaminated && clean_level >= 1 && !floor_debris:
 			safe_to_eat = true
 		else:
 			safe_to_eat = false
@@ -166,7 +166,7 @@ func cross_floor_debris():
 	contaminate_floor_debris()
 
 func wash_cleanable() -> bool:
-	if item == Item.Chicken || item == Item.Beef || item == Item.Pork || (salmonella || e_coli || floor_debris || contaminated):
+	if item == Item.Chicken || item == Item.Beef || item == Item.Pork || (salmonella || e_coli):
 		return false
 	else:
 		return true
@@ -184,7 +184,9 @@ func food_wash():
 	if wash_cleanable() && washable:
 		clean_level = 1
 		washed = true
-
+		$ObjectSprite/Contaminated/floor_debris.visible = false
+		floor_debris = false
+		
 func food_dirty(clean_input:float = 0):
 	clean_level = clean_input
 	washed = false
