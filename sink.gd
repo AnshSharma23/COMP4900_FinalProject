@@ -38,8 +38,11 @@ func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1
 
 func wash_dish():
-	
-	pass
+	if held_item.size() == 1 and held_item[0] is BowlPlate:
+		var dish := held_item[0] as BowlPlate
+		dish.container_disinfect()
+		floor_debris = false
+		container_wash()
 
 func remove_dish() -> BowlPlate:
 	if held_item.size() == 1:

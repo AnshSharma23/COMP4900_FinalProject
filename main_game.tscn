@@ -74,8 +74,12 @@ position = Vector2(466, 295)
 [node name="BowlPlate" parent="." unique_id=1539697765 instance=ExtResource("7_f52ns")]
 position = Vector2(440, 295)
 
-[node name="CuttingBoard" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
+[node name="CuttingBoard1" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
 position = Vector2(519, 209)
+
+[node name="CuttingBoard2" parent="." unique_id=1263242210 instance=ExtResource("8_l5ukw")]
+position = Vector2(492, 209)
+type = 4
 
 [node name="Lettuce" parent="." unique_id=218944300 instance=ExtResource("6_2pltu")]
 position = Vector2(492, 295)

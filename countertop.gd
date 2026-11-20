@@ -37,8 +37,8 @@ func place_item(item: usable_object) -> void:
 	if col:
 		col.disabled = true
 
-	#_cross_contaminate(item)
-	#check_contaminated()
+	_cross_contaminate(item)
+	check_contaminated()
 
 
 func remove_item() -> usable_object:
