@@ -88,17 +88,21 @@ label_settings = SubResource("LabelSettings_q3gwp")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1063443188]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=457060292]
-offset_left = 1112.0
-offset_top = 590.0
-offset_right = 1275.0
-offset_bottom = 717.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -163.0
+offset_top = -127.0
+grow_horizontal = 0
+grow_vertical = 0
 text = "W,A,S,D = Move
 Q,E = Wipe surface
 R = Drop off
 1 = action to object
 2 = Check meat temp"
 horizontal_alignment = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 
