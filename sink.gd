@@ -38,7 +38,6 @@ func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1
 
 func wash_dish():
-	
 	pass
 
 func remove_dish() -> BowlPlate:

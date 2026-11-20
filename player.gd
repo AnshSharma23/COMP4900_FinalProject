@@ -54,12 +54,17 @@ func object_controller():
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
 	var held_food := held_node as Food # type cast if the held object is food
 	
+	# disinfection handling
 	if target is ContainerHolder:
 		if Input.is_action_just_pressed("wipe_surface"):
-			#if target is Countertop:
-				#target.$ObjectSprite/Contaminated/salmonella
-			#else
-				target.container_disinfect()
+			# print("got here, object is " + str(target))
+			target.container_disinfect()
+
+			# allow disinfecting a cutting board (or any ContainerHolder) on a counter
+			if target is Countertop:
+				var placed := (target as Countertop).get_placed_item()
+				if placed is ContainerHolder:
+					(placed as ContainerHolder).container_disinfect()
 	
 	# stove_controller() logic
 	if target is Stove:
@@ -350,10 +355,6 @@ func _get_interactable() -> Node2D:
 		# this is needed so walls (and other collidable non-interactables) get ignored
 		if not _is_valid_interactable(target):
 			continue
-		
-		# skip empty countertops when hands are empty so they don't block nearby loose items
-		if not is_holding and target is Countertop and not (target as Countertop).can_remove_item():
-			continue
 
 		var dist_sq := global_position.distance_squared_to(target.global_position)
 
@@ -436,6 +437,7 @@ func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
 
+
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
 
 # Checks if an object is currently being held
@@ -449,6 +451,7 @@ func get_held_item() -> usable_object:
 	if is_holding_an_item():
 		return $heldItem.get_child(0) as usable_object
 	return null
+
 
 ''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
 

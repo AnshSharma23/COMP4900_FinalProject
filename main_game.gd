@@ -54,8 +54,6 @@ func _process(delta: float) -> void:
 		else:
 			get_tree().quit()
 
-			
-
 
 # Allows quitting the game by pressing escape
 func _unhandled_input(event: InputEvent) -> void:
@@ -65,7 +63,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # Handles automatically placing items on countertops when the game starts
 func _place_starting_items() -> void:
-	$StandardCTopGroup1/CTop4.place_item($CuttingBoard)
+	$StandardCTopGroup1/CTop3.place_item($CuttingBoard2)
+	$StandardCTopGroup1/CTop4.place_item($CuttingBoard1)
 	$StandardCTopGroup2/CTop1.place_item($BowlPlate)
 	$StandardCTopGroup2/CTop2.place_item($Chicken)
 	$StandardCTopGroup2/CTop3.place_item($Lettuce)
