@@ -89,8 +89,9 @@ item = 11
 position = Vector2(547, 235)
 scale = Vector2(1.25, 1.25)
 
-[node name="OrderManager" parent="." unique_id=1344228537 instance=ExtResource("15_ordmg")]
+[node name="OrderManager" parent="." unique_id=1344228537 node_paths=PackedStringArray("orderUI") instance=ExtResource("15_ordmg")]
 position = Vector2(967, 354)
+orderUI = NodePath("../UserInterface/TempOrders/GridContainer")
 
 [node name="SpawnersAndTrash" type="Node2D" parent="." unique_id=388945271]
 position = Vector2(-6, 4)
