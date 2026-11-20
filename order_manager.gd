@@ -6,12 +6,15 @@ var mistakes_made = 0
 var recent_order_submission_mistakes = []
 var order_scene = preload("res://order.tscn")
 
+@export var orderUI:GridContainer
+var tempOrderScene = preload("res://TempOrderUI.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("order_manager")
 	var order = order_scene.instantiate()
+	orderUI.add_child(tempOrderScene.instantiate())
 	add_child(order)
-
+	
 	active_orders.append(order)
 	print(order.order_type)
 
@@ -26,6 +29,7 @@ func check_make_new_order():
 	if $OrderTimer.is_stopped() || $OrderTimer.wait_time <= 0:
 		var order = order_scene.instantiate()
 		add_child(order)
+		orderUI.add_child(tempOrderScene.instantiate())
 
 		active_orders.append(order);
 		for o in active_orders:
