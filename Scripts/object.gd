@@ -1,7 +1,6 @@
 #@abstract
 class_name usable_object extends Node2D
 
-@export var contaminated = false
 @export var salmonella = false
 @export var e_coli = false
 @export var floor_debris = false
@@ -9,30 +8,22 @@ class_name usable_object extends Node2D
 @export var clean_level = 1
 @export var object_name = "Nothing"
 
+@export var washable = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	contaminated = false
 	salmonella = false
 	e_coli = false
 	floor_debris = false
+	check_contaminated()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	check_contaminated()
 
-func pickup() -> bool:
-	return true
-
-func drop() -> bool:
-	return true
-
-# maybe move this to container.gd
-func contaminate_floor_debris() -> void:
-	floor_debris = true
-	contaminated = true
-	var debris_node = get_node_or_null("ObjectSprite/Contaminated/floor_debris")
-	if debris_node:
-		debris_node.visible = true
+func check_contaminated():
+	$Contaminated/salmonella.visible = salmonella
+	$Contaminated/e_coli.visible = e_coli
+	$Contaminated/floor_debris.visible = floor_debris
 
 #Hides sprite and disables collision
 func ghost():
@@ -60,3 +51,6 @@ func visual_colission_held():
 	position = Vector2(0,-8)
 	scale = Vector2(1,1)
 	$CollisionShape2D.disabled = true
+	
+func is_contaminated():
+	return salmonella or e_coli or floor_debris

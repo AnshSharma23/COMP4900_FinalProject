@@ -1,0 +1,21 @@
+class_name FoodSpawner extends StaticBody2D
+
+var food_scene: PackedScene = preload("res://Scenes/food.tscn")
+@export var food_item: Food.Item = Food.Item.Chicken # default
+@export var preview_texture: Texture2D
+
+func _ready() -> void:
+	if preview_texture:
+		$PreviewSprite.texture = preview_texture
+
+# Main functionality, spawns food for the player
+func spawn_food() -> Food:
+	if food_scene:
+		var new_food := food_scene.instantiate() as Food
+		new_food.item = food_item
+		return new_food
+	return null # error prevention, should always be setup with an attached food scene
+
+# boilerplate that might be necessary later
+func _process(delta: float) -> void:
+	pass

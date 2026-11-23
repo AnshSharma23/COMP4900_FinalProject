@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://djk72xphjwxl3"]
 
-[ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://usable_object.tscn" id="1_8txok"]
-[ext_resource type="Script" uid="uid://op7t7q0rr7sl" path="res://food.gd" id="2_pohk7"]
+[ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_8txok"]
+[ext_resource type="Script" uid="uid://op7t7q0rr7sl" path="res://Scripts/food.gd" id="2_pohk7"]
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="3_q6vj8"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="4_v8piq"]
 
@@ -25,7 +25,7 @@ offset_right = 9.999995
 offset_bottom = 12.8571415
 texture = SubResource("CanvasTexture_o2krb")
 
-[node name="CUT" type="Node2D" parent="ObjectSprite" index="2" unique_id=608506506]
+[node name="CUT" type="Node2D" parent="ObjectSprite" index="1" unique_id=608506506]
 scale = Vector2(0.9999998, 0.9999998)
 
 [node name="CUT2" type="TextureRect" parent="ObjectSprite/CUT" index="0" unique_id=2066694547]

@@ -58,7 +58,6 @@ Cheese, Cream}
 @export var item: Item
 var food_type: FoodTypes
 
-var washable = false
 var cuttable = false
 var cookable = false
 
@@ -72,7 +71,7 @@ var temp = 0; #CELSIUS
 var rest_timer = 3; #MINUTES
 var rested = false
 
-var safe_to_eat = false
+#var safe_to_eat = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -81,6 +80,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	super._process(delta)
 	check_safe_to_eat()
 
 # Load texture based on the FOOD_TEXTURES const
@@ -113,63 +113,22 @@ func checked_washed():
 	else:
 		washed = false
 
-func check_safe_to_eat():
+func check_safe_to_eat() -> bool:
 	check_cooked_temps()
 	check_bacteria()
-	if item == Item.Chicken:
-		if !contaminated && cooked:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
-		
-	elif item == Item.Beef:
-		if !contaminated && cooked:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
-			
-	elif item == Item.Pork:
-		if !contaminated  && cooked:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
+	if item == Item.Chicken or item == Item.Beef or item == Item.Pork or item == Item.Pasta:
+		if !is_contaminated() && cooked:
+			return true
 			
 	elif item == Item.Lettuce || item == Item.Bell_Pepper || item == Item.Carrot || item == Item.Tomato || item == Item.Cucumber:
-		if !contaminated && clean_level >= 1 && !floor_debris:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
-			
+		if !is_contaminated() && clean_level >= 1 && !floor_debris:
+			return true
+
 	elif item == Item.Bread || item == Item.Tortilla || Item.Cheese || Item.Cream:
-		if !contaminated:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
+		if !is_contaminated():
+			return true
 			
-	elif item == Item.Pasta:
-		if !contaminated && cooked:
-			safe_to_eat = true
-		else:
-			safe_to_eat = false
-
-func cross_salmonella():
-	salmonella = true
-	contaminated = true
-	$ObjectSprite/Contaminated/salmonella.visible = true
-
-func cross_ecoli():
-	e_coli = true
-	contaminated = true
-	$ObjectSprite/Contaminated/e_coli.visible = true
-
-func cross_floor_debris():
-	contaminate_floor_debris()
-
-func wash_cleanable() -> bool:
-	if item == Item.Chicken || item == Item.Beef || item == Item.Pork || (salmonella || e_coli):
-		return false
-	else:
-		return true
+	return false
 
 #CUT value functions
 func food_cut():
@@ -181,18 +140,15 @@ func food_is_cut() ->bool:
 
 #CLEAN_LEVEL value functions
 func food_wash():
-	if wash_cleanable() && washable:
+	if washable:
 		clean_level = 1
 		washed = true
-		$ObjectSprite/Contaminated/floor_debris.visible = false
 		floor_debris = false
 		
 func food_dirty(clean_input:float = 0):
 	clean_level = clean_input
-	$ObjectSprite/Contaminated/floor_debris.visible = true
 	washed = false
 	floor_debris = true
-	food_contaminate()
 	clean_level = 0
 
 func food_is_clean() -> bool:
@@ -212,14 +168,6 @@ func food_decrement_temp(value = 0.1):
 
 func food_get_temp() -> float:
 	return temp
-
-#CONTAMINATED value functions
-func food_contaminate():
-	contaminated = true
-
-func food_decontaminate():
-	contaminated = false
-
 
 func check_cooked_temps():
 	var was_cooked = cooked # check if we should change the sprite
@@ -250,23 +198,19 @@ func check_cooked_temps():
 func check_bacteria():
 	if cut && temp >= CHICKEN_CUT_SAFE_TEMP:
 		salmonella = false
-		$ObjectSprite/Contaminated/salmonella.visible = false
+		$Contaminated/salmonella.visible = false
 
 	if !cut && temp >= CHICKEN_WHOLE_SAFE_TEMP:
 		salmonella = false
-		$ObjectSprite/Contaminated/salmonella.visible = false
+		$Contaminated/salmonella.visible = false
 		
 	if cut && temp >= BEEF_PORK_CUT_SAFE_TEMP:
 		e_coli = false
-		$ObjectSprite/Contaminated/e_coli.visible = false
+		$Contaminated/e_coli.visible = false
 
 	if !cut && temp >= BEEF_PORK_WHOLE_SAFE_TEMP:
 		e_coli = false
-		$ObjectSprite/Contaminated/e_coli.visible = false
-	
-	if !(salmonella || e_coli || floor_debris):
-		contaminated = false
-
+		$Contaminated/e_coli.visible = false
 
 func initialize_food():
 	cut = false
@@ -275,9 +219,9 @@ func initialize_food():
 	temp = FRIDGE_TEMP
 	$ObjectSprite/CUT.visible = false
 	$ObjectSprite/COOK.visible = false
-	$ObjectSprite/Contaminated/salmonella.visible = false
-	$ObjectSprite/Contaminated/e_coli.visible = false
-	$ObjectSprite/Contaminated/floor_debris.visible = false
+	$Contaminated/salmonella.visible = false
+	$Contaminated/e_coli.visible = false
+	$Contaminated/floor_debris.visible = false
 
 	# switch case (just for good practice)
 	match item:
@@ -286,24 +230,21 @@ func initialize_food():
 			cuttable = true
 			cookable = true
 			salmonella = true
-			$ObjectSprite/Contaminated/salmonella.visible = true
-			contaminated = true
+			$Contaminated/salmonella.visible = true
 
 		Item.Beef:
 			#washable = false
 			cuttable = true
 			cookable = true
 			e_coli = true
-			$ObjectSprite/Contaminated/e_coli.visible = true
-			contaminated = true
+			$Contaminated/e_coli.visible = true
 
 		Item.Pork:
 			#washable = false
 			cuttable = true
 			cookable = true
 			e_coli = true
-			$ObjectSprite/Contaminated/e_coli.visible = true
-			contaminated = true
+			$Contaminated/e_coli.visible = true
 
 		Item.Lettuce:
 			washable = true
@@ -346,14 +287,12 @@ func initialize_food():
 			cookable = true
 			cut = false
 			clean_level = 1
-			contaminated = false
 
 		Item.Tortilla:
 			washable = false
 			cuttable = true
 			cookable = true
 			clean_level = 1
-			contaminated = false
 
 		Item.Pasta:
 			washable = false
@@ -366,13 +305,11 @@ func initialize_food():
 			cuttable = true
 			cookable = true
 			clean_level = 1
-			contaminated = false
 
 		Item.Cream:
 			washable = false
 			cuttable = false
 			cookable = true
 			clean_level = 1
-			contaminated = false
 	
 	update_sprite()

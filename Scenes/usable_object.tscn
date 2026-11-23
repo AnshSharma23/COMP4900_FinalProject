@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cnv8h57b7g4xk"]
+
+[ext_resource type="Script" uid="uid://chn1edyrqao6t" path="res://Scripts/object.gd" id="1_inkr0"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="2_0rwqs"]
+[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="3_m0i5e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8is"]
+
+[node name="Usable_Object" type="StaticBody2D" unique_id=1798977111]
+collision_layer = 2
+script = ExtResource("1_inkr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2097895115]
+shape = SubResource("RectangleShape2D_ga8is")
+
+[node name="ObjectSprite" type="Sprite2D" parent="." unique_id=1555670922]
+
+[node name="Contaminated" type="Node2D" parent="." unique_id=672100723]
+
+[node name="e_coli" type="Sprite2D" parent="Contaminated" unique_id=1776840483]
+visible = false
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_m0i5e")
+
+[node name="floor_debris" type="Sprite2D" parent="Contaminated" unique_id=561866959]
+visible = false
+modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_0rwqs")
+flip_h = true
+flip_v = true
+
+[node name="salmonella" type="Sprite2D" parent="Contaminated" unique_id=1549238909]
+visible = false
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_0rwqs")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dahod5fjl48ut"]
 
-[ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://user_interface.gd" id="1_kxhmu"]
+[ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://Scripts/user_interface.gd" id="1_62x38"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
 font_size = 24
@@ -20,7 +20,7 @@ font_size = 24
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
 
 [node name="UserInterface" type="Node2D" unique_id=459023877]
-script = ExtResource("1_kxhmu")
+script = ExtResource("1_62x38")
 
 [node name="OrderInformation" type="CanvasLayer" parent="." unique_id=1204048602]
 

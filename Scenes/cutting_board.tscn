@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://jw8wcgi6krha"]
+
+[ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://Scenes/container.tscn" id="1_n7bx4"]
+[ext_resource type="Script" uid="uid://f8u3l0cktynu" path="res://Scripts/cutting_board.gd" id="2_5hvax"]
+[ext_resource type="Texture2D" uid="uid://b21mbxe8f2ggp" path="res://assets/CuttingBoard.png" id="3_5hvax"]
+
+[node name="CuttingBoard" unique_id=1815198845 instance=ExtResource("1_n7bx4")]
+script = ExtResource("2_5hvax")
+type = 0
+
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+texture_filter = 1
+position = Vector2(0, 1)
+scale = Vector2(0.16914064, 0.17580247)
+texture = ExtResource("3_5hvax")

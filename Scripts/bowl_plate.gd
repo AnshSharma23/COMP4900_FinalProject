@@ -9,54 +9,17 @@ var safe_meal = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	$ObjectSprite/Pasta/component_pasta.visible = false
-	$ObjectSprite/Pasta/component_tomato.visible = false
-	
-	$ObjectSprite/CaesarSalad/component_lettuce.visible = false
-	$ObjectSprite/CaesarSalad/component_chicken.visible = false
-	$ObjectSprite/CaesarSalad/component_cheese.visible = false
-	
-	$ObjectSprite/BahnMi/component_bread.visible = false
-	$ObjectSprite/BahnMi/component_pork.visible = false
-	$ObjectSprite/BahnMi/component_cucumber.visible = false
-	$ObjectSprite/BahnMi/component_carrot.visible = false
-	
-	$ObjectSprite/MealRuined/component_ruined.visible = false
-	
-	$ObjectSprite/CaesarSalad/component_full.visible = false
-	
 	meal_type = Meal.NONE;
-	
 	super._ready()
-	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_contaminated()
 	check_meal()
 	if meal_type == Meal.RUINED:
-		$ObjectSprite/Pasta/component_pasta.visible = false
-		$ObjectSprite/Pasta/component_tomato.visible = false
-
-		$ObjectSprite/CaesarSalad/component_lettuce.visible = false
-		$ObjectSprite/CaesarSalad/component_chicken.visible = false
-		$ObjectSprite/CaesarSalad/component_cheese.visible = false
-
-		$ObjectSprite/BahnMi/component_bread.visible = false
-		$ObjectSprite/BahnMi/component_pork.visible = false
-		$ObjectSprite/BahnMi/component_cucumber.visible = false
-		$ObjectSprite/BahnMi/component_carrot.visible = false
-		
-		$ObjectSprite/CaesarSalad/component_full.visible = false
-	
-		
+		clear_food()
 		$ObjectSprite/MealRuined/component_ruined.visible = true
-	
-	else:
-		$ObjectSprite/MealRuined/component_ruined.visible = false
-	
+		
 	if completed:
 		check_safe_to_eat_meal()
 	
@@ -85,17 +48,14 @@ func clear_food():
 	meal_type = Meal.NONE;
 	
 	super.container_dirty()
-	
-	super.clear_food()
 
 func check_safe_to_eat_meal() -> bool:
 	for f in held_item:
 		if f is Food:
 			var food_item = f as Food
-			if !food_item.safe_to_eat:
+			if !food_item.check_safe_to_eat():
+				print(food_item.item)
 				return false
-		else:
-			return false
 	
 	safe_meal = true
 	return true;
