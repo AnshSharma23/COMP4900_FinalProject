@@ -151,7 +151,6 @@ position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
 [node name="TempCountertopLabel" type="Label" parent="StandardCTopGroup1" unique_id=717856107]
-visible = false
 offset_left = 445.0
 offset_top = 366.0
 offset_right = 566.0
@@ -182,7 +181,6 @@ position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
 [node name="TempCountertopLabel" type="Label" parent="StandardCTopGroup2" unique_id=952100965]
-visible = false
 offset_left = 445.0
 offset_top = 366.0
 offset_right = 566.0
@@ -213,7 +211,6 @@ position = Vector2(798, 208)
 scale = Vector2(0.62, 0.2)
 
 [node name="TempSubmissionCTLabel" type="Label" parent="SubmissionCTopGroup" unique_id=83709853]
-visible = false
 offset_left = 726.0
 offset_top = 223.0
 offset_right = 871.0
