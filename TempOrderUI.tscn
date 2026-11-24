@@ -5,9 +5,13 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_40hph"]
 font_size = 24
+outline_size = 2
+outline_color = Color(0.08, 0.1, 0.12, 0.9)
 
 [sub_resource type="LabelSettings" id="LabelSettings_8ag38"]
 font_size = 20
+outline_size = 2
+outline_color = Color(0.08, 0.1, 0.12, 0.9)
 
 [node name="OrderCanvas" type="MarginContainer" unique_id=447075458]
 script = ExtResource("1_40hph")
