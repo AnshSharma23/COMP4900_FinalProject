@@ -17,17 +17,11 @@
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="15_ordmg"]
 [ext_resource type="PackedScene" uid="uid://ckdrt4btlbn77" path="res://countertop.tscn" id="16_borgi"]
 [ext_resource type="PackedScene" uid="uid://dy4j0igusd2pw" path="res://submission_countertop.tscn" id="17_ih6an"]
-
-[sub_resource type="Gradient" id="Gradient_ykeeq"]
-colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ykeeq"]
-gradient = SubResource("Gradient_ykeeq")
-width = 6
-height = 6
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
-diffuse_texture = SubResource("GradientTexture2D_ykeeq")
+[ext_resource type="Texture2D" uid="uid://de3yoqcyy4fgl" path="res://assets/floor_background.png" id="18_floor"]
+[ext_resource type="Texture2D" path="res://assets/wall_top.png" id="19_wall_top"]
+[ext_resource type="Texture2D" path="res://assets/wall_right.png" id="20_wall_right"]
+[ext_resource type="Texture2D" path="res://assets/wall_bottom.png" id="21_wall_bottom"]
+[ext_resource type="Texture2D" path="res://assets/wall_left.png" id="22_wall_left"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
 font_size = 12
@@ -38,11 +32,10 @@ script = ExtResource("1_ykeeq")
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
-modulate = Color(0.42394415, 0.42394415, 0.42394415, 1)
 z_index = -9
-position = Vector2(640, 360)
-scale = Vector2(160, 90)
-texture = SubResource("CanvasTexture_ihbon")
+texture_filter = 1
+position = Vector2(587, 315)
+texture = ExtResource("18_floor")
 
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 position = Vector2(640, 360)
@@ -53,20 +46,48 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(586, 136)
 scale = Vector2(5, 0.2)
 
 [node name="WallRight" parent="." unique_id=1249019854 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(894, 316)
 scale = Vector2(0.2, 3)
 
 [node name="WallBottom" parent="." unique_id=1271944241 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(586, 498)
 scale = Vector2(5, 0.2)
 
 [node name="WallLeft" parent="." unique_id=1783045866 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(278, 317)
 scale = Vector2(0.2, 3)
+
+[node name="WallTopVisual" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -3
+position = Vector2(586, 136)
+texture = ExtResource("19_wall_top")
+
+[node name="WallRightVisual" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -3
+position = Vector2(894, 316)
+texture = ExtResource("20_wall_right")
+
+[node name="WallBottomVisual" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -3
+position = Vector2(586, 498)
+texture = ExtResource("21_wall_bottom")
+
+[node name="WallLeftVisual" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -3
+position = Vector2(278, 317)
+texture = ExtResource("22_wall_left")
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
 position = Vector2(466, 295)
@@ -125,6 +146,7 @@ preview_texture = ExtResource("14_an1vu")
 position = Vector2(-26, -116)
 
 [node name="TempCountertopSurface" parent="StandardCTopGroup1" unique_id=2071475959 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
@@ -154,6 +176,7 @@ position = Vector2(544, 351)
 position = Vector2(-26, -27)
 
 [node name="TempCountertopSurface" parent="StandardCTopGroup2" unique_id=1720180135 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
@@ -183,6 +206,7 @@ position = Vector2(544, 351)
 position = Vector2(-136, 27)
 
 [node name="TempSubmissionCTSurface" parent="SubmissionCTopGroup" unique_id=2030004788 instance=ExtResource("4_6bm6p")]
+visible = false
 position = Vector2(798, 208)
 scale = Vector2(0.62, 0.2)
 
