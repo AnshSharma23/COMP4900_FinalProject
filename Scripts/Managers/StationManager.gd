@@ -1,8 +1,7 @@
 extends Node2D
 
 @onready var stations = [
-	$Station1,
-	$Station2
+	$Countertop
 ]
 
 #temp
@@ -10,6 +9,8 @@ extends Node2D
 
 func _ready():
 	chef.GoToStation(stations[0])
+	pass
 
 func SwapStation(tempChef: Node2D):
-	tempChef.GoToStation(stations[1])
+	#tempChef.GoToStation(stations[1])
+	pass

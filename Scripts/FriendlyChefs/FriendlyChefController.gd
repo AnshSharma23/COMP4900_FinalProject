@@ -7,11 +7,11 @@ var moving = false
 
 func _ready():
 	add_to_group("chefs")
-	MoveTo(Vector2(5,-20))
+	#MoveTo(Vector2(5,-20))
 	
-func GoToStation(station: Area2D):
+func GoToStation(station: ContainerHolder):
 	print("going to " + station.name)
-	MoveTo(station.global_position)
+	MoveTo(station.interactionPoints.GetClosestTarget(self.global_position))
 	moving = true
 
 func MoveTo(target: Vector2):
