@@ -21,9 +21,9 @@ func _process(delta: float) -> void:
 	check_contaminated()
 
 func check_contaminated():
-	$ObjectSprite/Contaminated/salmonella.visible = salmonella
-	$ObjectSprite/Contaminated/e_coli.visible = e_coli
-	$ObjectSprite/Contaminated/floor_debris.visible = floor_debris
+	$Contaminated/salmonella.visible = salmonella
+	$Contaminated/e_coli.visible = e_coli
+	$Contaminated/floor_debris.visible = floor_debris
 
 #Hides sprite and disables collision
 func ghost():

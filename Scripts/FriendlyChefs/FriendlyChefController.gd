@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Chef
 
 @export var speed: float
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
@@ -8,6 +8,7 @@ var moving = false
 func _ready():
 	add_to_group("chefs")
 	#MoveTo(Vector2(5,-20))
+	super._ready()
 	
 func GoToStation(station: ContainerHolder):
 	print("going to " + station.name)

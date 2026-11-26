@@ -1,22 +1,16 @@
-class_name Chef_Player extends CharacterBody2D
+class_name Chef_Player extends Chef
 
 const SPEED = 200.0
 const ROTATION_SPEED = 30.0
-
-var hand_cleanliness = 1
 
 var UI
 
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
-@onready var held_item_slot: Node2D = $heldItem
-
-var heldItem: usable_object
-var holding_item = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	super._ready()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -113,20 +107,6 @@ func movement_controller(delta):
 	move_and_slide()				# handles movement based on delta time and collisions
 
 
-''' ===== INTERACTION HELPERS & HANDLERS ===== '''
-# Add interactable objects here so _get_interactable() works, this helper exists for modularity
-func _is_valid_interactable(node: Node) -> bool:
-	return (
-		node is usable_object 
-		or node is Stove 
-		or node is CuttingBoard 
-		or node is BowlPlate
-		or node is FoodSpawner
-		or node is TrashCan
-		or node is Countertop
-	)
-
-
 # Handles finding the closest interactable object efficiently
 func _get_interactable() -> Node2D:
 	var candidates: Array[Node2D] = []
@@ -167,56 +147,10 @@ func _get_interactable() -> Node2D:
 			best_target = target
 
 	return best_target
-
-
-''' ===== OBJECT MANIPULATION HANDLERS ===== '''
-func _place_item_on_station(item: usable_object, station: Node):
-	held_item_slot.remove_child(item)
-	station.add_item(item)
-	station.add_child(item)
-	item.visual_colission_emplace()
-	print(item.get_parent())
-
-func _remove_item_from_station(station: Node):
-	var item := station.remove_item() as usable_object
-	if item:
-		_hold_item(item)
-
-func _hold_item(item: usable_object) -> void:
-	if item.get_parent():
-		item.get_parent().remove_child(item)
-	held_item_slot.add_child(item)
-	item.visual_colission_held()
-
-func _drop_held_item(item: Node2D) -> void:
-	held_item_slot.remove_child(item)
-	get_tree().root.add_child(item)
-	if item is usable_object:
-		item.visual_colission_reset_to_world()
-		item.floor_debris = true
-		if item is Food:
-			item.food_dirty()
-	item.global_position = global_position
-
-func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
-	if held_node is BowlPlate:
-		# keeps the plate in the player's heldItem slot
-		trash_can.dispose_held_item(held_node)
-	elif held_node is Food:
-		# for food it removes from slot and deletes completely
-		held_item_slot.remove_child(held_node)
-		trash_can.dispose_held_item(held_node)
 		
 func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
-
-
-''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
-func get_held_item() -> usable_object:
-	if $heldItem.get_child_count() == 1:
-		return $heldItem.get_child(0) as usable_object
-	return null
 
 
 ''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
