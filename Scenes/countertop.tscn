@@ -39,8 +39,6 @@ texture = SubResource("CanvasTexture_ga8is")
 
 [node name="floor_debris" parent="Contaminated" parent_id_path=PackedInt32Array(672100723) index="1" unique_id=561866959]
 modulate = Color(0.23585719, 0.2882877, 0.10545217, 1)
-flip_h = true
-flip_v = true
 
 [node name="salmonella" parent="Contaminated" parent_id_path=PackedInt32Array(672100723) index="2" unique_id=1549238909]
 metadata/_edit_use_anchors_ = true
