@@ -1,27 +1,33 @@
 [gd_scene format=3 uid="uid://ce4cwccwffpcb"]
 
-[ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://player.tscn" id="1_1oj5k"]
-[ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://main_game.gd" id="1_ykeeq"]
-[ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://user_interface.tscn" id="2_yx7mw"]
-[ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://collidable_block.tscn" id="4_6bm6p"]
-[ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://food.tscn" id="6_2pltu"]
-[ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://bowl_plate.tscn" id="7_f52ns"]
-[ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://cutting_board.tscn" id="8_l5ukw"]
-[ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://stove.tscn" id="9_4srsv"]
-[ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://trash.tscn" id="10_mf81u"]
-[ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://food_spawner.tscn" id="11_02kkc"]
-[ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://sink.tscn" id="11_an1vu"]
+[ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
+[ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
+[ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
+[ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://Scenes/collidable_block.tscn" id="4_6bm6p"]
+[ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
+[ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
+[ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="8_l5ukw"]
+[ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_4srsv"]
+[ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="10_mf81u"]
+[ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://Scenes/food_spawner.tscn" id="11_02kkc"]
+[ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_an1vu"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="13_qpaub"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
-[ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://order_manager.tscn" id="15_ordmg"]
-[ext_resource type="PackedScene" uid="uid://ckdrt4btlbn77" path="res://countertop.tscn" id="16_borgi"]
-[ext_resource type="PackedScene" uid="uid://dy4j0igusd2pw" path="res://submission_countertop.tscn" id="17_ih6an"]
-[ext_resource type="Texture2D" uid="uid://de3yoqcyy4fgl" path="res://assets/floor_background.png" id="18_floor"]
-[ext_resource type="Texture2D" path="res://assets/wall_top.png" id="19_wall_top"]
-[ext_resource type="Texture2D" path="res://assets/wall_right.png" id="20_wall_right"]
-[ext_resource type="Texture2D" path="res://assets/wall_bottom.png" id="21_wall_bottom"]
-[ext_resource type="Texture2D" path="res://assets/wall_left.png" id="22_wall_left"]
+[ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://Scenes/order_manager.tscn" id="15_ordmg"]
+[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/countertop.tscn" id="16_borgi"]
+[ext_resource type="Script" uid="uid://dyrt8ufdhvhh4" path="res://Scripts/submission_countertop.gd" id="16_vc13p"]
+
+[sub_resource type="Gradient" id="Gradient_ykeeq"]
+colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ykeeq"]
+gradient = SubResource("Gradient_ykeeq")
+width = 6
+height = 6
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
+diffuse_texture = SubResource("GradientTexture2D_ykeeq")
 
 [sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
 font_size = 12
@@ -32,10 +38,11 @@ script = ExtResource("1_ykeeq")
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
+modulate = Color(0.42394415, 0.42394415, 0.42394415, 1)
 z_index = -9
-texture_filter = 1
-position = Vector2(587, 315)
-texture = ExtResource("18_floor")
+position = Vector2(640, 360)
+scale = Vector2(160, 90)
+texture = SubResource("CanvasTexture_ihbon")
 
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 position = Vector2(640, 360)
@@ -46,48 +53,20 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(586, 136)
 scale = Vector2(5, 0.2)
 
 [node name="WallRight" parent="." unique_id=1249019854 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(894, 316)
 scale = Vector2(0.2, 3)
 
 [node name="WallBottom" parent="." unique_id=1271944241 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(586, 498)
 scale = Vector2(5, 0.2)
 
 [node name="WallLeft" parent="." unique_id=1783045866 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(278, 317)
 scale = Vector2(0.2, 3)
-
-[node name="WallTopVisual" type="Sprite2D" parent="."]
-texture_filter = 1
-z_index = -3
-position = Vector2(586, 136)
-texture = ExtResource("19_wall_top")
-
-[node name="WallRightVisual" type="Sprite2D" parent="."]
-texture_filter = 1
-z_index = -3
-position = Vector2(894, 316)
-texture = ExtResource("20_wall_right")
-
-[node name="WallBottomVisual" type="Sprite2D" parent="."]
-texture_filter = 1
-z_index = -3
-position = Vector2(586, 498)
-texture = ExtResource("21_wall_bottom")
-
-[node name="WallLeftVisual" type="Sprite2D" parent="."]
-texture_filter = 1
-z_index = -3
-position = Vector2(278, 317)
-texture = ExtResource("22_wall_left")
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
 position = Vector2(466, 295)
@@ -146,7 +125,6 @@ preview_texture = ExtResource("14_an1vu")
 position = Vector2(-26, -116)
 
 [node name="TempCountertopSurface" parent="StandardCTopGroup1" unique_id=2071475959 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
@@ -160,23 +138,26 @@ label_settings = SubResource("LabelSettings_w3kou")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CTop1" parent="StandardCTopGroup1" unique_id=1976386498 instance=ExtResource("16_borgi")]
-position = Vector2(466.00003, 351.00003)
+[node name="CTop1" parent="StandardCTopGroup1" unique_id=407984448 instance=ExtResource("16_borgi")]
+position = Vector2(465.00003, 351.00003)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop2" parent="StandardCTopGroup1" unique_id=114008636 instance=ExtResource("16_borgi")]
-position = Vector2(492, 351)
+[node name="CTop2" parent="StandardCTopGroup1" unique_id=230677932 instance=ExtResource("16_borgi")]
+position = Vector2(491.00003, 351)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop3" parent="StandardCTopGroup1" unique_id=325865332 instance=ExtResource("16_borgi")]
-position = Vector2(518.00006, 351.00003)
+[node name="CTop3" parent="StandardCTopGroup1" unique_id=1437706242 instance=ExtResource("16_borgi")]
+position = Vector2(517.00006, 351.00003)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop4" parent="StandardCTopGroup1" unique_id=720824476 instance=ExtResource("16_borgi")]
-position = Vector2(544, 351)
+[node name="CTop4" parent="StandardCTopGroup1" unique_id=668108361 instance=ExtResource("16_borgi")]
+position = Vector2(543, 351.00003)
+scale = Vector2(1.3, 1.3)
 
 [node name="StandardCTopGroup2" type="Node2D" parent="." unique_id=1594219671]
 position = Vector2(-26, -27)
 
 [node name="TempCountertopSurface" parent="StandardCTopGroup2" unique_id=1720180135 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(504.99997, 351.00003)
 scale = Vector2(0.825, 0.2)
 
@@ -190,23 +171,41 @@ label_settings = SubResource("LabelSettings_w3kou")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CTop1" parent="StandardCTopGroup2" unique_id=169860687 instance=ExtResource("16_borgi")]
-position = Vector2(466.00003, 351.00003)
+[node name="CTop1" parent="StandardCTopGroup2" unique_id=68479473 instance=ExtResource("16_borgi")]
+position = Vector2(465.00006, 351.00003)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop2" parent="StandardCTopGroup2" unique_id=1492968764 instance=ExtResource("16_borgi")]
-position = Vector2(492, 351)
+[node name="CTop2" parent="StandardCTopGroup2" unique_id=2122954274 instance=ExtResource("16_borgi")]
+position = Vector2(491.00006, 351.00003)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop3" parent="StandardCTopGroup2" unique_id=193024391 instance=ExtResource("16_borgi")]
-position = Vector2(518.00006, 351.00003)
+[node name="CTop3" parent="StandardCTopGroup2" unique_id=865792157 instance=ExtResource("16_borgi")]
+position = Vector2(517.00006, 351.00003)
+scale = Vector2(1.3, 1.3)
 
-[node name="CTop4" parent="StandardCTopGroup2" unique_id=1842830529 instance=ExtResource("16_borgi")]
-position = Vector2(544, 351)
+[node name="CTop4" parent="StandardCTopGroup2" unique_id=117224753 instance=ExtResource("16_borgi")]
+position = Vector2(543, 351.00003)
+scale = Vector2(1.3, 1.3)
 
 [node name="SubmissionCTopGroup" type="Node2D" parent="." unique_id=1527930637]
 position = Vector2(-136, 27)
 
+[node name="SubCTop1" parent="SubmissionCTopGroup" unique_id=443532945 instance=ExtResource("16_borgi")]
+position = Vector2(770, 208)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("16_vc13p")
+
+[node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=2020045135 instance=ExtResource("16_borgi")]
+position = Vector2(796.00006, 208)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("16_vc13p")
+
+[node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=1783491054 instance=ExtResource("16_borgi")]
+position = Vector2(822, 208.00002)
+scale = Vector2(1.3, 1.3)
+script = ExtResource("16_vc13p")
+
 [node name="TempSubmissionCTSurface" parent="SubmissionCTopGroup" unique_id=2030004788 instance=ExtResource("4_6bm6p")]
-visible = false
 position = Vector2(798, 208)
 scale = Vector2(0.62, 0.2)
 
@@ -219,15 +218,6 @@ text = "submission counter here"
 label_settings = SubResource("LabelSettings_w3kou")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="SubCTop1" parent="SubmissionCTopGroup" unique_id=466837656 instance=ExtResource("17_ih6an")]
-position = Vector2(770.99994, 207.99998)
-
-[node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=1056950095 instance=ExtResource("17_ih6an")]
-position = Vector2(797.99994, 207.99998)
-
-[node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=23640183 instance=ExtResource("17_ih6an")]
-position = Vector2(824.99994, 207.99998)
 
 [node name="Sink" parent="." unique_id=1798977111 instance=ExtResource("11_an1vu")]
 position = Vector2(547, 323)

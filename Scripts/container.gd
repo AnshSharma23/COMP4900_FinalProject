@@ -1,0 +1,56 @@
+class_name ContainerHolder extends usable_object
+
+@export var held_item = []
+
+@export var capacity = 1
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	super._ready()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	super._process(delta)
+	for f in held_item:
+		if f is usable_object:
+			#Contaminate self
+			if f.salmonella: self.salmonella = true
+			if f.e_coli: self.e_coli = true
+			if f.floor_debris: self.floor_debris = true
+	
+	for f in held_item:
+		if f is usable_object:
+			#Contaminate held objects
+			if self.salmonella: f.salmonella = true
+			if self.e_coli: f.e_coli = true
+			if self.floor_debris:
+				container_dirty(0.0)
+				f.floor_debris = true
+
+func add_item(i: usable_object):
+	if held_item.size() <= capacity: held_item.append(i)
+
+func remove_item() -> usable_object:
+	if held_item.is_empty():
+		return null
+	var item := held_item.pop_at(0) as usable_object
+	if item and item.get_parent() == self:
+		remove_child(item)
+	return item
+
+func state_clean(clean_level_input:float = 1.0):
+	clean_level = clean_level_input
+
+func container_dirty(dirty_value:float = 0.0):
+	clean_level = dirty_value
+	floor_debris = true
+
+func container_wash():
+	floor_debris = false
+	state_clean()
+	
+func container_disinfect():
+	salmonella = false
+	e_coli = false
+	floor_debris = false
+	state_clean()

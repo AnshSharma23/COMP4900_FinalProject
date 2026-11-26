@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyyeruid1a0gu"]
 
-[ext_resource type="Script" uid="uid://bwvuassfk5m6g" path="res://food_spawner.gd" id="1_b46ny"]
+[ext_resource type="Script" uid="uid://bwvuassfk5m6g" path="res://Scripts/food_spawner.gd" id="1_4trwk"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cet3m"]
 
@@ -9,14 +9,17 @@ size = Vector2(126, 126)
 
 [node name="FoodSpawner" type="StaticBody2D" unique_id=1811946630]
 collision_layer = 3
-script = ExtResource("1_b46ny")
+script = ExtResource("1_4trwk")
 
 [node name="ContainerTexture" type="Sprite2D" parent="." unique_id=1377221152]
+modulate = Color(0.8, 0.8509804, 0.9019608, 1)
 position = Vector2(1.0192394e-05, -2.6226044e-06)
 scale = Vector2(128.00002, 128.00002)
 texture = SubResource("CanvasTexture_cet3m")
 
 [node name="PreviewSprite" type="Sprite2D" parent="." unique_id=812442353]
+z_index = 1
+scale = Vector2(3.2, 3.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 scale = Vector2(1.015, 1.015)

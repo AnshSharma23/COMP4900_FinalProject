@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cs66xn7hlt4i7"]
 
-[ext_resource type="Script" uid="uid://cgj1e7akh5wr6" path="res://temp_order_ui.gd" id="1_40hph"]
+[ext_resource type="Script" uid="uid://cgj1e7akh5wr6" path="res://Scripts/temp_order_ui.gd" id="1_40hph"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="1_tnvtv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_40hph"]

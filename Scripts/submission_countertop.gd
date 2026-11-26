@@ -3,20 +3,21 @@ class_name SubmissionCountertop extends Countertop
 const SUBMISSION_DELAY := 0.5
 var is_submitting := false
 
-func can_place_item(item: usable_object) -> bool:
+func place_item(item: usable_object) -> bool:
 	if is_submitting or not held_item.is_empty():
 		return false
-	return item is BowlPlate and not (item as BowlPlate).held_item.is_empty()
 
-func can_remove_item() -> bool:
-	return not is_submitting and not held_item.is_empty()
-
-func place_item(item: usable_object) -> void:
-	if not can_place_item(item):
-		return
 	super.place_item(item)
+	if item is BowlPlate and item.held_item.is_empty():
+		return false
 	_process_submission(item as BowlPlate)
-
+	return true
+	
+func remove_item() -> usable_object:
+	if not is_submitting:
+		return super.remove_item()
+	return null
+	
 func _process_submission(plate: BowlPlate) -> void:
 	is_submitting = true
 	await get_tree().create_timer(SUBMISSION_DELAY).timeout

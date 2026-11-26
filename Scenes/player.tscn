@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c20ssckmsmb51"]
 
-[ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" uid="uid://x4mxo8ld7ldb" path="res://assets/player_placeholder.png" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://x4mxo8ld7ldb" path="res://assets/player_placeholder.png" id="2_6t5aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
 
@@ -11,13 +11,13 @@ height = 44.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1902941362 groups=["player"]]
 motion_mode = 1
-script = ExtResource("1_4flbx")
+script = ExtResource("1_cvnsp")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1833549700]
 z_index = 2
 position = Vector2(5.9604645e-07, -2.3841858e-07)
 scale = Vector2(0.078125, 0.078125)
-texture = ExtResource("2_onrkg")
+texture = ExtResource("2_6t5aa")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 light_mask = 3

@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://5l6boy2hro8u"]
 
-[ext_resource type="Script" uid="uid://bdtvkkrt15ndj" path="res://trash.gd" id="1_43he1"]
-[ext_resource type="Texture2D" uid="uid://surlgm2lvluu" path="res://assets/trash_placeholder.png" id="1_avkd5"]
+[ext_resource type="Script" uid="uid://bdtvkkrt15ndj" path="res://Scripts/trash.gd" id="1_tsx7w"]
+[ext_resource type="Texture2D" uid="uid://surlgm2lvluu" path="res://assets/trash_placeholder.png" id="2_3xsam"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
 size = Vector2(126, 126)
 
 [node name="Trash" type="StaticBody2D" unique_id=1811946630]
 collision_layer = 3
-script = ExtResource("1_43he1")
+script = ExtResource("1_tsx7w")
 
 [node name="TrashSprite" type="Sprite2D" parent="." unique_id=1377221152]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_avkd5")
+texture = ExtResource("2_3xsam")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 scale = Vector2(1.015, 1.015)
