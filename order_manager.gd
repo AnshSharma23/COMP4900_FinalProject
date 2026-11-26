@@ -7,13 +7,12 @@ var recent_order_submission_mistakes = []
 var order_scene = preload("res://order.tscn")
 
 @export var orderUI:GridContainer
-var tempOrderScene = preload("res://TempOrderUI.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("order_manager")
 	var order = order_scene.instantiate()
-	orderUI.add_child(tempOrderScene.instantiate())
-	add_child(order)
+	orderUI.add_child(order)
+	#add_child(order)
 	
 	active_orders.append(order)
 	print(order.order_type)
@@ -23,18 +22,28 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	check_expired_orders()
 	check_make_new_order()
+	
+	for o in active_orders.duplicate():
+		if o is Order:
+			var meal_order = o as Order
+			var index = active_orders.find(meal_order)
+			meal_order.get_node("UI").position.y = 80 * index
 
 
 func check_make_new_order():
-	if $OrderTimer.is_stopped() || $OrderTimer.wait_time <= 0:
+	if ($OrderTimer.is_stopped() || $OrderTimer.wait_time <= 0) && active_orders.size() < 4:
 		var order = order_scene.instantiate()
-		add_child(order)
-		orderUI.add_child(tempOrderScene.instantiate())
+		orderUI.add_child(order)
+		#add_child(order)
 
 		active_orders.append(order);
 		for o in active_orders:
 			var current_order = o as Order
-			print(o.order_type + " (time left = " + str(current_order.timer.time_left))
+		
+		var nGenerator = RandomNumberGenerator.new()
+		var random_time_add_amount = (nGenerator.randi() % 20)
+		var wait_time = 25 + random_time_add_amount
+		$OrderTimer.wait_time = wait_time
 		$OrderTimer.start()
 
 func check_expired_orders():
@@ -42,7 +51,8 @@ func check_expired_orders():
 		if o is Order:
 			var meal_order = o as Order
 			if meal_order.check_expired():
-				active_orders.erase(o)
+				active_orders.erase(meal_order)
+
 				o.queue_free()
 
 func check_order_submission(given_meal:BowlPlate):

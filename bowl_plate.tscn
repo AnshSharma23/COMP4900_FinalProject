@@ -130,10 +130,10 @@ expand_mode = 1
 flip_h = true
 
 [node name="component_full" type="TextureRect" parent="ObjectSprite/CaesarSalad" index="3" unique_id=1299938131]
-offset_left = -32.673244
-offset_top = -14.458014
-offset_right = 76.503235
-offset_bottom = 87.18906
+offset_left = -10.460281
+offset_top = -11.009843
+offset_right = 28.91961
+offset_bottom = 26.42363
 scale = Vector2(0.53124994, 0.49999997)
 texture = ExtResource("7_hxfly")
 expand_mode = 1
