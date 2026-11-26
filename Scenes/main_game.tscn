@@ -222,6 +222,7 @@ vertical_alignment = 1
 [node name="Sink" parent="." unique_id=1798977111 instance=ExtResource("11_an1vu")]
 position = Vector2(547, 323)
 collision_layer = 3
+capacity = 1
 
 [node name="GameTimer" type="Timer" parent="." unique_id=1968317267]
 wait_time = 400.0

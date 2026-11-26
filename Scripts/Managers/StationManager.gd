@@ -1,16 +1,18 @@
-extends Node2D
+class_name StationManager extends Node2D
 
 @onready var stations = [
 	$Countertop
 ]
 
-#temp
-@export var chef: CharacterBody2D
+@onready var spawners = [
+	$ChickenSpawner,
+	$LettuceSpawner,
+	$CheeseSpawner
+]
 
-func _ready():
-	chef.GoToStation(stations[0])
-	pass
-
-func SwapStation(tempChef: Node2D):
-	#tempChef.GoToStation(stations[1])
-	pass
+func GetFridge(food: Food.Item):
+	for f in spawners:
+		if f.food_item == food:
+			return f
+	print("ERROR: fridge not found")
+	return spawners.get(0)

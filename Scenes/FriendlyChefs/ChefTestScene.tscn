@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://b68b1k3vtwnuc" path="res://Scripts/FriendlyChefs/FriendlyChefController.gd" id="1_radbj"]
 [ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="2_4urcr"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="3_4urcr"]
-[ext_resource type="Script" uid="uid://21ed55rf6oe2" path="res://Scripts/FriendlyChefs/StationData.gd" id="4_jifnw"]
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="5_b3yu2"]
+[ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://Scenes/food_spawner.tscn" id="5_flnlj"]
 [ext_resource type="PackedScene" uid="uid://lngkaes2ivtx" path="res://countertop.tscn" id="6_jdpvc"]
+[ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="6_uimj2"]
+[ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="7_hmgno"]
+[ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="8_o053l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4urcr"]
 
@@ -19,8 +22,6 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3gwp"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_radbj"]
 vertices = PackedVector2Array(191.27344, -10, 192.71094, 41, 27.570313, 41, -18.132813, -10, -20.859375, 198.92188, 31.40625, 131.85156, 347.8672, 196.07031, 347.1172, 136.84375)
@@ -36,7 +37,7 @@ script = ExtResource("1_radbj")
 speed = 150.0
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="FriendlyChef" unique_id=499556626]
-target_desired_distance = 0.5
+target_desired_distance = 2.0
 avoidance_enabled = true
 radius = 20.0
 
@@ -47,11 +48,10 @@ shape = SubResource("RectangleShape2D_4urcr")
 scale = Vector2(0.17187499, 0.17187499)
 sprite_frames = SubResource("SpriteFrames_q3gwp")
 
-[node name="StationManager" type="Node2D" parent="." unique_id=1355840276 node_paths=PackedStringArray("chef")]
+[node name="StationManager" type="Node2D" parent="." unique_id=1355840276]
 unique_name_in_owner = true
 position = Vector2(137, 124)
 script = ExtResource("3_4urcr")
-chef = NodePath("../FriendlyChef")
 
 [node name="Countertop" parent="StationManager" unique_id=1976386498 instance=ExtResource("6_jdpvc")]
 position = Vector2(224, 106.99998)
@@ -65,18 +65,40 @@ visible = false
 [node name="WestPoint" parent="StationManager/Countertop/InteractionPoints" parent_id_path=PackedInt32Array(1976386498, 177124599) index="3" unique_id=116872494]
 visible = false
 
-[node name="Station1" type="Area2D" parent="StationManager" unique_id=436117068]
-position = Vector2(309, 152)
-script = ExtResource("4_jifnw")
+[node name="ChickenSpawner" parent="StationManager" unique_id=1811946630 instance=ExtResource("5_flnlj")]
+position = Vector2(316, 191)
+scale = Vector2(0.2, 0.2)
+preview_texture = ExtResource("6_uimj2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Station1" unique_id=428163374]
-shape = SubResource("RectangleShape2D_q3gwp")
+[node name="NorthPoint" parent="StationManager/ChickenSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="0" unique_id=390191694]
+visible = true
 
-[node name="Station2" type="Area2D" parent="StationManager" unique_id=1149378114]
-position = Vector2(148, 0)
+[node name="WestPoint" parent="StationManager/ChickenSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="3" unique_id=116872494]
+visible = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Station2" unique_id=1866012146]
-shape = SubResource("RectangleShape2D_q3gwp")
+[node name="LettuceSpawner" parent="StationManager" unique_id=670369880 instance=ExtResource("5_flnlj")]
+position = Vector2(281, 190)
+scale = Vector2(0.2, 0.2)
+food_item = 3
+preview_texture = ExtResource("7_hmgno")
+
+[node name="NorthPoint" parent="StationManager/LettuceSpawner/InteractionPoints" parent_id_path=PackedInt32Array(670369880, 177124599) index="0" unique_id=390191694]
+visible = true
+
+[node name="WestPoint" parent="StationManager/LettuceSpawner/InteractionPoints" parent_id_path=PackedInt32Array(670369880, 177124599) index="3" unique_id=116872494]
+visible = false
+
+[node name="CheeseSpawner" parent="StationManager" unique_id=1974477967 instance=ExtResource("5_flnlj")]
+position = Vector2(248, 190)
+scale = Vector2(0.2, 0.2)
+food_item = 11
+preview_texture = ExtResource("8_o053l")
+
+[node name="NorthPoint" parent="StationManager/CheeseSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1974477967, 177124599) index="0" unique_id=390191694]
+visible = true
+
+[node name="WestPoint" parent="StationManager/CheeseSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1974477967, 177124599) index="3" unique_id=116872494]
+visible = false
 
 [node name="NavMesh" type="Node2D" parent="." unique_id=891760191]
 position = Vector2(137, 124)
@@ -89,7 +111,11 @@ navigation_polygon = SubResource("NavigationPolygon_radbj")
 position = Vector2(458, 238)
 
 [connection signal="velocity_computed" from="FriendlyChef/NavigationAgent2D" to="FriendlyChef" method="_on_navigation_agent_2d_velocity_computed"]
-[connection signal="body_entered" from="StationManager/Station1" to="StationManager/Station1" method="_on_body_entered"]
-[connection signal="body_exited" from="StationManager/Station1" to="StationManager/Station1" method="_on_body_exited"]
 
 [editable path="StationManager/Countertop"]
+[editable path="StationManager/ChickenSpawner"]
+[editable path="StationManager/ChickenSpawner/InteractionPoints"]
+[editable path="StationManager/LettuceSpawner"]
+[editable path="StationManager/LettuceSpawner/InteractionPoints"]
+[editable path="StationManager/CheeseSpawner"]
+[editable path="StationManager/CheeseSpawner/InteractionPoints"]

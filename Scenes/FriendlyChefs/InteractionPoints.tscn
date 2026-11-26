@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://d1rkgmegy67ii" path="res://Scripts/FriendlyChefs/InteractionPoints.gd" id="1_tpaff"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_q3gwp"]
+
 [node name="InteractionPoints" type="Node2D" unique_id=177124599]
 script = ExtResource("1_tpaff")
 
@@ -9,13 +11,39 @@ script = ExtResource("1_tpaff")
 position = Vector2(0, -140)
 scale = Vector2(0.9999998, 0.9999998)
 
+[node name="Area2D" type="Area2D" parent="NorthPoint" unique_id=1080987226]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthPoint/Area2D" unique_id=597014572]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_q3gwp")
+
 [node name="EastPoint" type="Node2D" parent="." unique_id=349161425]
 visible = false
 position = Vector2(140, 0)
 scale = Vector2(0.99999994, 0.99999994)
 
+[node name="Area2D" type="Area2D" parent="EastPoint" unique_id=1930953421]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastPoint/Area2D" unique_id=594608969]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_q3gwp")
+
 [node name="SouthPoint" type="Node2D" parent="." unique_id=558040182]
 position = Vector2(0, 139.99998)
 
+[node name="Area2D" type="Area2D" parent="SouthPoint" unique_id=1567839391]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthPoint/Area2D" unique_id=706484464]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_q3gwp")
+
 [node name="WestPoint" type="Node2D" parent="." unique_id=116872494]
 position = Vector2(-140, 0)
+
+[node name="Area2D" type="Area2D" parent="WestPoint" unique_id=21790062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestPoint/Area2D" unique_id=20540675]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_q3gwp")
+
+[connection signal="body_entered" from="NorthPoint/Area2D" to="." method="_on_area_2d_body_entered_north"]

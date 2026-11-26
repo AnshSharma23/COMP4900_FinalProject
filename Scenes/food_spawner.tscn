@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dyyeruid1a0gu"]
 
 [ext_resource type="Script" uid="uid://bwvuassfk5m6g" path="res://Scripts/food_spawner.gd" id="1_4trwk"]
+[ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="2_2fqga"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_cet3m"]
 
@@ -24,3 +25,13 @@ scale = Vector2(3.2, 3.2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 scale = Vector2(1.015, 1.015)
 shape = SubResource("RectangleShape2D_43he1")
+
+[node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("2_2fqga")]
+
+[node name="NorthPoint" parent="InteractionPoints" index="0" unique_id=390191694]
+visible = false
+
+[node name="SouthPoint" parent="InteractionPoints" index="2" unique_id=558040182]
+visible = false
+
+[editable path="InteractionPoints"]

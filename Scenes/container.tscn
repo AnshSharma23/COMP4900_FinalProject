@@ -2,9 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_n05y3"]
 [ext_resource type="Script" uid="uid://3u1261131p1e" path="res://Scripts/container.gd" id="2_cvqip"]
+[ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_cvqip"]
 
 [node name="Container" unique_id=1815198845 instance=ExtResource("1_n05y3")]
 script = ExtResource("2_cvqip")
 held_item = []
 capacity = 1
 movable_item = false
+
+[node name="InteractionPoints" parent="." index="3" unique_id=177124599 instance=ExtResource("3_cvqip")]
+scale = Vector2(0.15, 0.15)
+
+[node name="EastPoint" parent="InteractionPoints" index="1" unique_id=349161425]
+visible = true
+
+[editable path="InteractionPoints"]

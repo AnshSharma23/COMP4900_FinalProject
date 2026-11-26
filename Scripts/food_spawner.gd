@@ -4,9 +4,12 @@ var food_scene: PackedScene = preload("res://Scenes/food.tscn")
 @export var food_item: Food.Item = Food.Item.Chicken # default
 @export var preview_texture: Texture2D
 
+@onready var interactionPoints = $InteractionPoints
+
 func _ready() -> void:
 	if preview_texture:
 		$PreviewSprite.texture = preview_texture
+	interactionPoints.station = self
 
 # Main functionality, spawns food for the player
 func spawn_food() -> Food:
