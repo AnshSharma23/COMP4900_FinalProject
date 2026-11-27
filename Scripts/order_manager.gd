@@ -4,7 +4,7 @@ var active_orders = []
 var current_money = 0
 var mistakes_made = 0
 var recent_order_submission_mistakes = []
-var order_scene = preload("res://order.tscn")
+var order_scene = preload("res://Scenes/order.tscn")
 
 @export var orderUI:GridContainer
 # Called when the node enters the scene tree for the first time.
