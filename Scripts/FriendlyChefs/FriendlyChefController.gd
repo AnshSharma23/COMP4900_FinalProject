@@ -49,11 +49,11 @@ func BuildTaskList():
 				taskList.append(TaskStep.Fetch)
 			## steps for different ingredients
 			## washed ingredients
-			#if ingredient == Food.Item.Lettuce || ingredient == Food.Item.Cucumber || ingredient == Food.Item.Carrot || ingredient == Food.Item.Tomato:
-				#taskList.append(TaskStep.Wash)
+			if ingredient == Food.Item.Lettuce || ingredient == Food.Item.Cucumber || ingredient == Food.Item.Carrot || ingredient == Food.Item.Tomato:
+				taskList.append(TaskStep.Wash)
 			## cooked ingredients
-			#if ingredient == Food.Item.Chicken || ingredient == Food.Item.Pork || ingredient == Food.Item.Tomato || ingredient == Food.Item.Pasta:
-				#taskList.append(TaskStep.Cook)
+			if ingredient == Food.Item.Chicken || ingredient == Food.Item.Pork || ingredient == Food.Item.Tomato || ingredient == Food.Item.Pasta:
+				taskList.append(TaskStep.Cook)
 			## cut ingredients
 			if ingredient == Food.Item.Cheese || ingredient == Food.Item.Chicken || ingredient == Food.Item.Lettuce || ingredient == Food.Item.Cucumber || ingredient == Food.Item.Carrot || ingredient == Food.Item.Pork:
 				taskList.append(TaskStep.Chop)
@@ -87,6 +87,10 @@ func DecideAction():
 		GoToStation(manager.GetTrash())
 	elif current == TaskStep.Idle:
 		GoToStation(manager.GetIdleSpot())
+	elif current == TaskStep.Wash:
+		GoToStation(manager.GetSinkTarget())
+	elif current == TaskStep.Cook:
+		GoToStation(manager.GetEmptyStove())
 	elif current == TaskStep.Chop:
 		GoToStation(manager.GetEmptyCuttingBoard(heldItem.food_type))
 	elif current == TaskStep.Plate:
@@ -148,6 +152,10 @@ func ArriveAtStation():
 			GetFromFridge()
 		elif taskList.get(step) == TaskStep.Trash:
 			ThrowOut()
+		elif taskList.get(step) == TaskStep.Wash:
+			WashIngredient()
+		elif taskList.get(step) == TaskStep.Cook:
+			CookIngredient()
 		elif taskList.get(step) == TaskStep.Chop:
 			ChopIngredient()
 		elif taskList.get(step) == TaskStep.Plate:
@@ -163,6 +171,30 @@ func GetFromFridge():
 func ThrowOut():
 	await get_tree().create_timer(GetRandomWait()).timeout
 	_trash_item(heldItem, targetStation as TrashCan)
+	await get_tree().create_timer(GetRandomWait()).timeout
+	CompleteAction()
+	
+func WashIngredient():
+	await get_tree().create_timer(GetRandomWait()).timeout
+	_place_item_on_station(heldItem, targetStation)
+	await get_tree().create_timer(GetRandomWait()).timeout
+	targetStation.wash_food() ## TODO add await if delaying wash time
+	await get_tree().create_timer(GetRandomWait()).timeout
+	_remove_item_from_station(targetStation)
+	await get_tree().create_timer(GetRandomWait()).timeout
+	CompleteAction()
+	
+func CookIngredient():
+	var cookingItem = heldItem
+	await get_tree().create_timer(GetRandomWait()).timeout
+	_place_item_on_station(heldItem, targetStation)
+	await get_tree().create_timer(GetRandomWait()).timeout
+	var cooked: bool = false
+	while not cooked:
+		await get_tree().create_timer(5).timeout
+		if cookingItem.cooked:
+			cooked = true
+	_remove_item_from_station(targetStation)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	

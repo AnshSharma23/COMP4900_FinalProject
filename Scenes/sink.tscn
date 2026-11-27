@@ -3,13 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_0f0hj"]
 [ext_resource type="Script" uid="uid://dljxjbx0dcg7r" path="res://Scripts/sink.gd" id="2_hg6cf"]
 [ext_resource type="Texture2D" uid="uid://brhlr5f8824rf" path="res://assets/sink_clean.png" id="3_0ia01"]
+[ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="4_mt8ew"]
 
-[node name="Usable_Object" unique_id=1798977111 instance=ExtResource("1_0f0hj")]
+[node name="Usable_Object" unique_id=1798977111 node_paths=PackedStringArray("held_item") instance=ExtResource("1_0f0hj")]
 script = ExtResource("2_hg6cf")
 type = 0
 held_item = []
+capacity = 1
 movable_item = false
 
 [node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
 texture_filter = 1
 texture = ExtResource("3_0ia01")
+
+[node name="InteractionPoints" parent="." index="3" unique_id=177124599 instance=ExtResource("4_mt8ew")]
+scale = Vector2(0.2, 0.2)

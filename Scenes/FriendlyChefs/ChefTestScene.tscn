@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="6_uimj2"]
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="7_hmgno"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="8_o053l"]
+[ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_25h4i"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="9_o053l"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="10_keoam"]
+[ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_f6ayt"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="11_jw7d1"]
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="12_keu48"]
 
@@ -122,6 +124,19 @@ visible = true
 [node name="WestPoint" parent="StationManager/CheeseSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1974477967, 177124599) index="3" unique_id=116872494]
 visible = false
 
+[node name="Stove1" parent="StationManager" unique_id=482152549 instance=ExtResource("9_25h4i")]
+position = Vector2(116, 41)
+scale = Vector2(1.5, 1.5)
+
+[node name="EastPoint" parent="StationManager/Stove1/InteractionPoints" parent_id_path=PackedInt32Array(482152549, 177124599) index="1" unique_id=349161425]
+visible = false
+
+[node name="SouthPoint" parent="StationManager/Stove1/InteractionPoints" parent_id_path=PackedInt32Array(482152549, 177124599) index="2" unique_id=558040182]
+visible = false
+
+[node name="WestPoint" parent="StationManager/Stove1/InteractionPoints" parent_id_path=PackedInt32Array(482152549, 177124599) index="3" unique_id=116872494]
+visible = false
+
 [node name="Trash" parent="StationManager" unique_id=924902008 instance=ExtResource("9_o053l")]
 position = Vector2(168, 14)
 scale = Vector2(0.2, 0.2)
@@ -130,6 +145,15 @@ scale = Vector2(0.2, 0.2)
 visible = false
 
 [node name="SouthPoint" parent="StationManager/Trash/InteractionPoints" parent_id_path=PackedInt32Array(924902008, 177124599) index="2" unique_id=558040182]
+visible = false
+
+[node name="Sink1" parent="StationManager" unique_id=1798977111 instance=ExtResource("11_f6ayt")]
+position = Vector2(73, -32)
+
+[node name="NorthPoint" parent="StationManager/Sink1/InteractionPoints" parent_id_path=PackedInt32Array(1798977111, 177124599) index="0" unique_id=390191694]
+visible = false
+
+[node name="WestPoint" parent="StationManager/Sink1/InteractionPoints" parent_id_path=PackedInt32Array(1798977111, 177124599) index="3" unique_id=116872494]
 visible = false
 
 [node name="Idle1" type="Area2D" parent="StationManager" unique_id=89592869]
@@ -176,5 +200,9 @@ position = Vector2(458, 238)
 [editable path="StationManager/LettuceSpawner/InteractionPoints"]
 [editable path="StationManager/CheeseSpawner"]
 [editable path="StationManager/CheeseSpawner/InteractionPoints"]
+[editable path="StationManager/Stove1"]
+[editable path="StationManager/Stove1/InteractionPoints"]
 [editable path="StationManager/Trash"]
 [editable path="StationManager/Trash/InteractionPoints"]
+[editable path="StationManager/Sink1"]
+[editable path="StationManager/Sink1/InteractionPoints"]

@@ -11,11 +11,19 @@ class_name StationManager extends Node2D
 	$CheeseSpawner
 ]
 
+@onready var stoves = [
+	$Stove1
+]
+
 @onready var trash = $Trash
 
 @onready var idles = [
 	$Idle1,
 	$Idle2
+]
+
+@onready var sinks = [
+	$Sink1
 ]
 
 var caesarSalad = [Food.Item.Chicken, Food.Item.Lettuce, Food.Item.Cheese]
@@ -33,8 +41,14 @@ func GetTrash():
 	return trash
 	
 func GetIdleSpot():
-	return idles.pick_random()
-	
+	var unoccupied = []
+	for spot in idles:
+		if spot.occupied == false:
+			unoccupied.append(spot)
+	var idle = unoccupied.pick_random()
+	idle.occupied = true ##TODO set to false when they leave
+	return idle
+
 func GetEmptyCuttingBoard(type: Food.FoodTypes):
 	for c in stations:
 		print("item count: " + str(c.held_item.size()))
@@ -45,6 +59,11 @@ func GetEmptyCuttingBoard(type: Food.FoodTypes):
 			else:
 				print("not cutting board - " + c.held_item.get(0).get_script().get_global_name())
 	print("no cutting board found")
+	
+func GetEmptyStove():
+	for s in stoves:
+		if s.held_item.is_empty():
+			return s
 
 func GetBoard(station):
 	return station.held_item.get(0)
@@ -55,6 +74,9 @@ func GetPlateTarget(ing: Food.Item):
 		if CheckFoodMatch(c.held_item.get(0) as BowlPlate, ing):
 			return c
 	print("no plate found")
+
+func GetSinkTarget():
+	return sinks.pick_random()
 
 func GetPlate(station):
 	return station.held_item.get(0)
