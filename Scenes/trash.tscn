@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdtvkkrt15ndj" path="res://Scripts/trash.gd" id="1_tsx7w"]
 [ext_resource type="Texture2D" uid="uid://surlgm2lvluu" path="res://assets/trash_placeholder.png" id="2_3xsam"]
+[ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_3xsam"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
 size = Vector2(126, 126)
@@ -17,3 +18,10 @@ texture = ExtResource("2_3xsam")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 scale = Vector2(1.015, 1.015)
 shape = SubResource("RectangleShape2D_43he1")
+
+[node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("3_3xsam")]
+
+[node name="EastPoint" parent="InteractionPoints" index="1" unique_id=349161425]
+visible = true
+
+[editable path="InteractionPoints"]

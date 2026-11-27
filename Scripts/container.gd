@@ -1,6 +1,6 @@
 class_name ContainerHolder extends usable_object
 
-@export var held_item = []
+@export var held_item: Array[usable_object] = []
 
 @export var capacity = 1
 

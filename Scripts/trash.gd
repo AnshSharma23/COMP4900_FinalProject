@@ -1,6 +1,7 @@
 class_name TrashCan extends StaticBody2D
 
 @onready var sprite: Sprite2D = $TrashSprite
+@onready var interactionPoints = $InteractionPoints
 
 # boilerplate
 func _ready() -> void:
