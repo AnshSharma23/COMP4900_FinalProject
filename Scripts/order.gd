@@ -8,7 +8,30 @@ var order:BowlPlate.Meal
 var ingredients = []
 var ingredients_strings = []
 
+@onready var ui_title = $UI/MealTitle
+@onready var ui_time = $UI/TimeMeasure
+@onready var ui_ing1 = $UI/ING1
+@onready var ui_ing2 = $UI/ING2
+@onready var ui_ing3 = $UI/ING3
+@onready var ui_ing4 = $UI/ING4
+@onready var ui_ing5 = $UI/ING5
+@onready var ui_gain = $UI/Gain
+
 @onready var timer:Timer = $Timer
+
+
+const cooked_cut_chicken = preload("res://assets/chicken_cooked_cut.png")
+const cooked_cut_beef = preload("res://assets/beef_raw_whole.png")
+const cooked_cut_pork = preload("res://assets/pork_raw_whole.png")
+const cut_lettuce = preload("res://assets/lettuce_chopped.png")
+const cut_carrot = preload("res://assets/carrot_whole.png")
+const whole_tomato = preload("res://assets/tomato_whole.png")
+const cut_cucumber = preload("res://assets/cucumber_whole.png")
+const whole_bread = preload("res://assets/bread_whole.png")
+const cooked_pasta = preload("res://assets/pasta_dry.png")
+const cut_cheese = preload("res://assets/cheese_cut.png")
+
+
 
 var order_type = "None"
 
@@ -22,7 +45,7 @@ func _ready() -> void:
 	order = BowlPlate.Meal.NONE
 	
 	while order == BowlPlate.Meal.NONE || order == BowlPlate.Meal.RUINED:
-		var n = (nGenerator.randi() % 1)
+		var n = (nGenerator.randi() % 3)
 		if  n == 0:
 			order  = BowlPlate.Meal.CaesarSalad
 			
@@ -41,6 +64,19 @@ func _ready() -> void:
 			order_type = "Caesar Salad"
 			
 			gain = 40
+			
+			ui_ing1.texture = cut_lettuce
+			ui_ing1.visible = true
+			
+			ui_ing1.texture = cooked_cut_chicken
+			ui_ing2.visible = true
+			
+			ui_ing3.texture = cut_cheese
+			ui_ing3.visible = true
+			
+			ui_ing4.visible = false
+			
+			ui_ing5.visible = false
 			
 			
 			timer.wait_time = caesar_salad_time
@@ -68,10 +104,26 @@ func _ready() -> void:
 			
 			gain = 50
 			
+			
+			ui_ing1.texture = whole_bread
+			ui_ing1.visible = true
+			
+			ui_ing2.texture = cut_cucumber
+			ui_ing2.visible = true
+			
+			ui_ing3.texture = cut_carrot
+			ui_ing3.visible = true
+			
+			ui_ing4.texture = cooked_cut_pork
+			ui_ing4.visible = true
+			
+			ui_ing5.visible = false
+			
+			
 			timer.wait_time = banh_mi_time
 			timer.start()
 			
-		elif n == 3:
+		elif n == 2:
 			order  = BowlPlate.Meal.Pasta
 			
 			var CookedPasta = Food.Item.Pasta
@@ -87,18 +139,48 @@ func _ready() -> void:
 			
 			gain = 45
 			
+			
+			ui_ing1.texture = cooked_pasta
+			ui_ing1.visible = true
+			
+			ui_ing2.texture = whole_tomato
+			ui_ing2.visible = true
+			
+			ui_ing3.visible = false
+			
+			ui_ing4.visible = false
+			
+			ui_ing5.visible = false
+			
 			timer.wait_time = pasta_time
 			timer.start()
+		ui_title.text = order_type
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	update_interface_time_bar()
+	ui_gain.text = "+$"+str(get_gain())
 	pass 
 
 func get_gain() -> int:
 	if timer.time_left > timer.wait_time/2:
 		return gain * 2
 	return gain;
+
+func update_interface_time_bar():
+	if order == BowlPlate.Meal.CaesarSalad:
+		ui_time.value = (timer.time_left/caesar_salad_time) * 100
+	elif order == BowlPlate.Meal.BanhMi:
+		ui_time.value = (timer.time_left/banh_mi_time) * 100
+	elif order == BowlPlate.Meal.Pasta:
+		ui_time.value = (timer.time_left/pasta_time) * 100
+	
+	if ui_time.value <= 50:
+		ui_time.modulate = Color(0.568, 0.33, 0.133)
+	elif ui_time.value <= 20:
+		ui_time.modulate = Color(0.679, 0.2, 0.249)
+
 
 func check_expired() -> bool:
 	return expired
