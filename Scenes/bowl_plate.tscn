@@ -180,3 +180,5 @@ flip_v = false
 
 [node name="salmonella" parent="Contaminated" index="2" unique_id=1549238909]
 scale = Vector2(0.3, 0.3)
+
+[editable path="InteractionPoints"]

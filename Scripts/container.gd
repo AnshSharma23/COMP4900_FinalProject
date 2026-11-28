@@ -49,6 +49,8 @@ func container_dirty(dirty_value:float = 0.0):
 
 func container_wash():
 	floor_debris = false
+	salmonella = false
+	e_coli = false
 	state_clean()
 	
 func container_disinfect():

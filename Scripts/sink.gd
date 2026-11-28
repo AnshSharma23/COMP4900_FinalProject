@@ -20,6 +20,8 @@ func wash_food():
 			f.food_wash()
 			f.check_safe_to_eat()
 			floor_debris = false
+			salmonella = false
+			e_coli = false
 			container_wash()
 
 func wash_hands(player: Chef_Player):
