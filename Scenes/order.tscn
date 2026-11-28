@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://01nngrqr32h6"]
 
-[ext_resource type="Script" uid="uid://juj2wa4xula0" path="res://order.gd" id="1_vwbfx"]
+[ext_resource type="Script" uid="uid://juj2wa4xula0" path="res://Scripts/order.gd" id="1_vwbfx"]
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="2_vdalh"]
+[ext_resource type="Texture2D" uid="uid://cllbifm2s0ll7" path="res://assets/star.png" id="3_xeqm4"]
 
-[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_3w0pe"]
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_53sg3"]
 
 [node name="Order" type="Node2D" unique_id=1752156340]
 script = ExtResource("1_vwbfx")
@@ -13,68 +14,82 @@ wait_time = 120.0
 one_shot = true
 
 [node name="UI" type="CanvasGroup" parent="." unique_id=2042517159]
+position = Vector2(16, 0)
 
 [node name="MealTitle" type="RichTextLabel" parent="UI" unique_id=1347525393]
-offset_right = 192.0
+offset_right = 96.0
 offset_bottom = 26.0
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
 text = "MealTitle"
-horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ING1" type="TextureRect" parent="UI" unique_id=587263719]
-visible = false
 offset_top = 24.0
 offset_right = 32.0
 offset_bottom = 56.0
 texture = ExtResource("2_vdalh")
+metadata/_edit_use_anchors_ = true
 
 [node name="ING2" type="TextureRect" parent="UI" unique_id=964649315]
-visible = false
 offset_left = 40.0
 offset_top = 24.0
 offset_right = 72.0
 offset_bottom = 56.0
 texture = ExtResource("2_vdalh")
+metadata/_edit_use_anchors_ = true
 
 [node name="ING3" type="TextureRect" parent="UI" unique_id=1074780442]
-visible = false
 offset_left = 80.0
 offset_top = 24.0
 offset_right = 112.0
 offset_bottom = 56.0
 texture = ExtResource("2_vdalh")
+metadata/_edit_use_anchors_ = true
 
 [node name="ING4" type="TextureRect" parent="UI" unique_id=448102273]
-visible = false
 offset_left = 120.0
 offset_top = 24.0
 offset_right = 152.0
 offset_bottom = 56.0
 texture = ExtResource("2_vdalh")
+metadata/_edit_use_anchors_ = true
 
 [node name="ING5" type="TextureRect" parent="UI" unique_id=774963075]
-visible = false
 offset_left = 160.0
 offset_top = 24.0
 offset_right = 192.0
 offset_bottom = 56.0
 texture = ExtResource("2_vdalh")
+metadata/_edit_use_anchors_ = true
 
 [node name="TimeMeasure" type="TextureProgressBar" parent="UI" unique_id=180532368]
-modulate = Color(0.280076, 0.42262858, 0.15328655, 1)
+modulate = Color(0.2784314, 0.42352942, 0.15294118, 1)
 offset_left = 192.0
 offset_right = 256.0
 offset_bottom = 64.0
 value = 100.0
 fill_mode = 3
-texture_progress = SubResource("DrawableTexture2D_3w0pe")
+texture_progress = SubResource("DrawableTexture2D_53sg3")
 tint_under = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
-[node name="Gain" type="Label" parent="UI" unique_id=776979862]
-offset_left = 200.0
-offset_top = 24.0
-offset_right = 248.0
-offset_bottom = 47.0
+[node name="RatingStar" type="TextureRect" parent="UI/TimeMeasure" unique_id=183276455]
+layout_mode = 0
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 96.0
+offset_bottom = 112.0
+texture = ExtResource("3_xeqm4")
+expand_mode = 1
+
+[node name="Gain" type="RichTextLabel" parent="UI" unique_id=411667002]
+offset_left = 96.0
+offset_right = 184.0
+offset_bottom = 23.0
+theme_override_font_sizes/normal_font_size = 12
 text = "$"
-horizontal_alignment = 1
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_order_timer_timeout"]

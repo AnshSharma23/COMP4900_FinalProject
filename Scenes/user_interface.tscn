@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dahod5fjl48ut"]
 
 [ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://Scripts/user_interface.gd" id="1_62x38"]
+[ext_resource type="Texture2D" uid="uid://by7gi5vf5jnlq" path="res://assets/rating_unfilled.png" id="2_v7dfl"]
+[ext_resource type="Texture2D" uid="uid://b87q020gm2kcs" path="res://assets/rating_filled.png" id="3_4d574"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
 font_size = 24
@@ -19,11 +21,6 @@ outline_color = Color(0.08, 0.1, 0.12, 0.9)
 
 [sub_resource type="LabelSettings" id="LabelSettings_q3gwp"]
 font_size = 45
-
-[sub_resource type="LabelSettings" id="LabelSettings_40hph"]
-font_size = 24
-outline_size = 2
-outline_color = Color(0.08, 0.1, 0.12, 0.9)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
 
@@ -47,11 +44,32 @@ label_settings = SubResource("LabelSettings_dugkq")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -257.0
-offset_bottom = 112.0
+offset_left = -596.0
+offset_top = 21.0
+offset_right = 4.0
+offset_bottom = 193.0
 grow_horizontal = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(-20, 10)
+
+[node name="Stars" type="CanvasLayer" parent="Stats/StatsVBox" unique_id=1276390007]
+scale = Vector2(0.4, 0.4)
+transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
+
+[node name="Rating" type="TextureProgressBar" parent="Stats/StatsVBox/Stars" unique_id=1170699740]
+modulate = Color(0.2784314, 0.42352942, 0.15294118, 1)
+anchors_preset = -1
+anchor_left = 2.582
+anchor_right = 2.582
+offset_left = -742.45996
+offset_top = 182.50003
+offset_right = -142.45996
+offset_bottom = 278.50003
+value = 100.0
+texture_under = ExtResource("2_v7dfl")
+texture_progress = ExtResource("3_4d574")
+tint_under = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="MoneyEarned" type="Label" parent="Stats/StatsVBox" unique_id=1884456938]
 layout_mode = 2
@@ -104,34 +122,33 @@ text = "67°C"
 label_settings = SubResource("LabelSettings_q3gwp")
 metadata/_edit_use_anchors_ = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1063443188]
+[node name="Cookbook" type="CanvasLayer" parent="." unique_id=1063443188]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=457060292]
+[node name="Label" type="RichTextLabel" parent="Cookbook" unique_id=1213899514]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -315.0
-offset_top = -301.0
+offset_top = -246.0
 offset_right = -14.0
 offset_bottom = -17.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_font_sizes/normal_font_size = 12
 text = "W,A,S,D = Move
 E = Pickup Item
 R = Drop Item
 Q = Disinfect surface
 1 = Action to object
 2 = Check meat temp"
-label_settings = SubResource("LabelSettings_40hph")
 horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 
 [node name="Label" type="Label" parent="GameOver" unique_id=108022575]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -154,3 +171,22 @@ vertical_alignment = 1
 offset_top = 44.0
 offset_right = 171.0
 offset_bottom = 145.0
+
+[node name="RecentFeedback" type="CanvasLayer" parent="." unique_id=2143239404]
+
+[node name="Feedback" type="RichTextLabel" parent="RecentFeedback" unique_id=1617693440]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -301.0
+offset_top = -114.5
+offset_right = -17.0
+offset_bottom = 114.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 12
+text = "Order Feedback"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -2,27 +2,28 @@ extends Node2D
 
 var active_orders = []
 var current_money = 0
-var mistakes_made = 0
-var recent_order_submission_mistakes = []
+var reviews:Array = []
+var current_rating = 4.00
+var mistake_history = []
 var order_scene = preload("res://Scenes/order.tscn")
 
 @export var orderUI:GridContainer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	reviews.append(4.0)
 	add_to_group("order_manager")
 	var order = order_scene.instantiate()
 	orderUI.add_child(order)
+	current_rating = calculate_reviews()
 	#add_child(order)
 	
 	active_orders.append(order)
-	print(order.order_type)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	check_expired_orders()
 	check_make_new_order()
-	
 	for o in active_orders.duplicate():
 		if o is Order:
 			var meal_order = o as Order
@@ -56,33 +57,52 @@ func check_expired_orders():
 				o.queue_free()
 
 func check_order_submission(given_meal:BowlPlate):
-	recent_order_submission_mistakes.clear()
+	var review = ""
 	for o in active_orders:
 		if o is Order:
 			var meal_order = o as Order
 			if !meal_order.check_expired() && given_meal.completed && given_meal.meal_type == meal_order.order:
 				if given_meal.check_safe_to_eat_meal():
 					current_money += meal_order.get_gain()
+					reviews.append(meal_order.get_effecieny())
 					print("Good Order Submitted! Current Money = $" + str(current_money))
 					
 				else:
+					var recent_order_submission_mistakes = []
+					
+					#Adds the meal type to the begining of each of the sub array at index 0
+					recent_order_submission_mistakes.append(o.order_type)
+					
 					if given_meal.salmonella:
-						mistakes_made += 1
-						recent_order_submission_mistakes.append("Contaminated with Salmonella, make sure to cook your cut CHICKEN to "+str(Food.CHICKEN_CUT_SAFE_TEMP)+" degrees C and WHOLE CHICKEN to " +str(Food.CHICKEN_WHOLE_SAFE_TEMP)+" degrees C")
-						print("Salmonella Contaminated Order Submitted")
+						#"Contaminated with Salmonella, make sure to cook your CUT CHICKEN to "+str(Food.CHICKEN_CUT_SAFE_TEMP)+" degrees C and WHOLE CHICKEN to " +str(Food.CHICKEN_WHOLE_SAFE_TEMP)+" degrees C"
+						recent_order_submission_mistakes.append("Salmonella Contaminated Order, Clean Workspace And Cook Chicken Properly!")
 					if given_meal.e_coli:
-						mistakes_made += 1
-						recent_order_submission_mistakes.append("Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" )
-						print("E.Coli Contaminated Order Submitted")
+						#"Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" 
+						recent_order_submission_mistakes.append("E.Coli Contaminated Order, Clean Workspace And Cook Beef/Pork Properly!")
 					if given_meal.floor_debris:
-						mistakes_made += 1
-						recent_order_submission_mistakes.append("Contaminated with Floor Debris, do not drop stuff on the floor!")
-						print("Floor Debris Contaminated Order Submitted")
-
+						recent_order_submission_mistakes.append("Dirty Unwashed Food In Order, Wash Your Food Properly!")
+						#print("Floor Debris Contaminated Order Submitted")
+						
+					reviews.append(0.00)
+					mistake_history.append(recent_order_submission_mistakes)
+					review = "Got really sick! NEVER COMING AGAIN"
+					
+				current_rating = calculate_reviews()
 				given_meal.clear_plate()
 				active_orders.erase(o)
 				o.queue_free()
 				break
+
+
+func calculate_reviews()->float:
+	var sum = 0.00
+	for r in reviews:
+		if r > 5.00:
+			r = 5.00
+		if r < 0.00:
+			r = 0.00
+		sum = sum + r
+	return sum/reviews.size()
 
 func _on_zone_body_entered(object: Node2D) -> void:
 	if object is Chef_Player:

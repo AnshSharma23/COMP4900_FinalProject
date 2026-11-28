@@ -5,6 +5,8 @@ extends Node2D
 # Signals
 signal orders_updated(has_active_orders)
 signal money_updated(new_amount)
+signal rating_updated(rating_value)
+signal feedback_updated(rating_value)
 
 # Variable Exports
 # the set(value) block will auto-signal whenever the var value is changed
@@ -18,9 +20,20 @@ signal money_updated(new_amount)
 		money_earned = value
 		money_updated.emit(money_earned)
 
+@export var current_rating = 4.00:
+	set(value):
+		current_rating = value
+		rating_updated.emit(current_rating)
+
+const rating_failure = 0.9
+
+@export var all_feedback = [["",""]]:
+	set(value):
+		all_feedback = value
+		feedback_updated.emit(all_feedback)
+
 @export var orders = [];
 @export var context_menu = false
-@export var store_rating = 0
 
 @export var gameOver = false
 @export var quota = 200
@@ -31,10 +44,14 @@ func _ready() -> void:
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
 	orders_updated.connect(ui._on_orders_updated)
+	rating_updated.connect(ui._on_rating_updated)
+	feedback_updated.connect(ui._on_feedback_updated)
 
 	# signal to ui with the default values in here
 	money_updated.emit(money_earned)
 	orders_updated.emit(active_orders)
+	rating_updated.emit(current_rating)
+	feedback_updated.emit(all_feedback)
 
 	# place all the starting items on countertops
 	_place_starting_items()
@@ -43,12 +60,27 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	money_earned = $OrderManager.current_money
+	current_rating = $OrderManager.current_rating
+	all_feedback = $OrderManager.mistake_history
+	
+	if !all_feedback.is_empty:
+		feedback_updated.emit(all_feedback)
+	
+	rating_updated.emit(current_rating)
+	if current_rating <= rating_failure and !gameOver:
+		$GameTimer.stop()
+	
 	if !gameOver:
 		ui._on_time_updated($GameTimer.time_left)
 	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
 		if !gameOver:
 			gameOver = true
-			ui.OnGameEnd(money_earned>=quota)
+			if current_rating <= rating_failure:
+				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
+			elif money_earned<quota:
+				ui.OnGameEnd(false, "Gotta Earn More Money!")
+			elif money_earned>=quota:
+				ui.OnGameEnd(money_earned>=quota, "Successful Work Day Chef!")
 			$GameTimer.wait_time = 5
 			$GameTimer.start()
 		else:

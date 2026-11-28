@@ -36,6 +36,7 @@ const cut_cheese = preload("res://assets/cheese_cut.png")
 var order_type = "None"
 
 var gain = 0
+var tip = 1
 
 var expired = false
 
@@ -160,13 +161,33 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	update_interface_time_bar()
-	ui_gain.text = "+$"+str(get_gain())
+	ui_gain.text = "+ $"+str(get_gain())+ "  x"+str(tip)+" TIP"
 	pass 
 
 func get_gain() -> int:
-	if timer.time_left > timer.wait_time/2:
-		return gain * 2
-	return gain;
+	if timer.time_left > (timer.wait_time*4)/5:
+		tip = 2
+	elif timer.time_left > (timer.wait_time*3)/5:
+		tip = 1.8
+	elif timer.time_left > (timer.wait_time*2)/5:
+		tip = 1.5
+	elif timer.time_left > (timer.wait_time*1)/5:
+		tip = 1.2
+	else:
+		tip = 1
+	return gain * tip;
+
+func get_effecieny() -> float:
+	if timer.time_left >= (timer.wait_time*4)/5:
+		return 5.00
+	elif timer.time_left >= (timer.wait_time*3)/5:
+		return 4.00
+	elif timer.time_left >= (timer.wait_time*2)/5:
+		return 3.00
+	elif timer.time_left >= (timer.wait_time*1)/5:
+		return 2.00
+	else:
+		return 1.00
 
 func update_interface_time_bar():
 	if order == BowlPlate.Meal.CaesarSalad:
@@ -176,10 +197,17 @@ func update_interface_time_bar():
 	elif order == BowlPlate.Meal.Pasta:
 		ui_time.value = (timer.time_left/pasta_time) * 100
 	
-	if ui_time.value <= 50:
-		ui_time.modulate = Color(0.568, 0.33, 0.133)
-	elif ui_time.value <= 20:
-		ui_time.modulate = Color(0.679, 0.2, 0.249)
+	if ui_time.value <= 20:
+		ui_time.modulate = Color(0.679, 0.2, 0.249, 1.0)
+	elif ui_time.value <= 40:
+		ui_time.modulate = Color(0.615, 0.325, 0.055, 1.0)
+	elif ui_time.value <= 60:
+		ui_time.modulate = Color(0.591, 0.515, 0.07, 1.0)
+	elif ui_time.value <= 80:
+		ui_time.modulate = Color(0.394, 0.449, 0.056, 1.0)
+	else:
+		ui_time.modulate = Color(0.278, 0.424, 0.153, 1.0)
+
 
 
 func check_expired() -> bool:

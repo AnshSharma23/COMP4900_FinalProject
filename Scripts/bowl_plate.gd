@@ -54,7 +54,7 @@ func check_safe_to_eat_meal() -> bool:
 		if f is Food:
 			var food_item = f as Food
 			if !food_item.check_safe_to_eat():
-				print(food_item.item)
+				#print(food_item.item)
 				return false
 	
 	safe_meal = true
