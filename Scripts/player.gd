@@ -38,23 +38,7 @@ func _process(delta):
 				var item := target.remove_item() as usable_object
 				if item != null: _hold_item(item) 
 			
-	elif Input.is_action_just_pressed("cut_food"):
-		if target is CuttingBoard:
-			target.cut_food()
-		elif target is Sink:
-			if target.held_item.size() <= 0:
-				target.wash_hands(self)
-			elif target.held_item[0] is Food and not target.held_item[0].food_is_clean():
-				target.wash_food()
-				target.container_wash()
-			elif target.held_item[0] is BowlPlate:
-				var p := target.held_item[0] as BowlPlate
-				target.wash_dish()
-				target.container_wash()
-		elif target is Countertop and target.held_item.size() >= 1 and target.held_item[0] is CuttingBoard:
-			target.held_item[0].cut_food()
-			
-	elif Input.is_action_just_pressed("drop_off") and held_node != null:
+	elif Input.is_action_just_pressed("pick_up") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
 		elif target is Stove and held_node is Food and held_node.cookable:
@@ -78,16 +62,37 @@ func _process(delta):
 				_trash_item(held_node, target as TrashCan)
 		else:
 			_drop_held_item(held_node)
-		
-	if Input.is_action_just_pressed("wipe_surface"):
-		if target is ContainerHolder:
-			target.container_disinfect()
-			if target.held_item.size() >= 1 and target.held_item[0] is ContainerHolder and not target.held_item[0] is BowlPlate:
+			
+	elif Input.is_action_just_pressed("cut_food"):
+		if target is CuttingBoard:
+			if target.held_item.size() > 0:
+				target.cut_food()
+			else:
+				target.container_disinfect()				
+		elif target is Sink:
+			if target.held_item.size() <= 0:
+				target.wash_hands(self)
+				target.container_disinfect()
+			elif target.held_item[0] is Food:
+				target.wash_food()
+				target.container_wash()
+			elif target.held_item[0] is BowlPlate:
+				var p := target.held_item[0] as BowlPlate
+				target.wash_dish()
+				target.container_wash()
+		elif target is Stove:
+			if target.held_item.size() > 0:
+				_check_temperature(target.held_item[0])
+			else:
+				target.container_disinfect()
+		elif target is Countertop:
+			if target.held_item.size() <= 0:
+				target.container_disinfect()
+			elif target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0:
+				target.container_disinfect()
 				target.held_item[0].container_disinfect()
-
-	if Input.is_action_just_pressed("check_temp"):
-		if target is Stove and target.held_item.size() >= 0:
-			_check_temperature(target.held_item[0])
+			elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
+				target.held_item[0].cut_food()
 
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
 # Handles player movement, rotation, and collisions
