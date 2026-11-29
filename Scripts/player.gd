@@ -1,7 +1,7 @@
 class_name Chef_Player extends Chef
 
 const SPEED := 200.0
-const ROTATION_SPEED := 30.0
+const ROTATION_SPEED := 20.0
 # tune this however you see fit, I just don't wanna wait as long while testing
 const FASTEST_CUT_TIME := 1.5 
 const MIN_SHARPNESS := 0.4
@@ -18,6 +18,11 @@ var busy = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	# coloring for the players so people don't get mixed up
+	if playerNum == 1:
+		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
+	elif playerNum == 2:
+		$Sprite.self_modulate = Color(1, 0.78, 0.78, 1)
 	super._ready()
 
 # Player interaction loop, all mechanics handled here!
@@ -48,12 +53,11 @@ func _process(delta):
 			_remove_item_from_station(target)
 			
 		elif target is usable_object and target.movable_item:
-			if target is CuttingBoard and target.container != null:
-				_remove_item_from_station(target)
+			if target.container != null:
+				_remove_item_from_station(target.container)
 			else:
 				_hold_item(target)
-			
-			
+
 		elif target is Countertop and target.held_item.size() >= 1:
 			var placed_item := (target as Countertop).held_item[0] as usable_object
 			if placed_item is CuttingBoard:
@@ -85,6 +89,7 @@ func _process(delta):
 			elif target.held_item.size() <= 0:
 				held_item_slot.remove_child(held_node)
 				target.place_item(held_node)
+				heldItem = null
 		elif target is TrashCan:
 			var can_trash_plate := held_node is BowlPlate and not (held_node as BowlPlate).held_item.is_empty()
 			if held_node is Food or can_trash_plate:
@@ -94,13 +99,11 @@ func _process(delta):
 	
 	# object interaction
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_interact"):
-		# print(target is Sharpener) # debug
-		
 		if target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
 		elif target is CuttingBoard:
 			if target.held_item.size() > 0:
-				_cut_food(target.held_item[0])
+				_cut_food(target)
 			else:
 				target.container_disinfect()
 		elif target is Sink:

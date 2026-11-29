@@ -40,3 +40,18 @@ func initialize_type():
 		$ObjectSprite.modulate = Color.MEDIUM_PURPLE
 	else:
 		$ObjectSprite.modulate = Color.BLACK
+
+func AssignBoard(chef: Chef):
+	if ownedBy != null:
+		print("board owned by " + ownedBy.name + " stolen by " + chef.name)
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.BoardStolen()
+	ownedBy = chef
+
+func UsingBoard(chef: Chef):
+	usedBy = chef
+	print("board locked to " + chef.name)
+
+func DoneUsing():
+	usedBy = null
+	print("board free")
