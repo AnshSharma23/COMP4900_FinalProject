@@ -3,12 +3,12 @@ class_name Stove extends ContainerHolder
 const TEMP_INCREMENT_TIMER = 0.4
 const TEMP_INCREMENT_AMOUNT = 0.5
 
-const SURFACE_SALMONELLA_SAFE_TEMP = 74.0 #kills salmonella on the surface
-const SURFACE_ECOLI_INSTANT_SAFE_TEMP = 71.0 #Kills instanly
-const SURFACE_ECOLI_CARRYOVER_SAFE_TEMP = 65.0 #Kills within 3 minutes
+const SURFACE_SALMONELLA_SAFE_TEMP = 74.0 # kills salmonella on the surface
+const SURFACE_ECOLI_INSTANT_SAFE_TEMP = 71.0 # kills instanly
+const SURFACE_ECOLI_CARRYOVER_SAFE_TEMP = 65.0 # kills within 3 minutes
 
-const ROOM_TEMP = 20
-const MAX_TEMP = 200
+const ROOM_TEMP := 20.0
+const MAX_TEMP := 200.0
 var temp = ROOM_TEMP
 
 # Called when the node enters the scene tree for the first time.
@@ -61,4 +61,5 @@ func lower_temp():
 	temp -= TEMP_INCREMENT_AMOUNT
 
 func burner_colour_temp_change():
-	$Burner.modulate = Color($Burner.modulate.r + (temp - ROOM_TEMP), $Burner.modulate.g, $Burner.modulate.b)
+	$PanSprite.modulate = Color($PanSprite.modulate.r + 0.2 * (temp - ROOM_TEMP),
+								$PanSprite.modulate.g, $PanSprite.modulate.b)

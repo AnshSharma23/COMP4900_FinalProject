@@ -1,7 +1,14 @@
 class_name SubmissionCountertop extends Countertop
 
-const SUBMISSION_DELAY := 0.5
+const SUBMISSION_DELAY := 0.6
+const S_CT_TEXTURE = preload("res://assets/countertop_submission.png")
+
 var is_submitting := false
+
+func _ready() -> void:
+	# replace with the submission countertop sprite (post-refactor structure solution)
+	# for tilemap purposes this doesn't work very well so I'll probably re-add it as a scene later
+	$ObjectSprite.texture = S_CT_TEXTURE
 
 func place_item(item: usable_object) -> bool:
 	if is_submitting or not held_item.is_empty():

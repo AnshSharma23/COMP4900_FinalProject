@@ -2,13 +2,32 @@
 
 [ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://Scenes/container.tscn" id="1_3fsnh"]
 [ext_resource type="Script" uid="uid://c36vd4ln0dfsp" path="res://Scripts/stove.gd" id="2_a3bkh"]
+[ext_resource type="Texture2D" uid="uid://bajqckqb2shms" path="res://assets/stove_off.png" id="3_40316"]
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_a3bkh"]
+[ext_resource type="Texture2D" uid="uid://4xwgq8m2pkiy" path="res://assets/pan_empty.png" id="4_byrwy"]
 
 [node name="Stove" unique_id=1815198845 instance=ExtResource("1_3fsnh")]
 collision_layer = 3
 script = ExtResource("2_a3bkh")
 
-[node name="Burner" type="TextureRect" parent="." index="1" unique_id=423212201]
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+position = Vector2(0, 1)
+texture = ExtResource("3_40316")
+
+[node name="PanSprite" type="Sprite2D" parent="." index="2" unique_id=1211933945]
+position = Vector2(2, -2.0000002)
+rotation = -1.5707964
+scale = Vector2(0.66, 0.66)
+texture = ExtResource("4_byrwy")
+
+[node name="DegreeChange" type="Timer" parent="." index="3" unique_id=1535384834]
+wait_time = 0.075
+one_shot = true
+
+[node name="OldPanElements" type="Node2D" parent="." index="4" unique_id=1119529774]
+visible = false
+
+[node name="Burner" type="TextureRect" parent="OldPanElements" index="0" unique_id=423212201]
 modulate = Color(0.21199766, 0.14248022, 0.06937067, 1)
 offset_left = -16.0
 offset_top = -15.0
@@ -17,7 +36,7 @@ offset_bottom = 17.0
 texture = ExtResource("3_a3bkh")
 expand_mode = 1
 
-[node name="Pan" type="TextureRect" parent="." index="2" unique_id=27278613]
+[node name="Pan" type="TextureRect" parent="OldPanElements" index="1" unique_id=27278613]
 modulate = Color(0, 0, 0, 1)
 offset_left = -11.0
 offset_top = -10.0
@@ -26,7 +45,7 @@ offset_bottom = 12.709677
 texture = ExtResource("3_a3bkh")
 expand_mode = 1
 
-[node name="PanHandle" type="TextureRect" parent="Pan" index="0" unique_id=427250517]
+[node name="PanHandle" type="TextureRect" parent="OldPanElements/Pan" index="0" unique_id=427250517]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 12.0
@@ -36,9 +55,7 @@ offset_bottom = 13.0
 texture = ExtResource("3_a3bkh")
 expand_mode = 1
 
-[node name="DegreeChange" type="Timer" parent="." index="4" unique_id=1535384834]
-wait_time = 0.075
-one_shot = true
-
 [node name="Contaminated" parent="." index="5" unique_id=672100723]
 scale = Vector2(0.5, 0.5)
+
+[editable path="InteractionPoints"]
