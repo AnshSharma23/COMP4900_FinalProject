@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 
 
-# Allows quitting the game by pressing escape
+# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT cuz it just freezes the game
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()

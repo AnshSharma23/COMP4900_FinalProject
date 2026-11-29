@@ -30,7 +30,11 @@ func _process(delta: float) -> void:
 				f.floor_debris = true
 
 func add_item(i: usable_object):
-	if held_item.size() <= capacity: held_item.append(i)
+	# changed from <= to <, was letting multiple items be added to a container
+	if held_item.size() < capacity:
+		held_item.append(i)
+		return true
+	return false
 
 func remove_item() -> usable_object:
 	if held_item.is_empty():

@@ -1,23 +1,22 @@
 [gd_scene format=3 uid="uid://c20ssckmsmb51"]
 
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://x4mxo8ld7ldb" path="res://assets/player_placeholder.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="2_cvnsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w3kou"]
-radius = 13.0
-height = 44.0
+radius = 14.0
+height = 46.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1902941362 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1833549700]
-z_index = 2
-position = Vector2(5.9604645e-07, -2.3841858e-07)
-scale = Vector2(0.078125, 0.078125)
-texture = ExtResource("2_6t5aa")
+position = Vector2(0, -4)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_cvnsp")
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 light_mask = 3
@@ -32,5 +31,5 @@ radius = 20.0
 collision_mask = 2
 
 [node name="InteractionHitbox" type="CollisionShape2D" parent="InteractionArea" unique_id=512814467]
-position = Vector2(0, -10)
+position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_w3kou")

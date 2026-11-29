@@ -17,7 +17,8 @@ func _process(delta):
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
-	
+
+	# picking up items
 	if Input.is_action_just_pressed("pick_up") and held_node == null:
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
@@ -36,8 +37,9 @@ func _process(delta):
 				else: _remove_item_from_station(placed_item)
 			else:
 				var item := target.remove_item() as usable_object
-				if item != null: _hold_item(item) 
-			
+				if item != null: _hold_item(item)
+	
+	# dropping items
 	elif Input.is_action_just_pressed("pick_up") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
@@ -62,8 +64,9 @@ func _process(delta):
 				_trash_item(held_node, target as TrashCan)
 		else:
 			_drop_held_item(held_node)
-			
-	elif Input.is_action_just_pressed("cut_food"):
+
+	# interacting with objects
+	elif Input.is_action_just_pressed("interact"):
 		if target is CuttingBoard:
 			if target.held_item.size() > 0:
 				target.cut_food()
@@ -77,7 +80,7 @@ func _process(delta):
 				target.wash_food()
 				target.container_wash()
 			elif target.held_item[0] is BowlPlate:
-				var p := target.held_item[0] as BowlPlate
+				var p := target.held_item[0] as BowlPlate # potentially remove since this is unused
 				target.wash_dish()
 				target.container_wash()
 		elif target is Stove:
@@ -88,13 +91,16 @@ func _process(delta):
 		elif target is Countertop:
 			if target.held_item.size() <= 0:
 				target.container_disinfect()
-			elif target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0:
+			elif (target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
+				and target.held_item[0] is not BowlPlate): # prevents cleaning plates outside of a sink
 				target.container_disinfect()
 				target.held_item[0].container_disinfect()
 			elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
 				target.held_item[0].cut_food()
 
+
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
+
 # Handles player movement, rotation, and collisions
 func movement_controller(delta):
 
@@ -152,12 +158,14 @@ func _get_interactable() -> Node2D:
 			best_target = target
 
 	return best_target
-		
+
+
+''' SETUP / HELPERS '''
+
+func LinkUI(ui: Node2D):
+	UI = ui
+
+# for displaying the temp of food on a stove 
 func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
-
-
-''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
-func LinkUI(ui: Node2D):
-	UI = ui

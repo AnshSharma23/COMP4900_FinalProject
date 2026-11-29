@@ -9,6 +9,7 @@ font_size = 90
 [sub_resource type="CanvasTexture" id="CanvasTexture_ga8is"]
 
 [node name="Countertop" unique_id=1815198845 instance=ExtResource("1_7i1xd")]
+collision_layer = 3
 script = ExtResource("1_o3hr2")
 
 [node name="TempLabel" type="Label" parent="." index="0" unique_id=1314674166]
@@ -42,3 +43,5 @@ modulate = Color(0.23585719, 0.2882877, 0.10545217, 1)
 
 [node name="salmonella" parent="Contaminated" parent_id_path=PackedInt32Array(672100723) index="2" unique_id=1549238909]
 metadata/_edit_use_anchors_ = true
+
+[editable path="InteractionPoints"]

@@ -4,6 +4,8 @@ var hand_cleanliness = 1
 var heldItem: usable_object
 var holding_item = false
 
+const DROP_DIST := 18.0 # seems good to me but worth tuning
+
 @onready var held_item_slot: Node2D
 
 # Called when the node enters the scene tree for the first time.
@@ -13,12 +15,13 @@ func _ready() -> void:
 	self.add_child(held_item_slot_node)
 	held_item_slot = $heldItem
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+
 ''' ===== INTERACTION HELPERS & HANDLERS ===== '''
+
 # Add interactable objects here so _get_interactable() works, this helper exists for modularity
 func _is_valid_interactable(node: Node) -> bool:
 	return (
@@ -31,14 +34,17 @@ func _is_valid_interactable(node: Node) -> bool:
 		or node is Countertop
 	)
 
+
 ''' ===== OBJECT MANIPULATION HANDLERS ===== '''
+
 func _place_item_on_station(item: usable_object, station: Node):
-	held_item_slot.remove_child(item)
-	station.add_item(item)
-	station.add_child(item)
-	item.visual_colission_emplace()
-	print(item.get_parent())
-	heldItem = null
+	# adjustment here to prevent 'heldItem = null' if station is at capacity
+	if station.add_item(item):
+		held_item_slot.remove_child(item)
+		station.add_child(item)
+		item.visual_colission_emplace()
+		heldItem = null
+		print("Placed into " + str(item.get_parent())) # debug
 
 func _remove_item_from_station(station: Node):
 	var item := station.remove_item() as usable_object
@@ -60,7 +66,10 @@ func _drop_held_item(item: Node2D) -> void:
 		item.floor_debris = true
 		if item is Food:
 			item.food_dirty()
-	item.global_position = global_position
+	# place the object in front of the player instead of on top
+	var forward := Vector2.UP.rotated(global_rotation)
+	item.global_position = global_position + (DROP_DIST * forward)
+	item.rotation = 0.0
 	heldItem = null
 
 func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
@@ -73,7 +82,9 @@ func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
 		trash_can.dispose_held_item(held_node)
 		heldItem = null
 
+
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
+
 func get_held_item() -> usable_object:
 	if $heldItem.get_child_count() == 1:
 		return $heldItem.get_child(0) as usable_object
