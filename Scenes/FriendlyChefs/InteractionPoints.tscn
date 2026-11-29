@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://d1rkgmegy67ii" path="res://Scripts/FriendlyChefs/InteractionPoints.gd" id="1_tpaff"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_q3gwp"]
+radius = 3.0
 
 [node name="InteractionPoints" type="Node2D" unique_id=177124599]
 script = ExtResource("1_tpaff")
 
 [node name="NorthPoint" type="Node2D" parent="." unique_id=390191694]
-position = Vector2(0, -140)
+position = Vector2(0, -30)
 scale = Vector2(0.9999998, 0.9999998)
 
 [node name="Area2D" type="Area2D" parent="NorthPoint" unique_id=1080987226]
@@ -18,8 +19,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_q3gwp")
 
 [node name="EastPoint" type="Node2D" parent="." unique_id=349161425]
-visible = false
-position = Vector2(140, 0)
+position = Vector2(30, 0)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Area2D" type="Area2D" parent="EastPoint" unique_id=1930953421]
@@ -29,7 +29,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_q3gwp")
 
 [node name="SouthPoint" type="Node2D" parent="." unique_id=558040182]
-position = Vector2(0, 139.99998)
+position = Vector2(0, 30)
 
 [node name="Area2D" type="Area2D" parent="SouthPoint" unique_id=1567839391]
 
@@ -38,7 +38,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_q3gwp")
 
 [node name="WestPoint" type="Node2D" parent="." unique_id=116872494]
-position = Vector2(-140, 0)
+position = Vector2(-30, 0)
 
 [node name="Area2D" type="Area2D" parent="WestPoint" unique_id=21790062]
 

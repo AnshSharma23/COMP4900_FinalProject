@@ -17,14 +17,14 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	for f in held_item:
 		if f is usable_object:
-			#Contaminate self
+			# Contaminate self
 			if f.salmonella: self.salmonella = true
 			if f.e_coli: self.e_coli = true
 			if f.floor_debris: self.floor_debris = true
 	
 	for f in held_item:
 		if f is usable_object:
-			#Contaminate held objects
+			# Contaminate held objects
 			if self.salmonella: f.salmonella = true
 			if self.e_coli: f.e_coli = true
 			if self.floor_debris:
@@ -32,7 +32,11 @@ func _process(delta: float) -> void:
 				f.floor_debris = true
 
 func add_item(i: usable_object):
-	if held_item.size() <= capacity: held_item.append(i)
+	# changed from <= to <, was letting multiple items be added to a container
+	if held_item.size() < capacity:
+		held_item.append(i)
+		return true
+	return false
 
 func remove_item() -> usable_object:
 	print("removing")

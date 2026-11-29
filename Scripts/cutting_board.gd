@@ -1,6 +1,5 @@
 class_name CuttingBoard extends ContainerHolder
 
-
 enum BoardType {RawMeat, CookedMeat, SeaMeat, BakeDairy, FruitVeg, RootsUnwashed, FreeFrom}
 @export var type:BoardType
 
@@ -9,9 +8,7 @@ var usedBy = null
 
 func _ready() -> void:
 	initialize_type()
-	
 	super._ready()
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -21,23 +18,10 @@ func _process(delta: float) -> void:
 func cut_food():
 	if held_item.size() >= 1 and held_item[0] is Food:
 		var f:Food = held_item.get(0)
-		f.food_cut();
-		
-func AssignBoard(chef: Chef):
-	if ownedBy != null:
-		print("board owned by " + ownedBy.name + " stolen by " + chef.name)
-	if ownedBy != chef && ownedBy != null:
-		ownedBy.BoardStolen()
-	ownedBy = chef
-	
-func UsingBoard(chef: Chef):
-	usedBy = chef
-	print("board locked to " + chef.name)
-	
-func DoneUsing():
-	usedBy = null
-	print("board free")
-	print_stack()
+		if not f.cut:
+			f.food_cut();
+			return true
+	return false
 
 func initialize_type():
 	if type == BoardType.RawMeat:
@@ -56,3 +40,18 @@ func initialize_type():
 		$ObjectSprite.modulate = Color.MEDIUM_PURPLE
 	else:
 		$ObjectSprite.modulate = Color.BLACK
+
+func AssignBoard(chef: Chef):
+	if ownedBy != null:
+		print("board owned by " + ownedBy.name + " stolen by " + chef.name)
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.BoardStolen()
+	ownedBy = chef
+
+func UsingBoard(chef: Chef):
+	usedBy = chef
+	print("board locked to " + chef.name)
+
+func DoneUsing():
+	usedBy = null
+	print("board free")

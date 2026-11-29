@@ -25,8 +25,6 @@ signal feedback_updated(rating_value)
 		current_rating = value
 		rating_updated.emit(current_rating)
 
-const rating_failure = 0.9
-
 @export var all_feedback = [["",""]]:
 	set(value):
 		all_feedback = value
@@ -37,6 +35,8 @@ const rating_failure = 0.9
 
 @export var gameOver = false
 @export var quota = 200
+
+const RATING_FAILURE = 0.9
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 		feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
-	if current_rating <= rating_failure and !gameOver:
+	if current_rating <= RATING_FAILURE and !gameOver:
 		$GameTimer.stop()
 	
 	if !gameOver:
@@ -75,19 +75,20 @@ func _process(delta: float) -> void:
 	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
 		if !gameOver:
 			gameOver = true
-			if current_rating <= rating_failure:
+			if current_rating <= RATING_FAILURE:
 				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
-			elif money_earned<quota:
+			elif money_earned < quota:
 				ui.OnGameEnd(false, "Gotta Earn More Money!")
-			elif money_earned>=quota:
-				ui.OnGameEnd(money_earned>=quota, "Successful Work Day Chef!")
+			elif money_earned >= quota:
+				ui.OnGameEnd(true, "Successful Work Day Chef!")
 			$GameTimer.wait_time = 5
 			$GameTimer.start()
 		else:
 			get_tree().quit()
 
 
-# Allows quitting the game by pressing escape
+# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead
+# better implementation could be returning to the main menu screen or pausing
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()

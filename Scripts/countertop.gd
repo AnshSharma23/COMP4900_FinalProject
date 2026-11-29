@@ -19,10 +19,11 @@ func place_item(item: usable_object) -> bool:
 		item.get_parent().remove_child(item)
 	add_child(item)
 
-	# compensate for the countertop's 0.2 scale and draw above the counter surface
 	item.position = Vector2.ZERO
 	item.scale = Vector2.ONE / scale
 	item.z_index = 2
+	item.container = self
+
 	var col = item.get_node_or_null("CollisionShape2D")
 	if col:
 		col.disabled = true

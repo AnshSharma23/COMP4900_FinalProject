@@ -28,30 +28,30 @@ func check_contaminated():
 	$Contaminated/e_coli.visible = e_coli
 	$Contaminated/floor_debris.visible = floor_debris
 
-#Hides sprite and disables collision
+# Hides sprite and disables collision
 func ghost():
 	$CollisionShape2D.disabled = true
 	$ObjectSprite.visible = false
 
-#Shows sprite and enables collision
+# Shows sprite and enables collision
 func unghost():
 	$CollisionShape2D.disabled = false
 	$ObjectSprite.visible = true
 
-#Used for placing item on another item while still being visible
+# Used for placing item on another item while still being visible
 func visual_colission_emplace():
 	scale = Vector2(0.5,0.5)
 	position = Vector2(0,0.5)
 	$CollisionShape2D.disabled = true
 
-#Used when object is not placed on another object and in the world
+# Used when object is not placed on another object and in the world
 func visual_colission_reset_to_world():
 	scale = Vector2(1,1)
 	$CollisionShape2D.disabled = false
 
-#Used for item is held by the player
+# Used for item is held by the player
 func visual_colission_held():
-	position = Vector2(0,-8)
+	position = Vector2(0,-16) # draw in front of the player sprite
 	scale = Vector2(1,1)
 	$CollisionShape2D.disabled = true
 	

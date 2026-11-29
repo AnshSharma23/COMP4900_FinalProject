@@ -28,9 +28,9 @@ var newIngredient: Food.Item = Food.Item.Cheese
 
 func _ready():
 	add_to_group("chefs")
-	#MoveTo(Vector2(5,-20))
+	# MoveTo(Vector2(5,-20))
 	super._ready()
-	#AssignIngredient.call_deferred(Food.Item.Lettuce)
+	# AssignIngredient.call_deferred(Food.Item.Lettuce)
 	
 ## TEMP
 func _process(delta: float) -> void:
@@ -231,6 +231,12 @@ func _physics_process(delta: float):
 		agent.target_position = global_position
 		velocity = Vector2.ZERO
 		CheckContinue()
+	
+	# allows changing jobs mid shits
+	if abandon:
+		moving = false
+		CheckContinue()
+		return
 		
 	if agent.is_navigation_finished():
 		ArriveAtStation()

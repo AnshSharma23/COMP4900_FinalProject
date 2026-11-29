@@ -23,6 +23,7 @@ outline_color = Color(0.08, 0.1, 0.12, 0.9)
 font_size = 45
 
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
+font_size = 42
 
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_62x38")
@@ -130,25 +131,25 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -315.0
-offset_top = -246.0
-offset_right = -14.0
-offset_bottom = -17.0
+offset_left = -276.0
+offset_top = -120.0
+offset_right = -101.66675
+offset_bottom = -46.0
 grow_horizontal = 0
 grow_vertical = 0
+scale = Vector2(1.5, 1.5)
 theme_override_font_sizes/normal_font_size = 12
-text = "W,A,S,D = Move
-E = Pickup Item
-R = Drop Item
-Q = Disinfect surface
-1 = Action to object
-2 = Check meat temp"
+text = "<<< Player 1 Controls >>>
+'WASD' = Move
+'E' = Pickup / Drop
+'Q' = Interact / Disinfect"
 horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 
 [node name="Label" type="Label" parent="GameOver" unique_id=108022575]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

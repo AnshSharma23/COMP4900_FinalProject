@@ -89,9 +89,9 @@ func _on_money_updated(new_amount: int) -> void:
 func OnGameEnd(win:bool, rationale:String):
 	$GameOver/Label.visible = true
 	if win:
-		$GameOver/Label.text = "You Win!\n"+rationale
+		$GameOver/Label.text = "You Win!\n" + rationale
 	else:
-		$GameOver/Label.text = "You Lose\n"+rationale
+		$GameOver/Label.text = "You Lose!\n" + rationale
 		
 func _on_time_updated(time: float) -> void:
 	$Stats/StatsVBox/LevelTime.text = "Time Remaining: " + str(snapped(time, 1))

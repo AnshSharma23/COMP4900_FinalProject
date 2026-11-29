@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
+[ext_resource type="Texture2D" uid="uid://de3yoqcyy4fgl" path="res://assets/floor_background.png" id="3_gpk8t"]
 [ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://Scenes/collidable_block.tscn" id="4_6bm6p"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
@@ -22,17 +23,6 @@
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
 
-[sub_resource type="Gradient" id="Gradient_ykeeq"]
-colors = PackedColorArray(0, 0.87465703, 0.6821196, 1, 0.24030188, 0.79934925, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ykeeq"]
-gradient = SubResource("Gradient_ykeeq")
-width = 6
-height = 6
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_ihbon"]
-diffuse_texture = SubResource("GradientTexture2D_ykeeq")
-
 [sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
 font_size = 12
 
@@ -47,23 +37,13 @@ agent_radius = 15.0
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 script = ExtResource("1_ykeeq")
 
-[node name="FriendlyChef" parent="." unique_id=1295968880 instance=ExtResource("2_ry2jr")]
-position = Vector2(355, 376)
-collision_layer = 8
-collision_mask = 8
-
-[node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
-
 [node name="Background" type="Sprite2D" parent="." unique_id=906299430]
-modulate = Color(0.42394415, 0.42394415, 0.42394415, 1)
+modulate = Color(0.9007046, 0.90070456, 0.90070456, 1)
 z_index = -9
 position = Vector2(640, 360)
-scale = Vector2(160, 90)
-texture = SubResource("CanvasTexture_ihbon")
+texture = ExtResource("3_gpk8t")
 
-[node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
-position = Vector2(640, 360)
-collision_mask = 9
+[node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
 position = Vector2(586, 317)
@@ -71,8 +51,18 @@ zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
+[node name="FriendlyChef" parent="." unique_id=1295968880 instance=ExtResource("2_ry2jr")]
+position = Vector2(355, 376)
+collision_layer = 8
+collision_mask = 8
+
+[node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
+z_index = 5
+position = Vector2(608, 362)
+collision_mask = 9
+
 [node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
-position = Vector2(585, 363)
+position = Vector2(657, 362)
 collision_mask = 9
 playerNum = 2
 
@@ -93,10 +83,10 @@ position = Vector2(278, 317)
 scale = Vector2(0.2, 3)
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
-position = Vector2(466, 323)
+position = Vector2(466, 324)
 
 [node name="BowlPlate" parent="." unique_id=1539697765 instance=ExtResource("7_f52ns")]
-position = Vector2(439, 323)
+position = Vector2(439, 324)
 
 [node name="CuttingBoard1" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
 position = Vector2(518, 235)
@@ -115,10 +105,9 @@ item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
 position = Vector2(547, 235)
-scale = Vector2(1.25, 1.25)
 
 [node name="OrderManager" parent="." unique_id=1344228537 node_paths=PackedStringArray("orderUI") instance=ExtResource("15_ordmg")]
-position = Vector2(967, 354)
+position = Vector2(148867, 354)
 orderUI = NodePath("../UserInterface/TempOrders/GridContainer")
 
 [node name="SpawnersAndTrash" type="Node2D" parent="." unique_id=388945271]
@@ -126,7 +115,6 @@ position = Vector2(-6, 4)
 
 [node name="Trash" parent="SpawnersAndTrash" unique_id=1811946630 instance=ExtResource("10_mf81u")]
 position = Vector2(735.00006, 392.00003)
-scale = Vector2(0.2, 0.2)
 
 [node name="NorthPoint" parent="SpawnersAndTrash/Trash/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="0" unique_id=390191694]
 visible = false
@@ -136,24 +124,20 @@ visible = false
 
 [node name="ChickenSpawner" parent="SpawnersAndTrash" unique_id=1315647313 instance=ExtResource("11_02kkc")]
 position = Vector2(735, 285)
-scale = Vector2(0.2, 0.2)
 preview_texture = ExtResource("12_jgkyn")
 
 [node name="LettuceSpawner" parent="SpawnersAndTrash" unique_id=1078897837 instance=ExtResource("11_02kkc")]
 position = Vector2(735.00006, 318.00003)
-scale = Vector2(0.2, 0.2)
 food_item = 3
 preview_texture = ExtResource("13_qpaub")
 
 [node name="CheeseSpawner" parent="SpawnersAndTrash" unique_id=2020751378 instance=ExtResource("11_02kkc")]
 position = Vector2(735.00006, 351.00003)
-scale = Vector2(0.2, 0.2)
 food_item = 11
 preview_texture = ExtResource("14_an1vu")
 
 [node name="Sharpener" parent="SpawnersAndTrash" unique_id=1814804608 instance=ExtResource("15_gpk8t")]
-position = Vector2(735, 426)
-scale = Vector2(0.2, 0.2)
+position = Vector2(735.00006, 429.00003)
 
 [node name="NorthPoint" parent="SpawnersAndTrash/Sharpener/InteractionPoints" parent_id_path=PackedInt32Array(1814804608, 177124599) index="0" unique_id=390191694]
 visible = false
@@ -161,30 +145,14 @@ visible = false
 [node name="StandardCTopGroup1" type="Node2D" parent="." unique_id=1034969915]
 position = Vector2(-26, -116)
 
-[node name="TempCountertopSurface" parent="StandardCTopGroup1" unique_id=2071475959 instance=ExtResource("4_6bm6p")]
-position = Vector2(504.99997, 351.00003)
-scale = Vector2(0.825, 0.2)
-
-[node name="TempCountertopLabel" type="Label" parent="StandardCTopGroup1" unique_id=717856107]
-offset_left = 445.0
-offset_top = 366.0
-offset_right = 566.0
-offset_bottom = 383.0
-text = "normal counter here"
-label_settings = SubResource("LabelSettings_w3kou")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="CTop1" parent="StandardCTopGroup1" unique_id=407984448 instance=ExtResource("16_borgi")]
 position = Vector2(465.00003, 351.00003)
-scale = Vector2(1.3, 1.3)
 
 [node name="EastPoint" parent="StandardCTopGroup1/CTop1/InteractionPoints" parent_id_path=PackedInt32Array(407984448, 177124599) index="1" unique_id=349161425]
 visible = false
 
 [node name="CTop2" parent="StandardCTopGroup1" unique_id=230677932 instance=ExtResource("16_borgi")]
 position = Vector2(491.00003, 351)
-scale = Vector2(1.3, 1.3)
 
 [node name="EastPoint" parent="StandardCTopGroup1/CTop2/InteractionPoints" parent_id_path=PackedInt32Array(230677932, 177124599) index="1" unique_id=349161425]
 visible = false
@@ -192,10 +160,8 @@ visible = false
 [node name="WestPoint" parent="StandardCTopGroup1/CTop2/InteractionPoints" parent_id_path=PackedInt32Array(230677932, 177124599) index="3" unique_id=116872494]
 visible = false
 
-[node name="CTop3" parent="StandardCTopGroup1" unique_id=1437706242 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop3" parent="StandardCTopGroup1" unique_id=1437706242 instance=ExtResource("16_borgi")]
 position = Vector2(517.00006, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../CuttingBoard2")]
 
 [node name="EastPoint" parent="StandardCTopGroup1/CTop3/InteractionPoints" parent_id_path=PackedInt32Array(1437706242, 177124599) index="1" unique_id=349161425]
 visible = false
@@ -203,10 +169,8 @@ visible = false
 [node name="WestPoint" parent="StandardCTopGroup1/CTop3/InteractionPoints" parent_id_path=PackedInt32Array(1437706242, 177124599) index="3" unique_id=116872494]
 visible = false
 
-[node name="CTop4" parent="StandardCTopGroup1" unique_id=668108361 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop4" parent="StandardCTopGroup1" unique_id=668108361 instance=ExtResource("16_borgi")]
 position = Vector2(543, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../CuttingBoard1")]
 
 [node name="EastPoint" parent="StandardCTopGroup1/CTop4/InteractionPoints" parent_id_path=PackedInt32Array(668108361, 177124599) index="1" unique_id=349161425]
 visible = false
@@ -217,46 +181,23 @@ visible = false
 [node name="StandardCTopGroup2" type="Node2D" parent="." unique_id=1594219671]
 position = Vector2(-26, -27)
 
-[node name="TempCountertopSurface" parent="StandardCTopGroup2" unique_id=1720180135 instance=ExtResource("4_6bm6p")]
-position = Vector2(504.99997, 351.00003)
-scale = Vector2(0.825, 0.2)
-
-[node name="TempCountertopLabel" type="Label" parent="StandardCTopGroup2" unique_id=952100965]
-offset_left = 445.0
-offset_top = 366.0
-offset_right = 566.0
-offset_bottom = 383.0
-text = "normal counter here"
-label_settings = SubResource("LabelSettings_w3kou")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CTop1" parent="StandardCTopGroup2" unique_id=68479473 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop1" parent="StandardCTopGroup2" unique_id=68479473 instance=ExtResource("16_borgi")]
 position = Vector2(465.00006, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../BowlPlate")]
 
-[node name="CTop2" parent="StandardCTopGroup2" unique_id=2122954274 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop2" parent="StandardCTopGroup2" unique_id=2122954274 instance=ExtResource("16_borgi")]
 position = Vector2(491.00006, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../Chicken")]
 
-[node name="CTop3" parent="StandardCTopGroup2" unique_id=865792157 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop3" parent="StandardCTopGroup2" unique_id=865792157 instance=ExtResource("16_borgi")]
 position = Vector2(517.00006, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../Lettuce")]
 
-[node name="CTop4" parent="StandardCTopGroup2" unique_id=117224753 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+[node name="CTop4" parent="StandardCTopGroup2" unique_id=117224753 instance=ExtResource("16_borgi")]
 position = Vector2(543, 351.00003)
-scale = Vector2(1.3, 1.3)
-held_item = [NodePath("../../Cheese")]
 
 [node name="SubmissionCTopGroup" type="Node2D" parent="." unique_id=1527930637]
 position = Vector2(-136, 27)
 
 [node name="SubCTop1" parent="SubmissionCTopGroup" unique_id=443532945 instance=ExtResource("16_borgi")]
 position = Vector2(770, 208)
-scale = Vector2(1.3, 1.3)
 script = ExtResource("16_vc13p")
 
 [node name="EastPoint" parent="SubmissionCTopGroup/SubCTop1/InteractionPoints" parent_id_path=PackedInt32Array(443532945, 177124599) index="1" unique_id=349161425]
@@ -264,7 +205,6 @@ visible = false
 
 [node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=2020045135 instance=ExtResource("16_borgi")]
 position = Vector2(796.00006, 208)
-scale = Vector2(1.3, 1.3)
 script = ExtResource("16_vc13p")
 
 [node name="EastPoint" parent="SubmissionCTopGroup/SubCTop2/InteractionPoints" parent_id_path=PackedInt32Array(2020045135, 177124599) index="1" unique_id=349161425]
@@ -275,28 +215,23 @@ visible = false
 
 [node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=1783491054 instance=ExtResource("16_borgi")]
 position = Vector2(822, 208.00002)
-scale = Vector2(1.3, 1.3)
 script = ExtResource("16_vc13p")
 
 [node name="WestPoint" parent="SubmissionCTopGroup/SubCTop3/InteractionPoints" parent_id_path=PackedInt32Array(1783491054, 177124599) index="3" unique_id=116872494]
 visible = false
 
-[node name="TempSubmissionCTSurface" parent="SubmissionCTopGroup" unique_id=2030004788 instance=ExtResource("4_6bm6p")]
-position = Vector2(798, 208)
-scale = Vector2(0.62, 0.2)
-
 [node name="TempSubmissionCTLabel" type="Label" parent="SubmissionCTopGroup" unique_id=83709853]
-offset_left = 726.0
+offset_left = 739.0
 offset_top = 223.0
-offset_right = 871.0
+offset_right = 855.0
 offset_bottom = 240.0
-text = "submission counter here"
+text = "submit orders here"
 label_settings = SubResource("LabelSettings_w3kou")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Sink" parent="." unique_id=1798977111 instance=ExtResource("11_an1vu")]
-position = Vector2(547, 323)
+position = Vector2(547, 324)
 collision_layer = 3
 
 [node name="NorthPoint" parent="Sink/InteractionPoints" parent_id_path=PackedInt32Array(1798977111, 177124599) index="0" unique_id=390191694]
@@ -331,6 +266,7 @@ scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_vvhy6")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1686256879]
+visible = false
 position = Vector2(313, 163)
 navigation_polygon = SubResource("NavigationPolygon_q3gwp")
 
