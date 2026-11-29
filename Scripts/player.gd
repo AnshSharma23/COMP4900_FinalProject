@@ -65,6 +65,7 @@ func _process(delta):
 			target.AssignStove(self)
 		elif target is Sink and held_node.washable:
 			_place_item_on_station(held_node, target)
+			target.AssignSink(self)
 		elif target is BowlPlate and held_node is Food:
 			_place_item_on_station(held_node, target)
 			held_node.ghost()

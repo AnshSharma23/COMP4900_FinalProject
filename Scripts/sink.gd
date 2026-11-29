@@ -4,9 +4,14 @@ class_name Sink extends ContainerHolder
 enum SinkType {Dishes, Hands, Produce}
 @export var type:SinkType
 
+var ownedBy = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	if %StationManager != null:
+		print(%StationManager.name)
+		%StationManager.AddSink(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -33,3 +38,10 @@ func wash_dish():
 		dish.container_disinfect()
 		floor_debris = false
 		container_wash()
+		
+func AssignSink(chef: Chef):
+	if ownedBy != null:
+		print("stove owned by " + ownedBy.name + " stolen by " + chef.name)
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.SinkStolen()
+	ownedBy = chef

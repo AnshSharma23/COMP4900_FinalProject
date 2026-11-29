@@ -24,7 +24,7 @@ func _ready():
 	add_to_group("chefs")
 	#MoveTo(Vector2(5,-20))
 	super._ready()
-	AssignIngredient.call_deferred(Food.Item.Chicken)
+	AssignIngredient.call_deferred(Food.Item.Lettuce)
 
 func SetRole(role: ChefTask):
 	task = role
@@ -108,7 +108,13 @@ func DecideAction():
 	elif current == TaskStep.Idle:
 		GoToStation(manager.GetIdleSpot())
 	elif current == TaskStep.Wash:
-		GoToStation(manager.GetSinkTarget())
+		var station = manager.GetSinkTarget()
+		if station != null:
+			station.AssignSink(self)
+			GoToStation(station)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Cook:
 		var station = manager.GetEmptyStove()
 		if station != null:
@@ -338,6 +344,10 @@ func BoardStolen():
 
 func StoveStolen():
 	print("stove has been stolen")
+	delay = true
+	
+func SinkStolen():
+	print("sink has been stolen")
 	delay = true
 
 ## PLAN

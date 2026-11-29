@@ -2,6 +2,9 @@ class_name Countertop extends ContainerHolder
 
 func _ready() -> void:
 	super._ready()
+	if %StationManager != null:
+		print(%StationManager.name)
+		%StationManager.AddCounter(self)
 
 func _process(delta: float) -> void:
 	super._process(delta)

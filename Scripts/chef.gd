@@ -84,6 +84,9 @@ func BoardStolen():
 
 func StoveStolen():
 	pass
+	
+func SinkStolen():
+	pass
 
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
 func get_held_item() -> usable_object:
