@@ -11,6 +11,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-# Main functionality, disposes of food or all food on a plate
+# Reset knife sharpness to max
 func sharpen_knife(player: Chef) -> void:
-	player.sharpness = 1
+	player.sharpness = 1.0
+	print("Knife Sharpened!")

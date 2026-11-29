@@ -18,7 +18,10 @@ func _process(delta: float) -> void:
 func cut_food():
 	if held_item.size() >= 1 and held_item[0] is Food:
 		var f:Food = held_item.get(0)
-		f.food_cut();
+		if not f.cut:
+			f.food_cut();
+			return true
+	return false
 
 func initialize_type():
 	if type == BoardType.RawMeat:

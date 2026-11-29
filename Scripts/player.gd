@@ -1,7 +1,10 @@
 class_name Chef_Player extends Chef
 
-const SPEED = 200.0
-const ROTATION_SPEED = 30.0
+const SPEED := 200.0
+const ROTATION_SPEED := 30.0
+# tune this however you see fit, I just don't wanna wait as long while testing
+const FASTEST_CUT_TIME := 1.5 
+const MIN_SHARPNESS := 0.4
 
 var UI
 
@@ -17,8 +20,10 @@ var busy = false
 func _ready():
 	super._ready()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# Player interaction loop, all mechanics handled here!
 func _process(delta):
+
+	# progress bar updates (if cutting something), prevent movement
 	if busy:
 		$ProgressBarSprite.global_rotation_degrees = 0
 		$ProgressBarSprite.global_position = self.global_position + Vector2(0,-14.0)
@@ -29,12 +34,13 @@ func _process(delta):
 			busy = false
 			$ProgressBarSprite.visible = false
 		return
+
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
 	
 	# picking up items
-	if Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node == null:
+	if Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node == null:
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
 			
@@ -55,7 +61,7 @@ func _process(delta):
 				if item != null: _hold_item(item) 
 	
 	# dropping items
-	elif Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node != null:
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
 		elif target is Stove and held_node is Food and held_node.cookable:
@@ -81,8 +87,8 @@ func _process(delta):
 			_drop_held_item(held_node)
 	
 	# object interaction
-	elif Input.is_action_just_pressed("p" + str(playerNum) + "cut_food"):
-		print(target is Sharpener)
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "_interact"):
+		# print(target is Sharpener) # debug
 		
 		if target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
@@ -124,10 +130,10 @@ func _process(delta):
 func movement_controller(delta):
 
 	# normalized 2D vector based on WASD, prevents diagonal movement from being faster
-	var direction = Input.get_vector("p" + str(playerNum) + "move_left",
-									 "p" + str(playerNum) + "move_right",
-									 "p" + str(playerNum) + "move_up",
-									 "p" + str(playerNum) + "move_down")
+	var direction = Input.get_vector("p" + str(playerNum) + "_move_left",
+									 "p" + str(playerNum) + "_move_right",
+									 "p" + str(playerNum) + "_move_up",
+									 "p" + str(playerNum) + "_move_down")
 
 	# smooth rotation handling (via linear interpolation)
 	if direction.length() > 0.0:
@@ -187,18 +193,15 @@ func _get_interactable() -> Node2D:
 func LinkUI(ui: Node2D):
 	UI = ui
 
-# for displaying the temp of food on a stove 
+# meat thermometer helper
 func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
 
 func _cut_food(target: CuttingBoard):
-	target.cut_food()
-	busy = true
-	print(float(3/sharpness))
-	$ProgressTimer.start(float(3/sharpness))
-	if sharpness > 0.5:
-		sharpness -= 0.1
-
-func LinkUI(ui: Node2D):
-	UI = ui
+	if target.cut_food():
+		busy = true
+		print("Time to Cut: " + str(FASTEST_CUT_TIME / sharpness))
+		$ProgressTimer.start(FASTEST_CUT_TIME / sharpness)
+		if sharpness > MIN_SHARPNESS:
+			sharpness -= 0.1
