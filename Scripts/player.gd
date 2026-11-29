@@ -11,6 +11,8 @@ var busy = false
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
 
+@export var playerNum: int = 1
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	super._ready()
@@ -31,7 +33,7 @@ func _process(delta):
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
 	
-	if Input.is_action_just_pressed("pick_up") and held_node == null:
+	if Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node == null:
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
 			
@@ -51,7 +53,7 @@ func _process(delta):
 				var item := target.remove_item() as usable_object
 				if item != null: _hold_item(item) 
 			
-	elif Input.is_action_just_pressed("pick_up") and held_node != null:
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
 		elif target is Stove and held_node is Food and held_node.cookable:
@@ -76,7 +78,7 @@ func _process(delta):
 		else:
 			_drop_held_item(held_node)
 			
-	elif Input.is_action_just_pressed("cut_food"):
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "cut_food"):
 		print(target is Sharpener)
 		
 		if target is Sharpener and held_node == null:
@@ -116,7 +118,10 @@ func _process(delta):
 func movement_controller(delta):
 
 	# normalized 2D vector based on WASD, prevents diagonal movement from being faster
-	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction = Input.get_vector("p" + str(playerNum) + "move_left",
+									 "p" + str(playerNum) + "move_right",
+									 "p" + str(playerNum) + "move_up",
+									 "p" + str(playerNum) + "move_down")
 
 	# smooth rotation handling (via linear interpolation)
 	if direction.length() > 0.0:
