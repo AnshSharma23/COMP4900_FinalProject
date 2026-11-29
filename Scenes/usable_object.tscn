@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="3_m0i5e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8is"]
+size = Vector2(32, 32)
 
 [node name="Usable_Object" type="StaticBody2D" unique_id=1798977111]
 collision_layer = 2

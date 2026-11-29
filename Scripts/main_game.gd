@@ -77,17 +77,18 @@ func _process(delta: float) -> void:
 			gameOver = true
 			if current_rating <= rating_failure:
 				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
-			elif money_earned<quota:
+			elif money_earned < quota:
 				ui.OnGameEnd(false, "Gotta Earn More Money!")
-			elif money_earned>=quota:
-				ui.OnGameEnd(money_earned>=quota, "Successful Work Day Chef!")
+			elif money_earned >= quota:
+				ui.OnGameEnd(true, "Successful Work Day Chef!")
 			$GameTimer.wait_time = 5
 			$GameTimer.start()
 		else:
 			get_tree().quit()
 
 
-# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT cuz it just freezes the game
+# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead
+# better implementation could be returning to the main menu screen or pausing
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()

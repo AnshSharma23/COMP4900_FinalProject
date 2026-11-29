@@ -14,7 +14,7 @@ movable_item = false
 
 [node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
 texture_filter = 1
+scale = Vector2(1.1, 1.1)
 texture = ExtResource("3_0ia01")
 
 [node name="InteractionPoints" parent="." index="3" unique_id=177124599 instance=ExtResource("4_mt8ew")]
-scale = Vector2(0.2, 0.2)
