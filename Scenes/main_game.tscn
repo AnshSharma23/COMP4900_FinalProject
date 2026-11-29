@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="13_qpaub"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
+[ext_resource type="PackedScene" uid="uid://b43xoqq4ywoqg" path="res://Scenes/sharpener.tscn" id="15_gpk8t"]
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://Scenes/order_manager.tscn" id="15_ordmg"]
 [ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/countertop.tscn" id="16_borgi"]
 [ext_resource type="Script" uid="uid://dyrt8ufdhvhh4" path="res://Scripts/submission_countertop.gd" id="16_vc13p"]
@@ -38,10 +39,15 @@ texture = ExtResource("3_gpk8t")
 z_index = 5
 position = Vector2(640, 360)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-zoom = Vector2(2.5, 2.5)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
+position = Vector2(586, 317)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
+position = Vector2(585, 363)
+playerNum = 2
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
 position = Vector2(586, 136)
@@ -111,6 +117,10 @@ position = Vector2(735.00006, 351.00003)
 scale = Vector2(0.2, 0.2)
 food_item = 11
 preview_texture = ExtResource("14_an1vu")
+
+[node name="Sharpener" parent="SpawnersAndTrash" unique_id=1814804608 instance=ExtResource("15_gpk8t")]
+position = Vector2(735, 426)
+scale = Vector2(0.2, 0.2)
 
 [node name="StandardCTopGroup1" type="Node2D" parent="." unique_id=1034969915]
 position = Vector2(-26, -116)

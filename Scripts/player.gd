@@ -5,8 +5,13 @@ const ROTATION_SPEED = 30.0
 
 var UI
 
+var sharpness = 1.0
+var busy = false
+
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
+
+@export var playerNum: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -14,12 +19,22 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if busy:
+		$ProgressBarSprite.global_rotation_degrees = 0
+		$ProgressBarSprite.global_position = self.global_position + Vector2(0,-14.0)
+		if not $ProgressBarSprite.visible:	
+			$ProgressBarSprite.visible = true
+		$SubViewport/ProgressBar.set_value_no_signal( 1-($ProgressTimer.time_left/$ProgressTimer.wait_time))
+		if $ProgressTimer.is_stopped():
+			busy = false
+			$ProgressBarSprite.visible = false
+		return
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
-
+	
 	# picking up items
-	if Input.is_action_just_pressed("pick_up") and held_node == null:
+	if Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node == null:
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
 			
@@ -37,10 +52,10 @@ func _process(delta):
 				else: _remove_item_from_station(placed_item)
 			else:
 				var item := target.remove_item() as usable_object
-				if item != null: _hold_item(item)
+				if item != null: _hold_item(item) 
 	
 	# dropping items
-	elif Input.is_action_just_pressed("pick_up") and held_node != null:
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "pick_up") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
 		elif target is Stove and held_node is Food and held_node.cookable:
@@ -64,12 +79,16 @@ func _process(delta):
 				_trash_item(held_node, target as TrashCan)
 		else:
 			_drop_held_item(held_node)
-
-	# interacting with objects
-	elif Input.is_action_just_pressed("interact"):
-		if target is CuttingBoard:
+	
+	# object interaction
+	elif Input.is_action_just_pressed("p" + str(playerNum) + "cut_food"):
+		print(target is Sharpener)
+		
+		if target is Sharpener and held_node == null:
+			target.sharpen_knife(self)
+		elif target is CuttingBoard:
 			if target.held_item.size() > 0:
-				target.cut_food()
+				_cut_food(target.held_item[0])
 			else:
 				target.container_disinfect()				
 		elif target is Sink:
@@ -96,7 +115,7 @@ func _process(delta):
 				target.container_disinfect()
 				target.held_item[0].container_disinfect()
 			elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
-				target.held_item[0].cut_food()
+				_cut_food(target.held_item[0])
 
 
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
@@ -105,7 +124,10 @@ func _process(delta):
 func movement_controller(delta):
 
 	# normalized 2D vector based on WASD, prevents diagonal movement from being faster
-	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction = Input.get_vector("p" + str(playerNum) + "move_left",
+									 "p" + str(playerNum) + "move_right",
+									 "p" + str(playerNum) + "move_up",
+									 "p" + str(playerNum) + "move_down")
 
 	# smooth rotation handling (via linear interpolation)
 	if direction.length() > 0.0:
@@ -169,3 +191,14 @@ func LinkUI(ui: Node2D):
 func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
+
+func _cut_food(target: CuttingBoard):
+	target.cut_food()
+	busy = true
+	print(float(3/sharpness))
+	$ProgressTimer.start(float(3/sharpness))
+	if sharpness > 0.5:
+		sharpness -= 0.1
+
+func LinkUI(ui: Node2D):
+	UI = ui
