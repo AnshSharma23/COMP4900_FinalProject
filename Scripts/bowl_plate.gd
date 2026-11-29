@@ -7,6 +7,8 @@ var completed:bool = false;
 
 var safe_meal = false
 
+var ownedBy = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	meal_type = Meal.NONE;
@@ -25,6 +27,13 @@ func _process(delta: float) -> void:
 	
 	super._process(delta)
 	pass
+	
+func AssignPlate(chef: Chef):
+	if ownedBy != null:
+		print("plate owned by " + ownedBy.name + " stolen by " + chef.name)
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.PlateStolen()
+	ownedBy = chef
 	
 func clear_food():
 	#clear all the food from the list

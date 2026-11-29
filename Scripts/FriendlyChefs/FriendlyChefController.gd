@@ -3,6 +3,8 @@ class_name FriendlyChef extends Chef
 enum ChefTask {Idle, Ingredient, Cleaning}
 enum TaskStep {Fetch, Chop, Wash, Cook, Plate, Trash, Clean, Wait, Idle}
 
+const TIMEOUT = false
+
 @export var speed: float
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
 @onready var manager: StationManager = %StationManager
@@ -19,19 +21,50 @@ var temp = 0
 
 var abandon: bool = false
 var delay: bool = false
+var reset: bool = true
+
+var newTask: ChefTask = ChefTask.Idle
+var newIngredient: Food.Item = Food.Item.Cheese
 
 func _ready():
 	add_to_group("chefs")
 	#MoveTo(Vector2(5,-20))
 	super._ready()
-	AssignIngredient.call_deferred(Food.Item.Lettuce)
+	#AssignIngredient.call_deferred(Food.Item.Lettuce)
+	
+## TEMP
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("Friendly_Cheese"):
+		print("cheese time")
+		AssignIngredient(Food.Item.Cheese)
+	elif Input.is_action_just_pressed("Friendly_Chicken"):
+		print("chicken time")
+		AssignIngredient(Food.Item.Chicken)
+	elif Input.is_action_just_pressed("Friendly_Lettuce"):
+		print("lettuce time")
+		AssignIngredient(Food.Item.Lettuce)
 
 func SetRole(role: ChefTask):
+	if task != ChefTask.Idle:
+		reset = true
+		newTask = role
+		abandon = true
+		return
 	task = role
 	if task != ChefTask.Ingredient:
 		BuildTaskList()
+
+func IdleRole():
+	task = ChefTask.Idle
+	SetRole(ChefTask.Idle)
 	
 func AssignIngredient(ing: Food.Item):
+	if task != ChefTask.Idle:
+		reset = true
+		newTask = ChefTask.Ingredient
+		newIngredient = ing
+		abandon = true
+		return
 	task = ChefTask.Ingredient
 	ingredient = ing
 	BuildTaskList()
@@ -97,7 +130,7 @@ func DecideAction():
 			#AssignIngredient(Food.Item.Lettuce)
 			#temp += 1
 		#else:
-		SetRole(ChefTask.Idle)
+		IdleRole()
 		return
 	var current: TaskStep = taskList.get(step)
 	print("current task " + str(current))
@@ -132,24 +165,34 @@ func DecideAction():
 			delay = true
 			CheckContinue()
 	elif current == TaskStep.Plate:
-		GoToStation(manager.GetPlateTarget(ingredient))
+		var station = manager.GetPlateTarget(ingredient)
+		if station != null:
+			manager.GetPlate(station).AssignPlate(self)
+			GoToStation(station)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Wait:
-		var waitCount: int = 0
-		var index = step
-		var cont: bool = true
-		while cont:
-			if index < 0:
-				cont = false
-			else:
-				if taskList.get(index) != TaskStep.Wait:
+		if TIMEOUT:
+			var waitCount: int = 0
+			var index = step
+			var cont: bool = true
+			while cont:
+				if index < 0:
 					cont = false
 				else:
-					waitCount += 1
-				index -= 1
-		print("Wait count: " + str(waitCount))
-		if waitCount >= 6:
-			print("done waiting")
-			SetRole(ChefTask.Idle)
+					if taskList.get(index) != TaskStep.Wait:
+						cont = false
+					else:
+						waitCount += 1
+					index -= 1
+			print("Wait count: " + str(waitCount))
+			if waitCount >= 6:
+				print("done waiting")
+				SetRole(ChefTask.Idle)
+			else:
+				print("waiting")
+				Wait()
 		else:
 			print("waiting")
 			Wait()
@@ -209,20 +252,19 @@ func ArriveAtStation():
 	print("now at " + str(global_position))
 	moving = false
 	agent.avoidance_enabled = false
-	
-	if atTarget == true:
-		if taskList.get(step) == TaskStep.Fetch:
-			GetFromFridge()
-		elif taskList.get(step) == TaskStep.Trash:
-			ThrowOut()
-		elif taskList.get(step) == TaskStep.Wash:
-			WashIngredient()
-		elif taskList.get(step) == TaskStep.Cook:
-			CookIngredient()
-		elif taskList.get(step) == TaskStep.Chop:
-			ChopIngredient()
-		elif taskList.get(step) == TaskStep.Plate:
-			PlateIngredient()
+
+	if taskList.get(step) == TaskStep.Fetch:
+		GetFromFridge()
+	elif taskList.get(step) == TaskStep.Trash:
+		ThrowOut()
+	elif taskList.get(step) == TaskStep.Wash:
+		WashIngredient()
+	elif taskList.get(step) == TaskStep.Cook:
+		CookIngredient()
+	elif taskList.get(step) == TaskStep.Chop:
+		ChopIngredient()
+	elif taskList.get(step) == TaskStep.Plate:
+		PlateIngredient()
 		
 func GetFromFridge():
 	if !CheckContinue(): return
@@ -276,7 +318,7 @@ func CookIngredient():
 	
 func ChopIngredient():
 	if !CheckContinue(): return
-	print("first check")
+	#print("first check")
 	var board = manager.GetBoard(targetStation)
 	board.UsingBoard(self)
 	await get_tree().create_timer(GetRandomWait()).timeout
@@ -288,19 +330,19 @@ func ChopIngredient():
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	print("second check")
+	#print("second check")
 	_place_item_on_station(heldItem, board)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	print("third check")
+	#print("third check")
 	board.cut_food() ## TODO add await if delaying cut time
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	print("fourth check")
+	#print("fourth check")
 	_remove_item_from_station(board)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	board.DoneUsing()
@@ -309,7 +351,11 @@ func ChopIngredient():
 func PlateIngredient():
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
-	_place_item_on_station(heldItem, manager.GetPlate(targetStation))
+	var plate = manager.GetPlate(targetStation)
+	var item = heldItem
+	_place_item_on_station(heldItem, plate)
+	item.ghost()
+	plate.check_meal()
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
@@ -328,6 +374,15 @@ func CheckContinue():
 			taskList.insert(step, TaskStep.Wait)
 			DecideAction()
 			return false
+	if reset:
+		reset = false
+		abandon = false
+		task = ChefTask.Idle
+		if newTask == ChefTask.Ingredient:
+			AssignIngredient(newIngredient)
+		else:
+			SetRole(newTask)
+		return false
 	if task != ChefTask.Ingredient:
 		SetRole(task)
 	else:
@@ -349,8 +404,12 @@ func StoveStolen():
 func SinkStolen():
 	print("sink has been stolen")
 	delay = true
+	
+func PlateStolen():
+	print("plate has been stolen")
+	delay = true
 
-## PLAN
+## PLAN - if multiple friendly chefs (out of scope?)
 ## containers track who is heading for each point
 ## if someone reaches the point, all others are notified
 ## chefs will know to either wait at their point 

@@ -199,9 +199,12 @@ func _hold_item(item: usable_object) -> void:
 		item.AssignItem(self)
 	elif item is CuttingBoard:
 		item.AssignBoard(self)
+	elif item is BowlPlate:
+		item.AssignPlate(self)
 
 func _remove_item_from_station(station: Node):
 	print("picking up from station " + station.name)
+	if station.held_item.is_empty(): return
 	var item = station.held_item.get(0)
 	if item is CuttingBoard:
 		if !(item.usedBy == null || item.usedBy == self):
