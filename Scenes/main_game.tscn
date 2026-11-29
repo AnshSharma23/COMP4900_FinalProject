@@ -48,10 +48,15 @@ texture = SubResource("CanvasTexture_ihbon")
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 position = Vector2(640, 360)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1822369855]
-zoom = Vector2(2.5, 2.5)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
+position = Vector2(586, 317)
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
+position = Vector2(585, 363)
+playerNum = 2
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
 position = Vector2(586, 136)
