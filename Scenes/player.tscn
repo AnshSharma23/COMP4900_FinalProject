@@ -33,8 +33,11 @@ visibility_layer = 3
 shape = SubResource("RectangleShape2D_dkp6t")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1175360377]
-avoidance_enabled = true
 radius = 20.0
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1038598325]
+radius = 17.54
+affect_navigation_mesh = true
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=515002757]
 collision_mask = 2

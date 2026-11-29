@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
+[ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="Texture2D" uid="uid://de3yoqcyy4fgl" path="res://assets/floor_background.png" id="3_gpk8t"]
 [ext_resource type="PackedScene" uid="uid://ctlxjpiswse23" path="res://Scenes/collidable_block.tscn" id="4_6bm6p"]
@@ -19,12 +20,27 @@
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://Scenes/order_manager.tscn" id="15_ordmg"]
 [ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/countertop.tscn" id="16_borgi"]
 [ext_resource type="Script" uid="uid://dyrt8ufdhvhh4" path="res://Scripts/submission_countertop.gd" id="16_vc13p"]
+[ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
+[ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
 font_size = 12
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vvhy6"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_q3gwp"]
+vertices = PackedVector2Array(394, 287, 437, 287, 559, 315.1797, 409.53125, 317, 405, 317, 395, 94, 437, 102.34375, 394, 106.86719, 298, 94, 559, -9.0234375, 254.22656, 186.10938, 256.78906, 137.32031, 261.46875, 94, 102.32031, 94, 100.02344, 134.13281, 405, 317.21875, -13.921875, 317, 97.13281, 184.88281, -12.078125, -9.96875, 104.828125, 50, 259.27344, 50, 298, 48.773438, 395, 50.21875)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 2, 1, 6), PackedInt32Array(8, 7, 0, 10, 11, 12), PackedInt32Array(13, 12, 11, 14), PackedInt32Array(3, 15, 4), PackedInt32Array(10, 0, 4, 16, 17), PackedInt32Array(17, 16, 18, 14), PackedInt32Array(13, 14, 18, 19), PackedInt32Array(20, 19, 18, 9, 21), PackedInt32Array(21, 8, 12, 20), PackedInt32Array(22, 21, 9), PackedInt32Array(22, 9, 6, 5)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-27, -25, -29, 332, 409, 332, 409, 79, 99, 79, 93, 149, 241, 152, 240, 171, 113, 170, 119, 65, 245, 65, 246, 85, 313, 87, 313, 64, 380, 65, 380, 81, 382, 84, 403, 121, 422, 119, 422, 272, 390, 272, 390, 333, 410, 332, 574, 330, 574, -24)])
+agent_radius = 15.0
+
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 script = ExtResource("1_ykeeq")
+
+[node name="FriendlyChef" parent="." unique_id=1295968880 instance=ExtResource("2_ry2jr")]
+position = Vector2(355, 376)
+collision_layer = 8
+collision_mask = 8
 
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
@@ -37,6 +53,7 @@ texture = ExtResource("3_gpk8t")
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 z_index = 5
 position = Vector2(640, 360)
+collision_mask = 9
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
 position = Vector2(586, 317)
@@ -46,6 +63,7 @@ position_smoothing_speed = 8.0
 
 [node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
 position = Vector2(585, 363)
+collision_mask = 9
 playerNum = 2
 
 [node name="WallTop" parent="." unique_id=2092047800 instance=ExtResource("4_6bm6p")]
@@ -65,24 +83,24 @@ position = Vector2(278, 317)
 scale = Vector2(0.2, 3)
 
 [node name="Chicken" parent="." unique_id=1815198845 instance=ExtResource("6_2pltu")]
-position = Vector2(466, 295)
+position = Vector2(466, 323)
 
 [node name="BowlPlate" parent="." unique_id=1539697765 instance=ExtResource("7_f52ns")]
-position = Vector2(440, 295)
+position = Vector2(439, 323)
 
 [node name="CuttingBoard1" parent="." unique_id=2130555219 instance=ExtResource("8_l5ukw")]
-position = Vector2(519, 209)
+position = Vector2(518, 235)
 
 [node name="CuttingBoard2" parent="." unique_id=1263242210 instance=ExtResource("8_l5ukw")]
-position = Vector2(492, 209)
+position = Vector2(491, 235)
 type = 4
 
 [node name="Lettuce" parent="." unique_id=218944300 instance=ExtResource("6_2pltu")]
-position = Vector2(492, 295)
+position = Vector2(492, 324)
 item = 3
 
 [node name="Cheese" parent="." unique_id=2136241032 instance=ExtResource("6_2pltu")]
-position = Vector2(518, 295)
+position = Vector2(518, 324)
 item = 11
 
 [node name="Stove" parent="." unique_id=2014362434 instance=ExtResource("9_4srsv")]
@@ -99,6 +117,12 @@ position = Vector2(-6, 4)
 [node name="Trash" parent="SpawnersAndTrash" unique_id=1811946630 instance=ExtResource("10_mf81u")]
 position = Vector2(735.00006, 392.00003)
 scale = Vector2(0.2, 0.2)
+
+[node name="NorthPoint" parent="SpawnersAndTrash/Trash/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="0" unique_id=390191694]
+visible = false
+
+[node name="SouthPoint" parent="SpawnersAndTrash/Trash/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="2" unique_id=558040182]
+visible = false
 
 [node name="ChickenSpawner" parent="SpawnersAndTrash" unique_id=1315647313 instance=ExtResource("11_02kkc")]
 position = Vector2(735, 285)
@@ -121,35 +145,67 @@ preview_texture = ExtResource("14_an1vu")
 position = Vector2(735, 426)
 scale = Vector2(0.2, 0.2)
 
+[node name="NorthPoint" parent="SpawnersAndTrash/Sharpener/InteractionPoints" parent_id_path=PackedInt32Array(1814804608, 177124599) index="0" unique_id=390191694]
+visible = false
+
 [node name="StandardCTopGroup1" type="Node2D" parent="." unique_id=1034969915]
 position = Vector2(-26, -116)
 
 [node name="CTop1" parent="StandardCTopGroup1" unique_id=407984448 instance=ExtResource("16_borgi")]
 position = Vector2(465.00003, 351.00003)
 
+[node name="EastPoint" parent="StandardCTopGroup1/CTop1/InteractionPoints" parent_id_path=PackedInt32Array(407984448, 177124599) index="1" unique_id=349161425]
+visible = false
+
 [node name="CTop2" parent="StandardCTopGroup1" unique_id=230677932 instance=ExtResource("16_borgi")]
 position = Vector2(491.00003, 351)
 
-[node name="CTop3" parent="StandardCTopGroup1" unique_id=1437706242 instance=ExtResource("16_borgi")]
-position = Vector2(517.00006, 351.00003)
+[node name="EastPoint" parent="StandardCTopGroup1/CTop2/InteractionPoints" parent_id_path=PackedInt32Array(230677932, 177124599) index="1" unique_id=349161425]
+visible = false
 
-[node name="CTop4" parent="StandardCTopGroup1" unique_id=668108361 instance=ExtResource("16_borgi")]
+[node name="WestPoint" parent="StandardCTopGroup1/CTop2/InteractionPoints" parent_id_path=PackedInt32Array(230677932, 177124599) index="3" unique_id=116872494]
+visible = false
+
+[node name="CTop3" parent="StandardCTopGroup1" unique_id=1437706242 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
+position = Vector2(517.00006, 351.00003)
+held_item = [NodePath("../../CuttingBoard2")]
+
+[node name="EastPoint" parent="StandardCTopGroup1/CTop3/InteractionPoints" parent_id_path=PackedInt32Array(1437706242, 177124599) index="1" unique_id=349161425]
+visible = false
+
+[node name="WestPoint" parent="StandardCTopGroup1/CTop3/InteractionPoints" parent_id_path=PackedInt32Array(1437706242, 177124599) index="3" unique_id=116872494]
+visible = false
+
+[node name="CTop4" parent="StandardCTopGroup1" unique_id=668108361 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
 position = Vector2(543, 351.00003)
+held_item = [NodePath("../../CuttingBoard1")]
+
+[node name="EastPoint" parent="StandardCTopGroup1/CTop4/InteractionPoints" parent_id_path=PackedInt32Array(668108361, 177124599) index="1" unique_id=349161425]
+visible = false
+
+[node name="WestPoint" parent="StandardCTopGroup1/CTop4/InteractionPoints" parent_id_path=PackedInt32Array(668108361, 177124599) index="3" unique_id=116872494]
+visible = false
 
 [node name="StandardCTopGroup2" type="Node2D" parent="." unique_id=1594219671]
 position = Vector2(-26, -27)
 
-[node name="CTop1" parent="StandardCTopGroup2" unique_id=68479473 instance=ExtResource("16_borgi")]
+
+[node name="CTop1" parent="StandardCTopGroup2" unique_id=68479473 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
 position = Vector2(465.00006, 351.00003)
+held_item = [NodePath("../../BowlPlate")]
 
-[node name="CTop2" parent="StandardCTopGroup2" unique_id=2122954274 instance=ExtResource("16_borgi")]
+[node name="CTop2" parent="StandardCTopGroup2" unique_id=2122954274 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
 position = Vector2(491.00006, 351.00003)
+scale = Vector2(1.3, 1.3)
+held_item = [NodePath("../../Chicken")]
 
-[node name="CTop3" parent="StandardCTopGroup2" unique_id=865792157 instance=ExtResource("16_borgi")]
+[node name="CTop3" parent="StandardCTopGroup2" unique_id=865792157 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
 position = Vector2(517.00006, 351.00003)
+held_item = [NodePath("../../Lettuce")]
 
-[node name="CTop4" parent="StandardCTopGroup2" unique_id=117224753 instance=ExtResource("16_borgi")]
+[node name="CTop4" parent="StandardCTopGroup2" unique_id=117224753 node_paths=PackedStringArray("held_item") instance=ExtResource("16_borgi")]
 position = Vector2(543, 351.00003)
+held_item = [NodePath("../../Cheese")]
 
 [node name="SubmissionCTopGroup" type="Node2D" parent="." unique_id=1527930637]
 position = Vector2(-136, 27)
@@ -158,13 +214,25 @@ position = Vector2(-136, 27)
 position = Vector2(770, 208)
 script = ExtResource("16_vc13p")
 
+[node name="EastPoint" parent="SubmissionCTopGroup/SubCTop1/InteractionPoints" parent_id_path=PackedInt32Array(443532945, 177124599) index="1" unique_id=349161425]
+visible = false
+
 [node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=2020045135 instance=ExtResource("16_borgi")]
 position = Vector2(796.00006, 208)
 script = ExtResource("16_vc13p")
 
+[node name="EastPoint" parent="SubmissionCTopGroup/SubCTop2/InteractionPoints" parent_id_path=PackedInt32Array(2020045135, 177124599) index="1" unique_id=349161425]
+visible = false
+
+[node name="WestPoint" parent="SubmissionCTopGroup/SubCTop2/InteractionPoints" parent_id_path=PackedInt32Array(2020045135, 177124599) index="3" unique_id=116872494]
+visible = false
+
 [node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=1783491054 instance=ExtResource("16_borgi")]
 position = Vector2(822, 208.00002)
 script = ExtResource("16_vc13p")
+
+[node name="WestPoint" parent="SubmissionCTopGroup/SubCTop3/InteractionPoints" parent_id_path=PackedInt32Array(1783491054, 177124599) index="3" unique_id=116872494]
+visible = false
 
 [node name="TempSubmissionCTLabel" type="Label" parent="SubmissionCTopGroup" unique_id=83709853]
 offset_left = 739.0
@@ -180,7 +248,58 @@ vertical_alignment = 1
 position = Vector2(547, 323)
 collision_layer = 3
 
+[node name="NorthPoint" parent="Sink/InteractionPoints" parent_id_path=PackedInt32Array(1798977111, 177124599) index="0" unique_id=390191694]
+visible = false
+
+[node name="WestPoint" parent="Sink/InteractionPoints" parent_id_path=PackedInt32Array(1798977111, 177124599) index="3" unique_id=116872494]
+visible = false
+
 [node name="GameTimer" type="Timer" parent="." unique_id=1968317267]
 wait_time = 400.0
 one_shot = true
 autostart = true
+
+[node name="StationManager" type="Node2D" parent="." unique_id=106363551]
+unique_name_in_owner = true
+script = ExtResource("19_hm1wn")
+
+[node name="Idle1" type="Area2D" parent="StationManager" unique_id=523825286]
+position = Vector2(523, 448)
+script = ExtResource("21_qnvbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle1" unique_id=1921151533]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_vvhy6")
+
+[node name="Idle2" type="Area2D" parent="StationManager" unique_id=1923319248]
+position = Vector2(600, 451)
+script = ExtResource("21_qnvbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle2" unique_id=162804432]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_vvhy6")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1686256879]
+position = Vector2(313, 163)
+navigation_polygon = SubResource("NavigationPolygon_q3gwp")
+
+[editable path="SpawnersAndTrash/Trash"]
+[editable path="SpawnersAndTrash/Trash/InteractionPoints"]
+[editable path="SpawnersAndTrash/Sharpener"]
+[editable path="SpawnersAndTrash/Sharpener/InteractionPoints"]
+[editable path="StandardCTopGroup1/CTop1"]
+[editable path="StandardCTopGroup1/CTop1/InteractionPoints"]
+[editable path="StandardCTopGroup1/CTop2"]
+[editable path="StandardCTopGroup1/CTop2/InteractionPoints"]
+[editable path="StandardCTopGroup1/CTop3"]
+[editable path="StandardCTopGroup1/CTop3/InteractionPoints"]
+[editable path="StandardCTopGroup1/CTop4"]
+[editable path="StandardCTopGroup1/CTop4/InteractionPoints"]
+[editable path="SubmissionCTopGroup/SubCTop1"]
+[editable path="SubmissionCTopGroup/SubCTop1/InteractionPoints"]
+[editable path="SubmissionCTopGroup/SubCTop2"]
+[editable path="SubmissionCTopGroup/SubCTop2/InteractionPoints"]
+[editable path="SubmissionCTopGroup/SubCTop3"]
+[editable path="SubmissionCTopGroup/SubCTop3/InteractionPoints"]
+[editable path="Sink"]
+[editable path="Sink/InteractionPoints"]

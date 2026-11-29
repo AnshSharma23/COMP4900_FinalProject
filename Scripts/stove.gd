@@ -16,6 +16,9 @@ var ownedBy: Chef = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	if %StationManager != null:
+		print(%StationManager.name)
+		%StationManager.AddStove(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

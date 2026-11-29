@@ -5,7 +5,9 @@ class_name TrashCan extends StaticBody2D
 
 # boilerplate
 func _ready() -> void:
-	pass
+	if %StationManager != null:
+		print(%StationManager.name)
+		%StationManager.AddTrash(self)
 
 # boilerplate
 func _process(delta: float) -> void:

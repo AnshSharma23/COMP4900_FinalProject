@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://clse120mcd50h"]
+
+[ext_resource type="Script" uid="uid://b68b1k3vtwnuc" path="res://Scripts/FriendlyChefs/FriendlyChefController.gd" id="1_gnr8f"]
+[ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="2_vxfsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4urcr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q3gwp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vxfsm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="FriendlyChef" type="CharacterBody2D" unique_id=1295968880]
+motion_mode = 1
+script = ExtResource("1_gnr8f")
+speed = 150.0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=805189032]
+target_desired_distance = 2.0
+avoidance_enabled = true
+radius = 50.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508457587]
+shape = SubResource("RectangleShape2D_4urcr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=764864648]
+scale = Vector2(0.17187499, 0.17187499)
+sprite_frames = SubResource("SpriteFrames_q3gwp")
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

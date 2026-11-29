@@ -6,7 +6,7 @@ var spawners = []
 
 var stoves = []
 
-@onready var trash = $Trash
+var trash = []
 
 @onready var idles = [
 	$Idle1,
@@ -27,16 +27,17 @@ func GetFridge(food: Food.Item):
 	return spawners.get(0)
 
 func GetTrash():
-	return trash
+	return trash.pick_random()
 	
 func GetIdleSpot():
-	var unoccupied = []
-	for spot in idles:
-		if spot.occupied == false:
-			unoccupied.append(spot)
-	var idle = unoccupied.pick_random()
-	idle.occupied = true ##TODO set to false when they leave
-	return idle
+	#var unoccupied = []
+	#for spot in idles:
+		#if spot.occupied == false:
+			#unoccupied.append(spot)
+	#var idle = unoccupied.pick_random()
+	#idle.occupied = true ##TODO set to false when they leave
+	#return idle
+	return idles.pick_random()
 
 func GetEmptyCuttingBoard(type: Food.FoodTypes):
 	for c in stations:
@@ -97,6 +98,8 @@ func CheckFoodMatch(plate: BowlPlate, food: Food.Item):
 			if !caesarSalad.has(ing.item):
 				valid = false
 				print("BAD - found " + str(ing))
+			elif food == ing.item:
+				valid = false
 		if valid:
 			return true
 	if pasta.has(food):
@@ -104,12 +107,16 @@ func CheckFoodMatch(plate: BowlPlate, food: Food.Item):
 		for ing in plate.held_item:
 			if !pasta.has(ing.item):
 				valid = false
+			elif food == ing.item:
+				valid = false
 		if valid:
 			return true
 	if banhMi.has(food):
 		var valid: bool = true
 		for ing in plate.held_item:
 			if !banhMi.has(ing.item):
+				valid = false
+			elif food == ing.item:
 				valid = false
 		if valid:
 			return true
@@ -122,7 +129,15 @@ func AddFridge(spawner: FoodSpawner):
 func AddCounter(counter: Countertop):
 	stations.append(counter)
 	print("counter " + counter.name + " added")
+
+func AddStove(stove: Stove):
+	stoves.append(stove)
+	print("stove " + stove.name + " added")
 	
 func AddSink(sink: Sink):
 	sinks.append(sink)
 	print("sink " + sink.name + " added")
+	
+func AddTrash(can: TrashCan):
+	trash.append(can)
+	print("trash " + can.name + " added")

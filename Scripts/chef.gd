@@ -96,6 +96,9 @@ func StoveStolen():
 	
 func SinkStolen():
 	pass
+	
+func PlateStolen():
+	pass
 
 
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 
