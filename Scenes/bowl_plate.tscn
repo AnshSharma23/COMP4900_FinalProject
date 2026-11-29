@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_hkgb7"]
 [ext_resource type="Texture2D" uid="uid://5u77cfle13nq" path="res://assets/MealProgress/quarter.png" id="4_xyk3u"]
 [ext_resource type="Texture2D" uid="uid://bfl6mtgxgcha0" path="res://assets/MealProgress/Third.png" id="5_hxfly"]
+[ext_resource type="Texture2D" uid="uid://l5egw5nwc4en" path="res://assets/tomato_pasta_plated.png" id="6_lhldh"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="6_tbs6q"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="7_hxfly"]
 
@@ -75,6 +76,16 @@ flip_h = true
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
+[node name="component_full" type="TextureRect" parent="ObjectSprite/BahnMi" index="4" unique_id=940801279]
+visible = false
+texture_filter = 1
+offset_left = -12.784788
+offset_top = -13.211812
+offset_right = 36.952805
+offset_bottom = 33.095596
+scale = Vector2(0.53124994, 0.49999997)
+expand_mode = 1
+
 [node name="Pasta" type="Node2D" parent="ObjectSprite" index="1" unique_id=1875920359]
 scale = Vector2(5, 5)
 
@@ -102,6 +113,17 @@ texture = ExtResource("6_tbs6q")
 expand_mode = 1
 flip_h = true
 metadata/_edit_use_anchors_ = true
+
+[node name="component_full" type="TextureRect" parent="ObjectSprite/Pasta" index="2" unique_id=52422920]
+visible = false
+texture_filter = 1
+offset_left = -12.784788
+offset_top = -13.211812
+offset_right = 36.952805
+offset_bottom = 33.095596
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("6_lhldh")
+expand_mode = 1
 
 [node name="CaesarSalad" type="Node2D" parent="ObjectSprite" index="2" unique_id=734530302]
 scale = Vector2(5, 5)
