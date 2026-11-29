@@ -5,6 +5,9 @@ const ROTATION_SPEED = 30.0
 
 var UI
 
+var sharpness = 1.0
+var busy = false
+
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
 
@@ -14,6 +17,16 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if busy:
+		$ProgressBarSprite.global_rotation_degrees = 0
+		$ProgressBarSprite.global_position = self.global_position + Vector2(0,-14.0)
+		if not $ProgressBarSprite.visible:	
+			$ProgressBarSprite.visible = true
+		$SubViewport/ProgressBar.set_value_no_signal( 1-($ProgressTimer.time_left/$ProgressTimer.wait_time))
+		if $ProgressTimer.is_stopped():
+			busy = false
+			$ProgressBarSprite.visible = false
+		return
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
@@ -64,9 +77,13 @@ func _process(delta):
 			_drop_held_item(held_node)
 			
 	elif Input.is_action_just_pressed("cut_food"):
-		if target is CuttingBoard:
+		print(target is Sharpener)
+		
+		if target is Sharpener and held_node == null:
+			target.sharpen_knife(self)
+		elif target is CuttingBoard:
 			if target.held_item.size() > 0:
-				target.cut_food()
+				_cut_food(target.held_item[0])
 			else:
 				target.container_disinfect()				
 		elif target is Sink:
@@ -92,7 +109,7 @@ func _process(delta):
 				target.container_disinfect()
 				target.held_item[0].container_disinfect()
 			elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
-				target.held_item[0].cut_food()
+				_cut_food(target.held_item[0])
 
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
 # Handles player movement, rotation, and collisions
@@ -157,6 +174,13 @@ func _check_temperature(item: Node2D) -> void:
 	print(item.name + " is " + str(item.temp))
 	UI.TriggerThermometer(item)
 
+func _cut_food(target: CuttingBoard):
+	target.cut_food()
+	busy = true
+	print(float(3/sharpness))
+	$ProgressTimer.start(float(3/sharpness))
+	if sharpness > 0.5:
+		sharpness -= 0.1
 
 ''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
 func LinkUI(ui: Node2D):

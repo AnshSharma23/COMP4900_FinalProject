@@ -9,6 +9,15 @@
 radius = 13.0
 height = 44.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ga8is"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmfu1"]
+bg_color = Color(0.29660922, 0.9231059, 0.41702217, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ga8is"]
+viewport_path = NodePath("SubViewport")
+
 [node name="Player" type="CharacterBody2D" unique_id=1902941362 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_cvnsp")
@@ -34,3 +43,23 @@ collision_mask = 2
 [node name="InteractionHitbox" type="CollisionShape2D" parent="InteractionArea" unique_id=512814467]
 position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_w3kou")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=229687757]
+size = Vector2i(30, 5)
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport" unique_id=275860655]
+offset_right = 30.0
+offset_bottom = 5.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ga8is")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vmfu1")
+max_value = 1.0
+show_percentage = false
+
+[node name="ProgressBarSprite" type="Sprite2D" parent="." unique_id=640990021]
+visible = false
+z_index = 3
+position = Vector2(0, -14)
+texture = SubResource("ViewportTexture_ga8is")
+
+[node name="ProgressTimer" type="Timer" parent="." unique_id=1764398860]
+one_shot = true
