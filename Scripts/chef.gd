@@ -44,6 +44,7 @@ func _place_item_on_station(item: usable_object, station: Node):
 		held_item_slot.remove_child(item)
 		station.add_child(item)
 		item.visual_colission_emplace()
+		item.container = station
 		heldItem = null
 		print("Placed into " + str(item.get_parent())) # debug
 
@@ -51,6 +52,7 @@ func _remove_item_from_station(station: Node):
 	var item := station.remove_item() as usable_object
 	if item:
 		_hold_item(item)
+		item.container = null
 
 func _hold_item(item: usable_object) -> void:
 	if item.get_parent():
@@ -82,6 +84,18 @@ func _trash_item(held_node: Node2D, trash_can: TrashCan) -> void:
 		held_item_slot.remove_child(held_node)
 		trash_can.dispose_held_item(held_node)
 		heldItem = null
+
+func ItemStolen(food: Food):
+	pass
+
+func BoardStolen():
+	pass
+
+func StoveStolen():
+	pass
+	
+func SinkStolen():
+	pass
 
 
 ''' BRIDGE FUNCTIONS, NEEDED FOR ORDER SYSTEM (SHOUTOUT ANSH) ''' 

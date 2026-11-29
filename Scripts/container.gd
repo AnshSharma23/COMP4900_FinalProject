@@ -9,6 +9,8 @@ class_name ContainerHolder extends usable_object
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	for item in held_item:
+		item.container = self
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -37,11 +39,14 @@ func add_item(i: usable_object):
 	return false
 
 func remove_item() -> usable_object:
+	print("removing")
 	if held_item.is_empty():
+		print("empty")
 		return null
 	var item := held_item.pop_at(0) as usable_object
 	if item and item.get_parent() == self:
 		remove_child(item)
+	print(item.name + " removed from " + name)
 	return item
 
 func state_clean(clean_level_input:float = 1.0):

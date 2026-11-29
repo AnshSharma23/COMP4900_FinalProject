@@ -1,19 +1,10 @@
 class_name StationManager extends Node2D
 
-@onready var stations = [
-	$Countertop1,
-	$Countertop2
-]
+var stations = []
 
-@onready var spawners = [
-	$ChickenSpawner,
-	$LettuceSpawner,
-	$CheeseSpawner
-]
+var spawners = []
 
-@onready var stoves = [
-	$Stove1
-]
+var stoves = []
 
 @onready var trash = $Trash
 
@@ -22,9 +13,7 @@ class_name StationManager extends Node2D
 	$Idle2
 ]
 
-@onready var sinks = [
-	$Sink1
-]
+var sinks = []
 
 var caesarSalad = [Food.Item.Chicken, Food.Item.Lettuce, Food.Item.Cheese]
 var pasta = [Food.Item.Pasta, Food.Item.Tomato]
@@ -55,15 +44,18 @@ func GetEmptyCuttingBoard(type: Food.FoodTypes):
 		if not c.held_item.is_empty():
 			print("not empty")
 			if c.held_item.get(0) is CuttingBoard:
-				return c
+				if c.held_item.get(0).held_item.is_empty():
+					return c
 			else:
 				print("not cutting board - " + c.held_item.get(0).get_script().get_global_name())
 	print("no cutting board found")
+	return null
 	
 func GetEmptyStove():
 	for s in stoves:
 		if s.held_item.is_empty():
 			return s
+	return null
 
 func GetBoard(station):
 	return station.held_item.get(0)
@@ -76,7 +68,10 @@ func GetPlateTarget(ing: Food.Item):
 	print("no plate found")
 
 func GetSinkTarget():
-	return sinks.pick_random()
+	for s in sinks:
+		if s.held_item.is_empty():
+			return s
+	return null
 
 func GetPlate(station):
 	return station.held_item.get(0)
@@ -119,3 +114,15 @@ func CheckFoodMatch(plate: BowlPlate, food: Food.Item):
 		if valid:
 			return true
 	return false
+
+func AddFridge(spawner: FoodSpawner):
+	spawners.append(spawner)
+	print("fridge " + spawner.name + " added")
+	
+func AddCounter(counter: Countertop):
+	stations.append(counter)
+	print("counter " + counter.name + " added")
+	
+func AddSink(sink: Sink):
+	sinks.append(sink)
+	print("sink " + sink.name + " added")

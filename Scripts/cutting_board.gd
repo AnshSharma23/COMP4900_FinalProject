@@ -1,14 +1,14 @@
 class_name CuttingBoard extends ContainerHolder
 
-
 enum BoardType {RawMeat, CookedMeat, SeaMeat, BakeDairy, FruitVeg, RootsUnwashed, FreeFrom}
 @export var type:BoardType
 
+var ownedBy = null
+var usedBy = null
+
 func _ready() -> void:
 	initialize_type()
-	
 	super._ready()
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -9,6 +9,9 @@ class_name usable_object extends Node2D
 @export var object_name = "Nothing"
 
 @export var washable = false
+
+var container: ContainerHolder
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	salmonella = false

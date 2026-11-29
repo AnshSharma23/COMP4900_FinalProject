@@ -11,6 +11,8 @@ const ROOM_TEMP := 20.0
 const MAX_TEMP := 200.0
 var temp = ROOM_TEMP
 
+var ownedBy: Chef = null
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
@@ -63,3 +65,10 @@ func lower_temp():
 func burner_colour_temp_change():
 	$PanSprite.modulate = Color($PanSprite.modulate.r + 0.2 * (temp - ROOM_TEMP),
 								$PanSprite.modulate.g, $PanSprite.modulate.b)
+	
+func AssignStove(chef: Chef):
+	if ownedBy != null:
+		print("stove owned by " + ownedBy.name + " stolen by " + chef.name)
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.StoveStolen()
+	ownedBy = chef
