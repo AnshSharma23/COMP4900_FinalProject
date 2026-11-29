@@ -41,13 +41,17 @@ func _process(delta):
 			_remove_item_from_station(target)
 			
 		elif target is usable_object and target.movable_item:
-			_hold_item(target)
+			if target is CuttingBoard and target.container != null:
+				_remove_item_from_station(target)
+			else:
+				_hold_item(target)
+			
 			
 		elif target is Countertop and target.held_item.size() >= 1:
 			var placed_item := (target as Countertop).held_item[0] as usable_object
 			if placed_item is CuttingBoard:
 				if placed_item.held_item.size() == 0:
-					_hold_item(target.remove_item() as usable_object)
+					_remove_item_from_station(target)
 				else: _remove_item_from_station(placed_item)
 			else:
 				var item := target.remove_item() as usable_object
@@ -58,6 +62,7 @@ func _process(delta):
 			_place_item_on_station(held_node, target)
 		elif target is Stove and held_node is Food and held_node.cookable:
 			_place_item_on_station(held_node, target)
+			target.AssignStove(self)
 		elif target is Sink and held_node.washable:
 			_place_item_on_station(held_node, target)
 		elif target is BowlPlate and held_node is Food:
@@ -186,6 +191,23 @@ func _cut_food(target: CuttingBoard):
 	$ProgressTimer.start(float(3/sharpness))
 	if sharpness > 0.5:
 		sharpness -= 0.1
+
+func _hold_item(item: usable_object) -> void:
+	super._hold_item(item)
+	if item is Food:
+		item.AssignItem(self)
+	elif item is CuttingBoard:
+		item.AssignBoard(self)
+
+func _remove_item_from_station(station: Node):
+	print("picking up from station " + station.name)
+	var item = station.held_item.get(0)
+	if item is CuttingBoard:
+		if !(item.usedBy == null || item.usedBy == self):
+			print("cutting board in use")
+			return
+	print("valid pickup")
+	return super._remove_item_from_station(station)
 
 ''' SETUP FUNCTIONS (LINKIN SCRIPTS)'''
 func LinkUI(ui: Node2D):

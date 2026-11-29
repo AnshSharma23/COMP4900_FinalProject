@@ -17,11 +17,14 @@ var atTarget = false
 
 var temp = 0
 
+var abandon: bool = false
+var delay: bool = false
+
 func _ready():
 	add_to_group("chefs")
 	#MoveTo(Vector2(5,-20))
 	super._ready()
-	AssignIngredient.call_deferred(Food.Item.Cheese)
+	AssignIngredient.call_deferred(Food.Item.Chicken)
 
 func SetRole(role: ChefTask):
 	task = role
@@ -34,7 +37,10 @@ func AssignIngredient(ing: Food.Item):
 	BuildTaskList()
 	
 func BuildTaskList():
+	print("building task list")
 	taskList.clear()
+	step = 0
+	abandon = false
 	match task:
 		ChefTask.Ingredient:
 			var holding: bool = false
@@ -43,6 +49,7 @@ func BuildTaskList():
 					print("held is " + str(heldItem.item))
 					if heldItem.item == ingredient:
 						holding = true
+						heldItem.AssignItem(self)
 					else:
 						taskList.append(TaskStep.Trash)
 			if !holding:
@@ -50,13 +57,25 @@ func BuildTaskList():
 			## steps for different ingredients
 			## washed ingredients
 			if ingredient == Food.Item.Lettuce || ingredient == Food.Item.Cucumber || ingredient == Food.Item.Carrot || ingredient == Food.Item.Tomato:
-				taskList.append(TaskStep.Wash)
+				if holding:
+					if not heldItem.washed:
+						taskList.append(TaskStep.Wash)
+				else:
+					taskList.append(TaskStep.Wash)
 			## cooked ingredients
 			if ingredient == Food.Item.Chicken || ingredient == Food.Item.Pork || ingredient == Food.Item.Tomato || ingredient == Food.Item.Pasta:
-				taskList.append(TaskStep.Cook)
+				if holding:
+					if not heldItem.cooked:
+						taskList.append(TaskStep.Cook)
+				else:
+					taskList.append(TaskStep.Cook)
 			## cut ingredients
 			if ingredient == Food.Item.Cheese || ingredient == Food.Item.Chicken || ingredient == Food.Item.Lettuce || ingredient == Food.Item.Cucumber || ingredient == Food.Item.Carrot || ingredient == Food.Item.Pork:
-				taskList.append(TaskStep.Chop)
+				if holding:
+					if not heldItem.cut:
+						taskList.append(TaskStep.Chop)
+				else:
+					taskList.append(TaskStep.Chop)
 			## all ingredients are plated
 			taskList.append(TaskStep.Plate)
 		ChefTask.Cleaning:
@@ -66,18 +85,19 @@ func BuildTaskList():
 	DecideAction()
 	
 func DecideAction():
+	delay = false
 	if step >= taskList.size():
 		taskList.clear()
 		step = 0
 		#SetRole(ChefTask.Idle)
-		if temp == 0:
-			AssignIngredient(Food.Item.Chicken)
-			temp += 1
-		elif temp == 1:
-			AssignIngredient(Food.Item.Lettuce)
-			temp += 1
-		else:
-			SetRole(ChefTask.Idle)
+		#if temp == 0:
+			#AssignIngredient(Food.Item.Chicken)
+			#temp += 1
+		#elif temp == 1:
+			#AssignIngredient(Food.Item.Lettuce)
+			#temp += 1
+		#else:
+		SetRole(ChefTask.Idle)
 		return
 	var current: TaskStep = taskList.get(step)
 	print("current task " + str(current))
@@ -90,11 +110,43 @@ func DecideAction():
 	elif current == TaskStep.Wash:
 		GoToStation(manager.GetSinkTarget())
 	elif current == TaskStep.Cook:
-		GoToStation(manager.GetEmptyStove())
+		var station = manager.GetEmptyStove()
+		if station != null:
+			station.AssignStove(self)
+			GoToStation(station)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Chop:
-		GoToStation(manager.GetEmptyCuttingBoard(heldItem.food_type))
+		var station = manager.GetEmptyCuttingBoard(heldItem.food_type)
+		if station != null:
+			manager.GetBoard(station).AssignBoard(self)
+			GoToStation(station)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Plate:
 		GoToStation(manager.GetPlateTarget(ingredient))
+	elif current == TaskStep.Wait:
+		var waitCount: int = 0
+		var index = step
+		var cont: bool = true
+		while cont:
+			if index < 0:
+				cont = false
+			else:
+				if taskList.get(index) != TaskStep.Wait:
+					cont = false
+				else:
+					waitCount += 1
+				index -= 1
+		print("Wait count: " + str(waitCount))
+		if waitCount >= 6:
+			print("done waiting")
+			SetRole(ChefTask.Idle)
+		else:
+			print("waiting")
+			Wait()
 
 func CompleteAction():
 	step += 1
@@ -125,6 +177,11 @@ func LeaveStation(station):
 func _physics_process(delta: float):
 	if !moving:
 		return
+		
+	if delay:
+		agent.target_position = global_position
+		velocity = Vector2.ZERO
+		CheckContinue()
 		
 	if agent.is_navigation_finished():
 		ArriveAtStation()
@@ -162,61 +219,126 @@ func ArriveAtStation():
 			PlateIngredient()
 		
 func GetFromFridge():
+	if !CheckContinue(): return
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_hold_item(targetStation.spawn_food())
+	heldItem.AssignItem(self)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	#AssignIngredient(Food.Item.Cheese) #temp
 	CompleteAction()
 	
 func ThrowOut():
+	if !CheckContinue(): return
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_trash_item(heldItem, targetStation as TrashCan)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
 func WashIngredient():
+	if !CheckContinue(): return
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_place_item_on_station(heldItem, targetStation)
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	targetStation.wash_food() ## TODO add await if delaying wash time
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_remove_item_from_station(targetStation)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
 func CookIngredient():
+	if !CheckContinue(): return
 	var cookingItem = heldItem
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_place_item_on_station(heldItem, targetStation)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	var cooked: bool = false
 	while not cooked:
 		await get_tree().create_timer(5).timeout
+		if !CheckContinue(): return
 		if cookingItem.cooked:
 			cooked = true
+	if !CheckContinue(): return
 	_remove_item_from_station(targetStation)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
 func ChopIngredient():
+	if !CheckContinue(): return
+	print("first check")
 	var board = manager.GetBoard(targetStation)
+	board.UsingBoard(self)
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): 
+		board.DoneUsing()
+		return
+	if !board.held_item.is_empty():
+		abandon = true
+	if !CheckContinue(): 
+		board.DoneUsing()
+		return
+	print("second check")
 	_place_item_on_station(heldItem, board)
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): 
+		board.DoneUsing()
+		return
+	print("third check")
 	board.cut_food() ## TODO add await if delaying cut time
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): 
+		board.DoneUsing()
+		return
+	print("fourth check")
 	_remove_item_from_station(board)
 	await get_tree().create_timer(GetRandomWait()).timeout
+	board.DoneUsing()
 	CompleteAction()
 	
 func PlateIngredient():
 	await get_tree().create_timer(GetRandomWait()).timeout
+	if !CheckContinue(): return
 	_place_item_on_station(heldItem, manager.GetPlate(targetStation))
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
+func Wait():
+	await get_tree().create_timer(5).timeout
+	CompleteAction()
+	
 func GetRandomWait():
 	return randf_range(0.8, 1.5)
+
+func CheckContinue():
+	if !abandon:
+		if !delay:
+			return true
+		else:
+			taskList.insert(step, TaskStep.Wait)
+			DecideAction()
+			return false
+	if task != ChefTask.Ingredient:
+		SetRole(task)
+	else:
+		AssignIngredient(ingredient)
+	return false
+		
+func ItemStolen(food: Food):
+	print(food.name + " has been stolen")
+	abandon = true
+	
+func BoardStolen():
+	print("board has been stolen")
+	delay = true
+
+func StoveStolen():
+	print("stove has been stolen")
+	delay = true
 
 ## PLAN
 ## containers track who is heading for each point

@@ -73,6 +73,7 @@ var rested = false
 
 #var safe_to_eat = false
 
+var ownedBy = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -313,3 +314,8 @@ func initialize_food():
 			clean_level = 1
 	
 	update_sprite()
+
+func AssignItem(chef: Chef):
+	if ownedBy != chef && ownedBy != null:
+		ownedBy.ItemStolen(self)
+	ownedBy = chef

@@ -89,6 +89,20 @@ visible = false
 [node name="WestPoint" parent="StationManager/Countertop2/InteractionPoints" parent_id_path=PackedInt32Array(1815198845, 177124599) index="3" unique_id=116872494]
 visible = false
 
+[node name="Countertop3" parent="StationManager" unique_id=1329521625 node_paths=PackedStringArray("held_item") instance=ExtResource("4_keoam")]
+position = Vector2(163, 94.000015)
+scale = Vector2(1.5, 1.5)
+held_item = [NodePath("../CuttingBoard2")]
+
+[node name="NorthPoint" parent="StationManager/Countertop3/InteractionPoints" parent_id_path=PackedInt32Array(1329521625, 177124599) index="0" unique_id=390191694]
+visible = false
+
+[node name="EastPoint" parent="StationManager/Countertop3/InteractionPoints" parent_id_path=PackedInt32Array(1329521625, 177124599) index="1" unique_id=349161425]
+visible = false
+
+[node name="WestPoint" parent="StationManager/Countertop3/InteractionPoints" parent_id_path=PackedInt32Array(1329521625, 177124599) index="3" unique_id=116872494]
+visible = false
+
 [node name="ChickenSpawner" parent="StationManager" unique_id=1811946630 instance=ExtResource("5_flnlj")]
 position = Vector2(316, 191)
 scale = Vector2(0.2, 0.2)
@@ -175,6 +189,9 @@ shape = SubResource("CircleShape2D_q3gwp")
 [node name="CuttingBoard1" parent="StationManager" unique_id=734170706 instance=ExtResource("11_jw7d1")]
 position = Vector2(122, 94)
 
+[node name="CuttingBoard2" parent="StationManager" unique_id=1719686725 instance=ExtResource("11_jw7d1")]
+position = Vector2(163, 94)
+
 [node name="Plate1" parent="StationManager" unique_id=1624612380 instance=ExtResource("12_keu48")]
 position = Vector2(83, 97)
 
@@ -194,6 +211,8 @@ position = Vector2(458, 238)
 [editable path="StationManager/Countertop1/InteractionPoints"]
 [editable path="StationManager/Countertop2"]
 [editable path="StationManager/Countertop2/InteractionPoints"]
+[editable path="StationManager/Countertop3"]
+[editable path="StationManager/Countertop3/InteractionPoints"]
 [editable path="StationManager/ChickenSpawner"]
 [editable path="StationManager/ChickenSpawner/InteractionPoints"]
 [editable path="StationManager/LettuceSpawner"]

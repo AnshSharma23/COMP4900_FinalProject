@@ -2,7 +2,8 @@ class_name StationManager extends Node2D
 
 @onready var stations = [
 	$Countertop1,
-	$Countertop2
+	$Countertop2,
+	$Countertop3
 ]
 
 @onready var spawners = [
@@ -55,15 +56,18 @@ func GetEmptyCuttingBoard(type: Food.FoodTypes):
 		if not c.held_item.is_empty():
 			print("not empty")
 			if c.held_item.get(0) is CuttingBoard:
-				return c
+				if c.held_item.get(0).held_item.is_empty():
+					return c
 			else:
 				print("not cutting board - " + c.held_item.get(0).get_script().get_global_name())
 	print("no cutting board found")
+	return null
 	
 func GetEmptyStove():
 	for s in stoves:
 		if s.held_item.is_empty():
 			return s
+	return null
 
 func GetBoard(station):
 	return station.held_item.get(0)
