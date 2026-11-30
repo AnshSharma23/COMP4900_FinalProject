@@ -1,7 +1,6 @@
 class_name ContainerHolder extends usable_object
 
 @export var held_item: Array[usable_object] = []
-
 @export var capacity = 1
 
 @onready var interactionPoints = $InteractionPoints
@@ -46,9 +45,13 @@ func remove_item() -> usable_object:
 	if held_item.is_empty():
 		print("empty")
 		return null
+
 	var item := held_item.pop_at(0) as usable_object
-	if item and item.get_parent() == self:
-		remove_child(item)
+	if item:
+		item.container = null
+		if item.get_parent() == self:
+			remove_child(item)
+		
 	print(item.name + " removed from " + name)
 	return item
 

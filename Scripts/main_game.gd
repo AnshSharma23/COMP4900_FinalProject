@@ -91,7 +91,8 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 
 
-# Sets up navigation, station registration, autocomputed InteractionPoints, and places StaringItems
+# Sets up navigation for the friendly chef, station registration for StationManager,
+# autocomputes what interaction points are reachable, and places the starting items
 func _initialize_kitchen_map() -> void:
 	# deferred instantiation to prevent errors
 	await get_tree().process_frame
@@ -129,6 +130,9 @@ func _initialize_kitchen_map() -> void:
 		if station is Countertop:
 			var cell := floor_tiles.local_to_map(floor_tiles.to_local(station.global_position))
 			countertops_by_cell[cell] = station
+	
+	# auto sets up the friendly chef's navigation region based on colliders (layer 1)
+	$FChefNavigationRegion.bake_navigation_polygon()
 
 	_place_starting_items(countertops_by_cell)
 
@@ -147,7 +151,7 @@ func _place_starting_items(countertops_by_cell: Dictionary[Vector2i, Countertop]
 
 
 # quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead.
-# better implementation could be returning to the main menu screen or pausing
+# better implementation could be pausing or returning to the main menu
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()

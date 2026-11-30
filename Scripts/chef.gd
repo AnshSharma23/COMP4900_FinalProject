@@ -64,12 +64,15 @@ func _hold_item(item: usable_object) -> void:
 func _drop_held_item(item: Node2D) -> void:
 	held_item_slot.remove_child(item)
 	get_tree().root.add_child(item)
+
 	if item is usable_object:
+		item.container = null
 		item.visual_colission_reset_to_world()
 		item.floor_debris = true
 		if item is Food:
 			item.food_dirty()
-	# place the object in front of the player instead of on top
+
+	# drop objects at a distance in front of the player
 	var forward := Vector2.UP.rotated(global_rotation)
 	item.global_position = global_position + (DROP_DIST * forward)
 	item.rotation = 0.0

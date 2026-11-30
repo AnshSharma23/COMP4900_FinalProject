@@ -55,6 +55,7 @@ func GetIdleSpot():
 		return null
 	return idles.pick_random()
 
+# should path to the correct cutboard based on foodtype, implement later
 func GetEmptyCuttingBoard(type: Food.FoodTypes):
 	for c in stations:
 		if not c.held_item.is_empty():
