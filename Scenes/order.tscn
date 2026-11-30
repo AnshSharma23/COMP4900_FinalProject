@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://01nngrqr32h6"]
 
 [ext_resource type="Script" uid="uid://juj2wa4xula0" path="res://Scripts/order.gd" id="1_vwbfx"]
+[ext_resource type="Texture2D" uid="uid://df64450ybofpt" path="res://assets/Sheet.png" id="2_fnvfm"]
 [ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="2_vdalh"]
 [ext_resource type="Texture2D" uid="uid://cllbifm2s0ll7" path="res://assets/star.png" id="3_xeqm4"]
 
@@ -16,9 +17,15 @@ one_shot = true
 [node name="UI" type="CanvasGroup" parent="." unique_id=2042517159]
 position = Vector2(16, 0)
 
+[node name="Sheet" type="Sprite2D" parent="UI" unique_id=643984335]
+position = Vector2(120, 32)
+scale = Vector2(0.81249994, 0.15885417)
+texture = ExtResource("2_fnvfm")
+
 [node name="MealTitle" type="RichTextLabel" parent="UI" unique_id=1347525393]
 offset_right = 96.0
 offset_bottom = 26.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = "MealTitle"
@@ -87,6 +94,7 @@ expand_mode = 1
 offset_left = 96.0
 offset_right = 184.0
 offset_bottom = 23.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 text = "$"
 horizontal_alignment = 2

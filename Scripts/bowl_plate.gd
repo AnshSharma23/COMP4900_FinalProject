@@ -44,14 +44,16 @@ func clear_food():
 	$ObjectSprite/CaesarSalad/component_chicken.visible = false
 	$ObjectSprite/CaesarSalad/component_cheese.visible = false
 	
-	$ObjectSprite/BahnMi/component_bread.visible = false
-	$ObjectSprite/BahnMi/component_pork.visible = false
-	$ObjectSprite/BahnMi/component_cucumber.visible = false
-	$ObjectSprite/BahnMi/component_carrot.visible = false
+	$ObjectSprite/BanhMi/component_bread.visible = false
+	$ObjectSprite/BanhMi/component_pork.visible = false
+	$ObjectSprite/BanhMi/component_cucumber.visible = false
+	$ObjectSprite/BanhMi/component_carrot.visible = false
 	
 	$ObjectSprite/MealRuined/component_ruined.visible = false
 	
 	$ObjectSprite/CaesarSalad/component_full.visible = false
+	$ObjectSprite/Pasta/component_full.visible = false
+	$ObjectSprite/BanhMi/component_full.visible = false
 	
 	completed = false
 	meal_type = Meal.NONE;
@@ -163,51 +165,63 @@ func check_BanhMi() -> bool:
 				
 				if meal_type == Meal.NONE || meal_type == Meal.BanhMi:
 					meal_type = Meal.BanhMi;
-					$ObjectSprite/BahnMi/component_pork.visible = true
+					$ObjectSprite/BanhMi/component_pork.visible = true
 					if !f.cooked:
-						$ObjectSprite/BahnMi/component_pork.modulate = Color.HOT_PINK
+						$ObjectSprite/BanhMi/component_pork.modulate = Color.HOT_PINK
+					else:
+						$ObjectSprite/BanhMi/component_pork.modulate = Color(0.82, 0.62, 0.549)
 					
 				else:
 					meal_type = Meal.RUINED;
 		if f.item == Food.Item.Carrot:
-			if f.washed && f.cut:
+			if f.cut:
 				#washed_carrot = true
 				cut_carrot = true;
 				
 				if meal_type == Meal.NONE || meal_type == Meal.BanhMi:
 					meal_type = Meal.BanhMi;
-					$ObjectSprite/BahnMi/component_carrot.visible = true
+					$ObjectSprite/BanhMi/component_carrot.visible = true
 					if !f.washed:
-						$ObjectSprite/BahnMi/component_carrot.modulate = Color.CHOCOLATE
+						$ObjectSprite/BanhMi/component_carrot.modulate = Color.CHOCOLATE
+					else:
+						$ObjectSprite/BanhMi/component_carrot.modulate = Color(0.788, 0.447, 0.106)
 							
 				else:
 					meal_type = Meal.RUINED;
 
 		if f.item == Food.Item.Cucumber:
-			if f.washed && f.cut:
+			if f.cut:
 				#washed_cucumber = true
 				cut_cucumber = true;
 				
 				if meal_type == Meal.NONE || meal_type == Meal.BanhMi:
 					meal_type = Meal.BanhMi;
-					$ObjectSprite/BahnMi/component_cucumber.visible = true
+					$ObjectSprite/BanhMi/component_cucumber.visible = true
 					if !f.washed:
-						$ObjectSprite/BahnMi/component_cucumber.modulate = Color.DARK_OLIVE_GREEN
+						$ObjectSprite/BanhMi/component_cucumber.modulate = Color.DARK_OLIVE_GREEN
+					else:
+						$ObjectSprite/BanhMi/component_cucumber.modulate = Color(0.439, 0.612, 0.059)
 						
 				else:
 					meal_type = Meal.RUINED;
 		
 		if f.item == Food.Item.Bread:
+				bread = true
 				if meal_type == Meal.NONE || meal_type == Meal.BanhMi:
 					meal_type = Meal.BanhMi;
-					$ObjectSprite/BahnMi/component_bread.visible = true
-					
+					$ObjectSprite/BanhMi/component_bread.visible = true
+					$ObjectSprite/BanhMi/component_bread.modulate = Color(0.639, 0.525, 0.357)
 				else:
 					meal_type = Meal.RUINED;
 		
 			
-	if cut_pork && cut_cucumber && cut_carrot && bread & meal_type == Meal.BanhMi && held_item.size() == 4:
+	if cut_pork && cut_cucumber && cut_carrot && bread && meal_type == Meal.BanhMi && held_item.size() == 4:
 		completed = true;
+		$ObjectSprite/BanhMi/component_bread.visible = false
+		$ObjectSprite/BanhMi/component_carrot.visible = false
+		$ObjectSprite/BanhMi/component_cucumber.visible = false
+		$ObjectSprite/BanhMi/component_pork.visible = false
+		$ObjectSprite/BanhMi/component_full.visible = true
 		return true;
 	else:
 		return false;
@@ -223,6 +237,7 @@ func check_Pasta() -> bool:
 				if meal_type == Meal.NONE || meal_type == Meal.Pasta:
 					meal_type = Meal.Pasta;
 					$ObjectSprite/Pasta/component_tomato.visible = true
+					$ObjectSprite/Pasta/component_tomato.modulate = Color(0.624, 0.204, 0.161)
 				else:
 					meal_type = Meal.RUINED;
 		
@@ -232,8 +247,10 @@ func check_Pasta() -> bool:
 				if meal_type == Meal.NONE || meal_type == Meal.Pasta:
 					meal_type = Meal.Pasta;
 					$ObjectSprite/Pasta/component_pasta.visible = true
-					#if !f.cooked:
-						#$ObjectSprite/Pasta/component_pasta.modulate = Color.DARK_GOLDENROD
+					if !f.cooked:
+						$ObjectSprite/Pasta/component_pasta.modulate = Color.DARK_GOLDENROD
+					else:
+						$ObjectSprite/Pasta/component_pasta.modulate = Color(0.824, 0.733, 0.298)
 					
 				else:
 					meal_type = Meal.RUINED;
@@ -241,6 +258,9 @@ func check_Pasta() -> bool:
 			
 	if cooked_tomato && cooked_pasta && held_item.size() == 2 && meal_type == Meal.Pasta:
 		completed = true;
+		$ObjectSprite/Pasta/component_pasta.visible = false
+		$ObjectSprite/Pasta/component_tomato.visible = false
+		$ObjectSprite/Pasta/component_full.visible = true
 		return true;
 		
 	else:
@@ -263,10 +283,10 @@ func clear_plate() -> void:
 		$ObjectSprite/CaesarSalad/component_lettuce,
 		$ObjectSprite/CaesarSalad/component_chicken,
 		$ObjectSprite/CaesarSalad/component_cheese,
-		$ObjectSprite/BahnMi/component_bread,
-		$ObjectSprite/BahnMi/component_pork,
-		$ObjectSprite/BahnMi/component_cucumber,
-		$ObjectSprite/BahnMi/component_carrot,
+		$ObjectSprite/BanhMi/component_bread,
+		$ObjectSprite/BanhMi/component_pork,
+		$ObjectSprite/BanhMi/component_cucumber,
+		$ObjectSprite/BanhMi/component_carrot,
 	]
 	for comp in components:
 		comp.visible = false
