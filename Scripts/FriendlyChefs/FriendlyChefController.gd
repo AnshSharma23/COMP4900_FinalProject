@@ -7,7 +7,7 @@ const TIMEOUT = false
 
 @export var speed: float
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
-@onready var manager: StationManager = %StationManager
+var manager: StationManager
 
 var moving = false
 var task: ChefTask = ChefTask.Idle
@@ -28,9 +28,10 @@ var newIngredient: Food.Item = Food.Item.Cheese
 
 func _ready():
 	add_to_group("chefs")
-	# MoveTo(Vector2(5,-20))
+	manager = get_tree().get_first_node_in_group("station_manager") as StationManager
+	if manager == null:
+		manager = get_node_or_null("%StationManager") as StationManager
 	super._ready()
-	# AssignIngredient.call_deferred(Food.Item.Lettuce)
 	
 ## TEMP
 func _process(delta: float) -> void:
@@ -77,7 +78,7 @@ func BuildTaskList():
 	match task:
 		ChefTask.Ingredient:
 			var holding: bool = false
-			if held_item_slot != null:
+			if held_item_slot != null and is_instance_valid(heldItem):
 				if heldItem is Food:
 					print("held is " + str(heldItem.item))
 					if heldItem.item == ingredient:
@@ -135,11 +136,23 @@ func DecideAction():
 	var current: TaskStep = taskList.get(step)
 	print("current task " + str(current))
 	if current == TaskStep.Fetch:
-		GoToStation(manager.GetFridge(ingredient))
+		var fridge = manager.GetFridge(ingredient)
+		if fridge != null:
+			GoToStation(fridge)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Trash:
-		GoToStation(manager.GetTrash())
+		var trash_can = manager.GetTrash()
+		if trash_can != null:
+			GoToStation(trash_can)
+		else:
+			delay = true
+			CheckContinue()
 	elif current == TaskStep.Idle:
-		GoToStation(manager.GetIdleSpot())
+		var idle_spot = manager.GetIdleSpot()
+		if idle_spot != null:
+			GoToStation(idle_spot)
 	elif current == TaskStep.Wash:
 		var station = manager.GetSinkTarget()
 		if station != null:
@@ -157,6 +170,10 @@ func DecideAction():
 			delay = true
 			CheckContinue()
 	elif current == TaskStep.Chop:
+		if not is_instance_valid(heldItem):
+			abandon = true
+			CheckContinue()
+			return
 		var station = manager.GetEmptyCuttingBoard(heldItem.food_type)
 		if station != null:
 			manager.GetBoard(station).AssignBoard(self)
@@ -202,6 +219,8 @@ func CompleteAction():
 	DecideAction()
 	
 func GoToStation(station):
+	if station == null:
+		return
 	print("going to " + station.name)
 	targetStation = station
 	if task != ChefTask.Idle:
@@ -228,13 +247,18 @@ func _physics_process(delta: float):
 		return
 		
 	if delay:
+		moving = false
 		agent.target_position = global_position
 		velocity = Vector2.ZERO
+		agent.avoidance_enabled = false
 		CheckContinue()
+		return
 	
-	# allows changing jobs mid shits
+	# allows changing jobs mid shit
 	if abandon:
 		moving = false
+		velocity = Vector2.ZERO
+		agent.avoidance_enabled = false
 		CheckContinue()
 		return
 		
@@ -244,11 +268,16 @@ func _physics_process(delta: float):
 	
 	var nextPos = agent.get_next_path_position()
 	var dir = global_position.direction_to(nextPos)
-	
-	velocity = dir * speed
-	move_and_slide()
+	var desired_velocity = dir * speed
+	if agent.avoidance_enabled:
+		agent.set_velocity(desired_velocity)
+	else:
+		velocity = desired_velocity
+		move_and_slide()
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
+	if !moving:
+		return
 	velocity = safe_velocity
 	move_and_slide()
 	
@@ -258,6 +287,9 @@ func ArriveAtStation():
 	print("now at " + str(global_position))
 	moving = false
 	agent.avoidance_enabled = false
+
+	if step >= taskList.size():
+		return
 
 	if taskList.get(step) == TaskStep.Fetch:
 		GetFromFridge()
@@ -284,14 +316,22 @@ func GetFromFridge():
 	
 func ThrowOut():
 	if !CheckContinue(): return
+	if not is_instance_valid(heldItem):
+		CompleteAction()
+		return
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
-	_trash_item(heldItem, targetStation as TrashCan)
+	if is_instance_valid(heldItem):
+		_trash_item(heldItem, targetStation as TrashCan)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
 func WashIngredient():
 	if !CheckContinue(): return
+	if not is_instance_valid(heldItem):
+		abandon = true
+		CheckContinue()
+		return
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
 	_place_item_on_station(heldItem, targetStation)
@@ -306,6 +346,10 @@ func WashIngredient():
 	
 func CookIngredient():
 	if !CheckContinue(): return
+	if not is_instance_valid(heldItem):
+		abandon = true
+		CheckContinue()
+		return
 	var cookingItem = heldItem
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
@@ -315,6 +359,10 @@ func CookIngredient():
 	while not cooked:
 		await get_tree().create_timer(5).timeout
 		if !CheckContinue(): return
+		if not is_instance_valid(cookingItem):
+			abandon = true
+			CheckContinue()
+			return
 		if cookingItem.cooked:
 			cooked = true
 	if !CheckContinue(): return
@@ -324,8 +372,11 @@ func CookIngredient():
 	
 func ChopIngredient():
 	if !CheckContinue(): return
-	#print("first check")
 	var board = manager.GetBoard(targetStation)
+	if not (board is CuttingBoard) or not is_instance_valid(heldItem):
+		delay = true
+		CheckContinue()
+		return
 	board.UsingBoard(self)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): 
@@ -336,19 +387,16 @@ func ChopIngredient():
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	#print("second check")
 	_place_item_on_station(heldItem, board)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	#print("third check")
 	board.cut_food() ## TODO add await if delaying cut time
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): 
 		board.DoneUsing()
 		return
-	#print("fourth check")
 	_remove_item_from_station(board)
 	await get_tree().create_timer(GetRandomWait()).timeout
 	board.DoneUsing()
@@ -358,6 +406,10 @@ func PlateIngredient():
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
 	var plate = manager.GetPlate(targetStation)
+	if not (plate is BowlPlate) or not is_instance_valid(heldItem):
+		delay = true
+		CheckContinue()
+		return
 	var item = heldItem
 	_place_item_on_station(heldItem, plate)
 	item.ghost()

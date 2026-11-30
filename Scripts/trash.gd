@@ -5,9 +5,10 @@ class_name TrashCan extends StaticBody2D
 
 # boilerplate
 func _ready() -> void:
-	if %StationManager != null:
-		print(%StationManager.name)
-		%StationManager.AddTrash(self)
+	interactionPoints.station = self
+	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
+	if station_manager != null:
+		station_manager.AddTrash(self)
 
 # boilerplate
 func _process(delta: float) -> void:

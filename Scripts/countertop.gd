@@ -2,9 +2,9 @@ class_name Countertop extends ContainerHolder
 
 func _ready() -> void:
 	super._ready()
-	if %StationManager != null:
-		print(%StationManager.name)
-		%StationManager.AddCounter(self)
+	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
+	if station_manager != null:
+		station_manager.AddCounter(self)
 
 func _process(delta: float) -> void:
 	super._process(delta)

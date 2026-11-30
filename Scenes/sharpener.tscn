@@ -17,7 +17,6 @@ texture_repeat = 1
 texture = ExtResource("2_gxys5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
-scale = Vector2(1.015, 1.015)
 shape = SubResource("RectangleShape2D_43he1")
 
 [node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("3_xc3m1")]

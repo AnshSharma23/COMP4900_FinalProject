@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="2_cvnsp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkp6t"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_g6spl"]
+radius = 12.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w3kou"]
 radius = 14.0
@@ -30,7 +31,7 @@ texture = ExtResource("2_cvnsp")
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 light_mask = 3
 visibility_layer = 3
-shape = SubResource("RectangleShape2D_dkp6t")
+shape = SubResource("CircleShape2D_g6spl")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1175360377]
 radius = 20.0

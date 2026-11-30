@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="4_mt8ew"]
 
 [node name="Usable_Object" unique_id=1798977111 node_paths=PackedStringArray("held_item") instance=ExtResource("1_0f0hj")]
+collision_layer = 3
 script = ExtResource("2_hg6cf")
 type = 0
 held_item = []

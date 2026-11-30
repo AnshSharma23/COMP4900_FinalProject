@@ -42,11 +42,13 @@ func unghost():
 func visual_colission_emplace():
 	scale = Vector2(0.5,0.5)
 	position = Vector2(0,0.5)
+	z_index = 1
 	$CollisionShape2D.disabled = true
 
 # Used when object is not placed on another object and in the world
 func visual_colission_reset_to_world():
 	scale = Vector2(1,1)
+	z_index = 0
 	$CollisionShape2D.disabled = false
 
 # Used for item is held by the player

@@ -1,7 +1,7 @@
 class_name Chef_Player extends Chef
 
-const SPEED := 200.0
-const ROTATION_SPEED := 20.0
+const SPEED := 225.0
+const ROTATION_SPEED := 22.5
 # tune this however you see fit, I just don't wanna wait as long while testing
 const FASTEST_CUT_TIME := 1.5 
 const MIN_SHARPNESS := 0.4
@@ -53,7 +53,7 @@ func _process(delta):
 			_remove_item_from_station(target)
 			
 		elif target is usable_object and target.movable_item:
-			if target.container != null:
+			if target.container != null and target.container.held_item.has(target):
 				_remove_item_from_station(target.container)
 			else:
 				_hold_item(target)
