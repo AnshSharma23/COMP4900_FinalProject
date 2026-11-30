@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_hkgb7"]
 [ext_resource type="Texture2D" uid="uid://5u77cfle13nq" path="res://assets/MealProgress/quarter.png" id="4_xyk3u"]
 [ext_resource type="Texture2D" uid="uid://bfl6mtgxgcha0" path="res://assets/MealProgress/Third.png" id="5_hxfly"]
+[ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="5_ok4uq"]
 [ext_resource type="Texture2D" uid="uid://l5egw5nwc4en" path="res://assets/tomato_pasta_plated.png" id="6_lhldh"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="6_tbs6q"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="7_hxfly"]
@@ -21,12 +22,12 @@ position = Vector2(0, 2)
 scale = Vector2(0.1720795, 0.18165563)
 texture = ExtResource("3_hkgb7")
 
-[node name="BahnMi" type="Node2D" parent="ObjectSprite" index="0" unique_id=457544961]
+[node name="BanhMi" type="Node2D" parent="ObjectSprite" index="0" unique_id=457544961]
 scale = Vector2(5, 5)
 
-[node name="component_bread" type="TextureRect" parent="ObjectSprite/BahnMi" index="0" unique_id=1901540442]
+[node name="component_bread" type="TextureRect" parent="ObjectSprite/BanhMi" index="0" unique_id=1901540442]
 visible = false
-modulate = Color(0.64108783, 0.52410996, 0.35821465, 1)
+modulate = Color(0.6392157, 0.5254902, 0.35686275, 1)
 offset_left = -17.4338
 offset_top = -15.615749
 offset_right = 46.178402
@@ -36,9 +37,9 @@ texture = ExtResource("4_xyk3u")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="component_cucumber" type="TextureRect" parent="ObjectSprite/BahnMi" index="1" unique_id=1226276544]
+[node name="component_cucumber" type="TextureRect" parent="ObjectSprite/BanhMi" index="1" unique_id=1226276544]
 visible = false
-modulate = Color(0.440041, 0.6102272, 0.05723635, 1)
+modulate = Color(0.4392157, 0.6117647, 0.05882353, 1)
 offset_left = -14.4338
 offset_top = -15.615749
 offset_right = 49.178402
@@ -49,9 +50,9 @@ expand_mode = 1
 flip_h = true
 metadata/_edit_use_anchors_ = true
 
-[node name="component_carrot" type="TextureRect" parent="ObjectSprite/BahnMi" index="2" unique_id=1308904289]
+[node name="component_carrot" type="TextureRect" parent="ObjectSprite/BanhMi" index="2" unique_id=1308904289]
 visible = false
-modulate = Color(0.789597, 0.44657463, 0.10586243, 1)
+modulate = Color(0.7882353, 0.44705883, 0.105882354, 1)
 offset_left = -17.433802
 offset_top = -17.61575
 offset_right = 46.1784
@@ -62,9 +63,9 @@ expand_mode = 1
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
-[node name="component_pork" type="TextureRect" parent="ObjectSprite/BahnMi" index="3" unique_id=1458439235]
+[node name="component_pork" type="TextureRect" parent="ObjectSprite/BanhMi" index="3" unique_id=1458439235]
 visible = false
-modulate = Color(0.8186455, 0.6176556, 0.5501273, 1)
+modulate = Color(0.81960785, 0.61960787, 0.54901963, 1)
 offset_left = -14.4338
 offset_top = -17.61575
 offset_right = 49.178402
@@ -76,7 +77,7 @@ flip_h = true
 flip_v = true
 metadata/_edit_use_anchors_ = true
 
-[node name="component_full" type="TextureRect" parent="ObjectSprite/BahnMi" index="4" unique_id=940801279]
+[node name="component_full" type="TextureRect" parent="ObjectSprite/BanhMi" index="4" unique_id=940801279]
 visible = false
 texture_filter = 1
 offset_left = -12.784788
@@ -84,6 +85,7 @@ offset_top = -13.211812
 offset_right = 36.952805
 offset_bottom = 33.095596
 scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("5_ok4uq")
 expand_mode = 1
 
 [node name="Pasta" type="Node2D" parent="ObjectSprite" index="1" unique_id=1875920359]
@@ -91,7 +93,7 @@ scale = Vector2(5, 5)
 
 [node name="component_pasta" type="TextureRect" parent="ObjectSprite/Pasta" index="0" unique_id=320075722]
 visible = false
-modulate = Color(0.8241242, 0.73482084, 0.29729283, 1)
+modulate = Color(0.8235294, 0.73333335, 0.29803923, 1)
 offset_left = -17.433802
 offset_top = -15.41378
 offset_right = 46.1784
@@ -103,7 +105,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="component_tomato" type="TextureRect" parent="ObjectSprite/Pasta" index="1" unique_id=1815848880]
 visible = false
-modulate = Color(0.6229678, 0.2028771, 0.1590265, 1)
+modulate = Color(0.62352943, 0.20392157, 0.16078432, 1)
 offset_left = -15.4338
 offset_top = -15.41378
 offset_right = 48.1784

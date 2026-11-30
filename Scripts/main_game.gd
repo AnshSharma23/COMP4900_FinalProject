@@ -67,8 +67,8 @@ func _process(delta: float) -> void:
 	current_rating = $OrderManager.current_rating
 	all_feedback = $OrderManager.mistake_history
 	
-	if not all_feedback.is_empty():
-		feedback_updated.emit(all_feedback)
+	#if not all_feedback.is_empty():
+		#feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
 	if current_rating <= RATING_FAILURE and !gameOver:

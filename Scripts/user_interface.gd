@@ -9,10 +9,12 @@ var s_c_chicken_t = str(Food.CHICKEN_CUT_SAFE_TEMP)
 var s_w_chicken_t = str(Food.CHICKEN_WHOLE_SAFE_TEMP)
 var s_c_pork_t = str(Food.BEEF_PORK_CUT_SAFE_TEMP)
 var s_w_pork_t = str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)
+var s_pasta_t = str(Food.PASTA_SAFE_TEMP)
+var tomato_sauce_t = str(Food.TOMATO_SAUCE_OPTIMAL_TEMP)
 
 var cookbook_hide = true
 
-var cookbook_pages = []
+var cookbook_pages= []
 var current_page = 0
 
 @onready var playerData = get_tree().get_first_node_in_group("player")
@@ -31,18 +33,33 @@ func _ready() -> void:
 	
 	#Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
-	cookbook_pages.append($Cookbook/MeatSafety)
+	cookbook_pages.append($Cookbook/TemperatureSafety)
+	cookbook_pages.append($Cookbook/Conaminants)
+	cookbook_pages.append($Cookbook/CaesarSaladAssembly)
+	cookbook_pages.append($Cookbook/BanhMiAssembly)
+	cookbook_pages.append($Cookbook/PastaAssembly)
+	cookbook_pages.append($Cookbook/Mistakes)
+	cookbook_pages.append($Cookbook/CuttingBoards)
+	
+	for p in cookbook_pages:
+		p.visible = false
+	cookbook_pages.get(0).visible = true
+	
+	
 
 	# preset visibility so I can still see stuff in the inspector
 	$GameOver/Label.visible = false
 	thermometerDisplay.visible = false
 	
 	#Set temperature strings
-	$Cookbook/MeatSafety/SafeTemps.text = "Safe To Eat Temperatures:
-	Cut Chicken = "+s_c_chicken_t+"ºC
-	Whole Chicken = "+s_w_chicken_t+"ºC
+	$Cookbook/TemperatureSafety/SafeTemps.text = "Safe To Eat Temperatures:
+	Cut Chicken Breast = "+s_c_chicken_t+"ºC
+	Whole Chicken Breast = "+s_w_chicken_t+"ºC
 	Cut Pork = "+s_w_pork_t+"ºC
-	Whole Pork Piece = "+s_w_pork_t+"ºC"
+	Whole Pork Piece = "+s_w_pork_t+"ºC
+	Fresh Pasta (Eggs) = "+s_pasta_t+"ºC
+	\nCreating Optimal Tomato Sauce:
+	Tomato Sauce = "+tomato_sauce_t+"ºC"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
