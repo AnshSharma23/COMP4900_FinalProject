@@ -9,9 +9,9 @@ var ownedBy = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
-	if %StationManager != null:
-		print(%StationManager.name)
-		%StationManager.AddSink(self)
+	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
+	if station_manager != null:
+		station_manager.AddSink(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

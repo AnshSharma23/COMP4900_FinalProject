@@ -22,9 +22,10 @@ script = ExtResource("1_gnr8f")
 speed = 150.0
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=805189032]
-target_desired_distance = 2.0
+path_desired_distance = 8.0
+target_desired_distance = 6.0
 avoidance_enabled = true
-radius = 50.0
+radius = 12.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508457587]
 shape = SubResource("RectangleShape2D_4urcr")

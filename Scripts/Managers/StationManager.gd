@@ -19,7 +19,26 @@ var caesarSalad = [Food.Item.Chicken, Food.Item.Lettuce, Food.Item.Cheese]
 var pasta = [Food.Item.Pasta, Food.Item.Tomato]
 var banhMi = [Food.Item.Bread, Food.Item.Pork, Food.Item.Carrot, Food.Item.Cucumber]
 
+# needs to be this instead of "_ready()" so it's added to the group before objects link to it
+func _enter_tree() -> void:
+	add_to_group("station_manager")
+
+func register_station(node: Node) -> void:
+	if node is FoodSpawner:
+		AddFridge(node)
+	elif node is Countertop:
+		AddCounter(node)
+	elif node is Stove:
+		AddStove(node)
+	elif node is Sink:
+		AddSink(node)
+	elif node is TrashCan:
+		AddTrash(node)
+
 func GetFridge(food: Food.Item):
+	if spawners.is_empty():
+		print("ERROR: no fridges registered")
+		return null
 	for f in spawners:
 		if f.food_item == food:
 			return f
@@ -27,28 +46,22 @@ func GetFridge(food: Food.Item):
 	return spawners.get(0)
 
 func GetTrash():
+	if trash.is_empty():
+		return null
 	return trash.pick_random()
 	
 func GetIdleSpot():
-	#var unoccupied = []
-	#for spot in idles:
-		#if spot.occupied == false:
-			#unoccupied.append(spot)
-	#var idle = unoccupied.pick_random()
-	#idle.occupied = true ##TODO set to false when they leave
-	#return idle
+	if idles.is_empty():
+		return null
 	return idles.pick_random()
 
 func GetEmptyCuttingBoard(type: Food.FoodTypes):
 	for c in stations:
-		print("item count: " + str(c.held_item.size()))
 		if not c.held_item.is_empty():
-			print("not empty")
 			if c.held_item.get(0) is CuttingBoard:
-				if c.held_item.get(0).held_item.is_empty():
+				var board := c.held_item.get(0) as CuttingBoard
+				if board.held_item.is_empty() and board.usedBy == null:
 					return c
-			else:
-				print("not cutting board - " + c.held_item.get(0).get_script().get_global_name())
 	print("no cutting board found")
 	return null
 	
@@ -59,6 +72,8 @@ func GetEmptyStove():
 	return null
 
 func GetBoard(station):
+	if station == null or station.held_item.is_empty():
+		return null
 	return station.held_item.get(0)
 
 func GetPlateTarget(ing: Food.Item):
@@ -67,6 +82,7 @@ func GetPlateTarget(ing: Food.Item):
 		if CheckFoodMatch(c.held_item.get(0) as BowlPlate, ing):
 			return c
 	print("no plate found")
+	return null
 
 func GetSinkTarget():
 	for s in sinks:
@@ -75,6 +91,8 @@ func GetSinkTarget():
 	return null
 
 func GetPlate(station):
+	if station == null or station.held_item.is_empty():
+		return null
 	return station.held_item.get(0)
 	
 func GetPlatesInOrder():
@@ -82,10 +100,13 @@ func GetPlatesInOrder():
 	for c in stations:
 		if not c.held_item.is_empty():
 			if c.held_item.get(0) is BowlPlate:
-				var i = 0
+				var c_plate := c.held_item.get(0) as BowlPlate
+				var i = plates.size()
 				for p in plates.size():
-					if plates.held_item.get(p).held_item.size() <= c.held_item.size():
+					var p_plate := plates[p].held_item.get(0) as BowlPlate
+					if p_plate.held_item.size() <= c_plate.held_item.size():
 						i = p
+						break
 				plates.insert(i, c)
 	return plates
 	
@@ -123,21 +144,28 @@ func CheckFoodMatch(plate: BowlPlate, food: Food.Item):
 	return false
 
 func AddFridge(spawner: FoodSpawner):
-	spawners.append(spawner)
-	print("fridge " + spawner.name + " added")
+	if not spawners.has(spawner):
+		spawners.append(spawner)
+		print("fridge " + spawner.name + " added")
 	
 func AddCounter(counter: Countertop):
-	stations.append(counter)
-	print("counter " + counter.name + " added")
+	if counter is SubmissionCountertop:
+		return
+	if not stations.has(counter):
+		stations.append(counter)
+		print("counter " + counter.name + " added")
 
 func AddStove(stove: Stove):
-	stoves.append(stove)
-	print("stove " + stove.name + " added")
+	if not stoves.has(stove):
+		stoves.append(stove)
+		print("stove " + stove.name + " added")
 	
 func AddSink(sink: Sink):
-	sinks.append(sink)
-	print("sink " + sink.name + " added")
+	if not sinks.has(sink):
+		sinks.append(sink)
+		print("sink " + sink.name + " added")
 	
 func AddTrash(can: TrashCan):
-	trash.append(can)
-	print("trash " + can.name + " added")
+	if not trash.has(can):
+		trash.append(can)
+		print("trash " + can.name + " added")

@@ -10,9 +10,9 @@ func _ready() -> void:
 	if preview_texture:
 		$PreviewSprite.texture = preview_texture
 	interactionPoints.station = self
-	if %StationManager != null:
-		print(%StationManager.name)
-		%StationManager.AddFridge(self)
+	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
+	if station_manager != null:
+		station_manager.AddFridge(self)
 
 # Main functionality, spawns food for the player
 func spawn_food() -> Food:

@@ -14,9 +14,9 @@ var ownedBy: Chef = null
 
 func _ready() -> void:
 	super._ready()
-	if %StationManager != null:
-		print(%StationManager.name)
-		%StationManager.AddStove(self)
+	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
+	if station_manager != null:
+		station_manager.AddStove(self)
 	$PanSprite.self_modulate = Color(0.6, 0.6, 0.6) # init color, dull
 
 func _process(delta: float) -> void:

@@ -9,21 +9,24 @@ class_name ContainerHolder extends usable_object
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
+	if interactionPoints != null:
+		interactionPoints.station = self
 	for item in held_item:
-		item.container = self
+		if is_instance_valid(item):
+			item.container = self
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
 	for f in held_item:
-		if f is usable_object:
+		if is_instance_valid(f) and f is usable_object:
 			# Contaminate self
 			if f.salmonella: self.salmonella = true
 			if f.e_coli: self.e_coli = true
 			if f.floor_debris: self.floor_debris = true
 	
 	for f in held_item:
-		if f is usable_object:
+		if is_instance_valid(f) and f is usable_object:
 			# Contaminate held objects
 			if self.salmonella: f.salmonella = true
 			if self.e_coli: f.e_coli = true

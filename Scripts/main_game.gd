@@ -1,6 +1,10 @@
 extends Node2D
 
 @onready var ui: Node2D = $UserInterface
+@onready var floor_tiles: TileMapLayer = $KitchenMap/FloorTiles
+@onready var station_tiles: TileMapLayer = $KitchenMap/StationTiles
+@onready var starting_items: Node2D = $StartingItems
+@onready var station_manager: StationManager = $StationManager
 
 # Signals
 signal orders_updated(has_active_orders)
@@ -54,8 +58,8 @@ func _ready() -> void:
 	rating_updated.emit(current_rating)
 	feedback_updated.emit(all_feedback)
 
-	# place all the starting items on countertops
-	_place_starting_items()
+	# helper for tilemap setup
+	_initialize_kitchen_map()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -64,7 +68,7 @@ func _process(delta: float) -> void:
 	current_rating = $OrderManager.current_rating
 	all_feedback = $OrderManager.mistake_history
 	
-	if !all_feedback.is_empty:
+	if not all_feedback.is_empty():
 		feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
@@ -88,18 +92,63 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 
 
-# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead
+# Sets up navigation, station registration, autocomputed InteractionPoints, and places StaringItems
+func _initialize_kitchen_map() -> void:
+	# deferred instantiation to prevent errors
+	await get_tree().process_frame
+
+	# temporary workaround until I make scenes for submission countertops and individual food spawners
+	var non_tilemap_stations: Array[Node2D] = []
+	for group_name in ["TempSpawners", "SubmissionCTopGroup"]:
+		var container := get_node_or_null(group_name)
+		if container == null:
+			continue
+		for child in container.get_children():
+			if child is Node2D and (child is StaticBody2D or child is ContainerHolder or child is FoodSpawner):
+				non_tilemap_stations.append(child)
+
+	# exclude non-tilemap stations from FloorTiles navigation
+	var extra_blocked: Array[Vector2i] = []
+	for station in non_tilemap_stations:
+		extra_blocked.append(floor_tiles.local_to_map(floor_tiles.to_local(station.global_position)))
+	if floor_tiles.has_method("set_extra_blocked_cells"):
+		floor_tiles.set_extra_blocked_cells(extra_blocked)
+
+	var all_stations: Array[Node2D] = []
+	for child in station_tiles.get_children():
+		if child is Node2D:
+			all_stations.append(child)
+	all_stations.append_array(non_tilemap_stations)
+
+	# register and setup interaction points for stations
+	var countertops_by_cell: Dictionary[Vector2i, Countertop] = {}
+	for station in all_stations:
+		station_manager.register_station(station)
+		var ip := station.get_node_or_null("InteractionPoints")
+		if ip != null and ip.has_method("compute_valid_points"):
+			ip.compute_valid_points(floor_tiles)
+		if station is Countertop:
+			var cell := floor_tiles.local_to_map(floor_tiles.to_local(station.global_position))
+			countertops_by_cell[cell] = station
+
+	_place_starting_items(countertops_by_cell)
+
+
+# Places every item under the StartingItems node onto the countertop at its tile cell
+func _place_starting_items(countertops_by_cell: Dictionary[Vector2i, Countertop]) -> void:
+	if starting_items != null:
+		for item in starting_items.get_children():
+			if item is usable_object:
+				var cell := floor_tiles.local_to_map(floor_tiles.to_local(item.global_position))
+				var countertop := countertops_by_cell.get(cell) as Countertop
+				if countertop != null:
+					countertop.place_item(item)
+				else:
+					push_warning("Starting item '%s' at cell %s is not positioned on top of a countertop." % [item.name, str(cell)])
+
+
+# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead.
 # better implementation could be returning to the main menu screen or pausing
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()
-
-
-# Handles automatically placing items on countertops when the game starts
-func _place_starting_items() -> void:
-	$StandardCTopGroup1/CTop3.place_item($CuttingBoard2)
-	$StandardCTopGroup1/CTop4.place_item($CuttingBoard1)
-	$StandardCTopGroup2/CTop1.place_item($BowlPlate)
-	$StandardCTopGroup2/CTop2.place_item($Chicken)
-	$StandardCTopGroup2/CTop3.place_item($Lettuce)
-	$StandardCTopGroup2/CTop4.place_item($Cheese)
