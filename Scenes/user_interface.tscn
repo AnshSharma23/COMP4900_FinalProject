@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://Scripts/user_interface.gd" id="1_62x38"]
 [ext_resource type="Texture2D" uid="uid://by7gi5vf5jnlq" path="res://assets/rating_unfilled.png" id="2_v7dfl"]
 [ext_resource type="Texture2D" uid="uid://b87q020gm2kcs" path="res://assets/rating_filled.png" id="3_4d574"]
+[ext_resource type="Texture2D" uid="uid://df64450ybofpt" path="res://assets/Sheet.png" id="4_4d574"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="5_7jfck"]
+[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="6_xap2s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
 font_size = 24
@@ -21,6 +24,12 @@ outline_color = Color(0.08, 0.1, 0.12, 0.9)
 
 [sub_resource type="LabelSettings" id="LabelSettings_q3gwp"]
 font_size = 45
+
+[sub_resource type="SystemFont" id="SystemFont_o2krb"]
+font_names = PackedStringArray("Nirmala UI")
+
+[sub_resource type="FontVariation" id="FontVariation_uf5wx"]
+base_font = SubResource("SystemFont_o2krb")
 
 [sub_resource type="LabelSettings" id="LabelSettings_ga8is"]
 font_size = 42
@@ -124,27 +133,171 @@ label_settings = SubResource("LabelSettings_q3gwp")
 metadata/_edit_use_anchors_ = true
 
 [node name="Cookbook" type="CanvasLayer" parent="." unique_id=1063443188]
+offset = Vector2(0, 245)
+transform = Transform2D(1, 0, 0, 1, 0, 245)
 
-[node name="Label" type="RichTextLabel" parent="Cookbook" unique_id=1213899514]
+[node name="Sheet" type="Sprite2D" parent="Cookbook" unique_id=391606119]
+position = Vector2(1166.4922, 586)
+scale = Vector2(0.6184692, 0.5164737)
+texture = ExtResource("4_4d574")
+
+[node name="Title" type="RichTextLabel" parent="Cookbook" unique_id=263574149]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -276.0
-offset_top = -120.0
-offset_right = -101.66675
-offset_bottom = -46.0
+offset_left = -210.0
+offset_top = -263.0
+offset_right = -16.0
+offset_bottom = -239.66666
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(1.5, 1.5)
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
 theme_override_font_sizes/normal_font_size = 12
-text = "<<< Player 1 Controls >>>
-'WASD' = Move
-'E' = Pickup / Drop
-'Q' = Interact / Disinfect"
-horizontal_alignment = 2
-vertical_alignment = 2
+text = "[H] Cookbook Guide (X/Y)"
+horizontal_alignment = 1
+
+[node name="Controls" type="Node2D" parent="Cookbook" unique_id=1906331470]
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/Controls" unique_id=103165093]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 476.0
+offset_right = 1265.0
+offset_bottom = 502.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/bold_font_size = 12
+text = " Player 1 Controls"
+horizontal_alignment = 1
+
+[node name="1PControls" type="RichTextLabel" parent="Cookbook/Controls" unique_id=1213899514]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1069.0
+offset_top = 499.0
+offset_right = 1265.0
+offset_bottom = 572.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
+theme_override_font_sizes/normal_font_size = 12
+text = "[W,A,S,D] = Move
+[E] = Pickup / Drop
+[Q] = Interact / Disinfect"
+
+[node name="MeatSafety" type="Node2D" parent="Cookbook" unique_id=1837166994]
+visible = false
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/MeatSafety" unique_id=709887903]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 476.0
+offset_right = 1265.0
+offset_bottom = 502.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/bold_font_size = 12
+text = " Meat Safety"
+horizontal_alignment = 1
+
+[node name="SafeTemps" type="RichTextLabel" parent="Cookbook/MeatSafety" unique_id=234364172]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1069.0
+offset_top = 499.0
+offset_right = 1265.0
+offset_bottom = 606.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
+theme_override_font_sizes/normal_font_size = 12
+text = "Safe To Eat Temperatures:
+Cut Chicken  = 74.0ºC
+Whole Chicken  = 78.0ºC
+Cut Pork = 71.0ºC
+Whole Pork Piece = 71.0ºC"
+
+[node name="Conaminants" type="Node2D" parent="Cookbook/MeatSafety" unique_id=1004570734]
+position = Vector2(1079, 634)
+
+[node name="Names" type="RichTextLabel" parent="Cookbook/MeatSafety/Conaminants" unique_id=1143424627]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -14.0
+offset_right = 184.0
+offset_bottom = 74.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
+theme_override_font_sizes/normal_font_size = 12
+text = " = Salmonella (On Chicken)
+
+= E.Coli (On Pork)
+
+= Dirty (Unwashed Food/Floor)
+"
+
+[node name="Salmoella" type="Sprite2D" parent="Cookbook/MeatSafety/Conaminants" unique_id=1739646009]
+position = Vector2(-2, -2)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("5_7jfck")
+
+[node name="E_Coli" type="Sprite2D" parent="Cookbook/MeatSafety/Conaminants" unique_id=1444243772]
+position = Vector2(-2, 28)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("6_xap2s")
+
+[node name="Dirt" type="Sprite2D" parent="Cookbook/MeatSafety/Conaminants" unique_id=1488839382]
+modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
+position = Vector2(0.4999504, 62.500023)
+scale = Vector2(0.9062516, 0.65624857)
+texture = ExtResource("5_7jfck")
+flip_h = true
+flip_v = true
+
+[node name="Ensure" type="RichTextLabel" parent="Cookbook/MeatSafety" unique_id=1098006917]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 585.0
+offset_right = 1265.0
+offset_bottom = 619.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+text = ">Check Meat With Thermometer
+>Wash All Produce Before Use"
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 
@@ -174,6 +327,7 @@ offset_right = 171.0
 offset_bottom = 145.0
 
 [node name="RecentFeedback" type="CanvasLayer" parent="." unique_id=2143239404]
+visible = false
 
 [node name="Feedback" type="RichTextLabel" parent="RecentFeedback" unique_id=1617693440]
 anchors_preset = 6
@@ -191,3 +345,10 @@ theme_override_font_sizes/normal_font_size = 12
 text = "Order Feedback"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="TextTimer" type="Timer" parent="RecentFeedback" unique_id=2000105498]
+wait_time = 12.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="RecentFeedback/TextTimer" to="." method="_on_text_timer_timeout"]
