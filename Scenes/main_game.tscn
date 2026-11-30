@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_4srsv"]
+[ext_resource type="PackedScene" uid="uid://hv8beo17jycu" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://Scenes/food_spawner.tscn" id="11_02kkc"]
 [ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_an1vu"]
@@ -18,20 +19,18 @@
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
 [ext_resource type="PackedScene" uid="uid://b43xoqq4ywoqg" path="res://Scenes/sharpener.tscn" id="15_gpk8t"]
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://Scenes/order_manager.tscn" id="15_ordmg"]
-[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/countertop.tscn" id="16_borgi"]
-[ext_resource type="Script" uid="uid://dyrt8ufdhvhh4" path="res://Scripts/submission_countertop.gd" id="16_vc13p"]
-[ext_resource type="Texture2D" uid="uid://dj3exfiklqns" path="res://assets/beef_raw_whole.png" id="19_0bxlt"]
+[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/Countertops/countertop.tscn" id="16_borgi"]
 [ext_resource type="Texture2D" uid="uid://c7063ft78uokw" path="res://assets/pork_raw_whole.png" id="19_58qbg"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
 [ext_resource type="Script" uid="uid://talolwwiiy0i" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
 [ext_resource type="Texture2D" uid="uid://bsgnhe1vial4i" path="res://assets/carrot_whole.png" id="23_gnsnf"]
 [ext_resource type="Texture2D" uid="uid://f0dbrex7mg3d" path="res://assets/cucumber_whole.png" id="24_3bgrf"]
-[ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="25_vt8ts"]
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="26_vt8ts"]
 [ext_resource type="Texture2D" uid="uid://cg0tfmjhieme2" path="res://assets/bread_whole.png" id="27_bbjgr"]
 [ext_resource type="Texture2D" uid="uid://cpfkfg32iqo5f" path="res://assets/pasta_dry.png" id="27_jbexl"]
 [ext_resource type="FontFile" uid="uid://bfu1qn5osxaio" path="res://assets/fonts/DansHandWriting.ttf" id="30_sgmg2"]
+[ext_resource type="Texture2D" uid="uid://dj3exfiklqns" path="res://assets/beef_raw_whole.png" id="31_beef1"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_w3kou"]
 vertices = PackedVector2Array(308, 852, 204, 852, 204, 492, 308, 492, 788, 468, 788, 564, 756, 564, 716, 524, 716, 468, 780, 396, 684, 780, 684, 724, 756, 692, 756, 812, 748.2422, 819.7578, 691.7578, 819.7578, 364, 396, 364, 364, 371.7578, 364, 371.7578, 396.2422, 428.2422, 396.2422, 428.2422, 364, 436, 364, 436, 396, 780, 364, 1076, 364, 1076, 404, 1044, 404, 1044, 435.7578, 1011.7578, 435.7578, 1011.7578, 468, 468, 468, 756, 652, 684, 652, 684, 596, 468, 524, 468, 596, 842, 694, 812, 652, 812, 650, 842, 650, 854, 694, 842, 620, 854, 620, 854, 650, 906, 650, 906, 620, 908, 620, 908, 564, 844, 564, 844, 554, 874, 554, 874, 524, 886, 524, 886, 554, 938, 554, 916, 564, 938, 524, 950, 524, 950, 554, 1002, 554, 1002, 524, 1076, 524, 1076, 564, 916, 620, 918, 620, 918, 650, 906, 694, 970, 650, 970, 620, 1076, 620, 1076, 724, 970, 724, 970, 694, 918, 694, 918, 724, 906, 724, 854, 724, 842, 724, 812, 694, 812, 692, 842, 822, 812, 812, 812, 810, 842, 810, 854, 822, 842, 780, 854, 780, 854, 810, 906, 810, 906, 780, 1076, 780, 1076, 852, 906, 852, 906, 822, 854, 852, 842, 852, 812, 822, 812, 820, 756, 820, 756, 852, 748.2422, 852, 691.7578, 852, 428.2422, 852, 428.2422, 819.7578, 468, 780, 371.7578, 819.7578, 371.7578, 820, 364, 820, 364, 812, 396, 812, 396, 468, 364, 468, 364, 436, 204, 436, 204, 364, 308, 396, 308, 364, 468, 652, 468, 724)
@@ -112,22 +111,117 @@ sources/0 = SubResource("TileSetAtlasSource_58qbg")
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0bxlt"]
 resource_name = "station_scenemap"
 scenes/1/scene = ExtResource("16_borgi")
+scenes/2/scene = ExtResource("9_jbexl")
 scenes/3/scene = ExtResource("15_gpk8t")
 scenes/4/scene = ExtResource("11_an1vu")
 scenes/5/scene = ExtResource("9_4srsv")
 scenes/6/scene = ExtResource("10_mf81u")
+scenes/7/scene = ExtResource("11_02kkc")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_chicken"]
+resource_name = "spawner_chicken"
+texture = ExtResource("12_jgkyn")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_cheese"]
+resource_name = "spawner_cheese"
+texture = ExtResource("14_an1vu")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 11
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_beef"]
+resource_name = "spawner_beef"
+texture = ExtResource("31_beef1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 1
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_pork"]
+resource_name = "spawner_pork"
+texture = ExtResource("19_58qbg")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 2
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_lettuce"]
+resource_name = "spawner_lettuce"
+texture = ExtResource("13_qpaub")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 3
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_carrot"]
+resource_name = "spawner_carrot"
+texture = ExtResource("23_gnsnf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 5
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_tomato"]
+resource_name = "spawner_tomato"
+texture = ExtResource("26_vt8ts")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 6
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_cucumber"]
+resource_name = "spawner_cucumber"
+texture = ExtResource("24_3bgrf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 7
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_bread"]
+resource_name = "spawner_bread"
+texture = ExtResource("27_bbjgr")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 8
+0:0/0/custom_data_1 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_pasta"]
+resource_name = "spawner_pasta"
+texture = ExtResource("27_jbexl")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/custom_data_0 = 10
+0:0/0/custom_data_1 = true
 
 [sub_resource type="TileSet" id="TileSet_gnsnf"]
 tile_size = Vector2i(32, 32)
+custom_data_layer_0/name = "food_item"
+custom_data_layer_0/type = 2
+custom_data_layer_1/name = "is_spawner"
+custom_data_layer_1/type = 1
 sources/0 = SubResource("TileSetScenesCollectionSource_0bxlt")
+sources/1 = SubResource("TileSetAtlasSource_spawner_chicken")
+sources/2 = SubResource("TileSetAtlasSource_spawner_beef")
+sources/3 = SubResource("TileSetAtlasSource_spawner_pork")
+sources/4 = SubResource("TileSetAtlasSource_spawner_lettuce")
+sources/5 = SubResource("TileSetAtlasSource_spawner_carrot")
+sources/6 = SubResource("TileSetAtlasSource_spawner_tomato")
+sources/7 = SubResource("TileSetAtlasSource_spawner_cucumber")
+sources/8 = SubResource("TileSetAtlasSource_spawner_bread")
+sources/9 = SubResource("TileSetAtlasSource_spawner_pasta")
+sources/10 = SubResource("TileSetAtlasSource_spawner_cheese")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vvhy6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
 font = ExtResource("30_sgmg2")
-font_size = 18
+font_size = 30
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_vvhy6"]
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 script = ExtResource("1_ykeeq")
@@ -153,13 +247,13 @@ speed = 200.0
 
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 z_index = 5
-position = Vector2(840, 400)
+position = Vector2(840, 424)
 rotation = -1.5707964
 collision_mask = 9
 
 [node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
 z_index = 5
-position = Vector2(840, 448)
+position = Vector2(824, 392)
 rotation = -1.5707964
 collision_mask = 9
 playerNum = 2
@@ -178,11 +272,11 @@ script = ExtResource("22_flr01")
 blocking_layers = [NodePath("../WallTiles"), NodePath("../StationTiles")]
 
 [node name="WallTiles" type="TileMapLayer" parent="KitchenMap" unique_id=1474002086]
-tile_map_data = PackedByteArray("AAACAAAAAAAAAAEAAAACAAEAAAAAAAEAAAACAAIAAAAAAAEAAAACAAMAAAAAAAEAAAACAAQAAAAAAAEAAAACAAUAAAAAAAEAAAACAAYAAAAAAAEAAAACAAcAAAAAAAEAAAACAAgAAAAAAAEAAAACAAkAAAAAAAEAAAACAA0AAAAAAAEAAAACAAwAAAAAAAEAAAACAAsAAAAAAAEAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAeAAoAAAAAAAAAAAAhAAoAAAAAAAAAAAAiAAsAAAAAAAEAAAAiAAwAAAAAAAEAAAAiAA0AAAAAAAEAAAAiAA4AAAAAAAEAAAAiABAAAAAAAAEAAAAiABEAAAAAAAEAAAAiABMAAAAAAAEAAAAiABQAAAAAAAEAAAAiABUAAAAAAAEAAAAiABYAAAAAAAEAAAAiABgAAAAAAAEAAAAiABkAAAAAAAEAAAAiABoAAAAAAAEAAAAKABoAAAAAAAEAAAAKABkAAAAAAAEAAAAKABgAAAAAAAEAAAAKABcAAAAAAAEAAAAKABYAAAAAAAEAAAAKABUAAAAAAAEAAAAKABQAAAAAAAEAAAAKABMAAAAAAAEAAAAKABIAAAAAAAEAAAAKABEAAAAAAAEAAAAKABAAAAAAAAEAAAAKAA8AAAAAAAEAAAAiAAkAAAAAAAEAAAAiAAgAAAAAAAEAAAAiAAcAAAADAAEAAAAiAAYAAAAAAAEAAAAiAAUAAAAAAAEAAAAiAAQAAAAAAAEAAAAiAAMAAAAAAAEAAAAiAAIAAAAAAAEAAAAiAAEAAAAAAAEAAAAiAAAAAAAAAAEAAAAiAAoAAAADAAEAAAAiAA8AAAADAAEAAAAiABcAAAADAAEAAAAiABsAAAADAAIAAAAhABsAAAAAAAAAAAAgABsAAAAAAAAAAAAfABsAAAAAAAAAAAAeABsAAAAAAAAAAAAdABsAAAAAAAAAAAAcABsAAAAAAAAAAAAbABsAAAAAAAAAAAAaABsAAAAAAAAAAAAZABsAAAAAAAAAAAAYABsAAAACAAIAAAAXABsAAAAAAAAAAAAWABsAAAAAAAAAAAAVABsAAAAAAAAAAAAUABsAAAAAAAAAAAATABsAAAAAAAAAAAASABsAAAAAAAAAAAARABsAAAAAAAAAAAAQABsAAAAAAAAAAAAPABsAAAAAAAAAAAAOABsAAAAAAAAAAAANABsAAAAAAAAAAAAMABsAAAAAAAAAAAALABsAAAAAAAAAAAAKABsAAAABAAIAAAACAAoAAAABAAEAAAAKAAoAAAACAAAAAAAKAAsAAAAAAAEAAAAKAA4AAAADAAEAAAADAA4AAAABAAMAAAAEAA4AAAACAAMAAAACAA4AAAABAAIAAAAFAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAGAA4AAAAAAAIAAAAHAA4AAAAAAAIAAAAIAA4AAAAAAAIAAAAYABMAAAAAAAEAAAAYABYAAAAAAAEAAAAYABcAAAABAAEAAAAZABcAAAAAAAAAAAAaABcAAAAAAAAAAAAbABcAAAAAAAAAAAAcABcAAAAAAAAAAAAdABcAAAAAAAAAAAAeABcAAAAAAAAAAAAfABcAAAAAAAAAAAAgABcAAAAAAAAAAAAhABcAAAAAAAAAAAAYABoAAAAAAAEAAAAYABIAAAABAAAAAAAZABIAAAACAAIAAAAaABIAAAAAAAAAAAAZABEAAAAAAAEAAAAZABAAAAAAAAEAAAAZAA8AAAABAAAAAAAaAA8AAAAAAAAAAAAbAA8AAAAAAAAAAAAcAA8AAAAAAAAAAAAdAA8AAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAgAA8AAAAAAAAAAAAhAA8AAAAAAAAAAAAfAAoAAAABAAMAAAAgAAoAAAACAAMAAAADAAwAAAAAAAMAAAADAAsAAAAAAAMAAAAEAAsAAAAAAAMAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAgABIAAAAAAAAAAAAhABIAAAAAAAAAAAAiABIAAAADAAEAAAAYABgAAAAAAAEAAAAhAAcAAAAAAAAAAAAgAAcAAAAAAAAAAAAfAAcAAAAAAAAAAAAeAAcAAAAAAAAAAAAdAAcAAAAAAAAAAAAcAAcAAAAAAAAAAAAbAAcAAAABAAIAAAAbAAYAAAAAAAEAAAAbAAUAAAAAAAEAAAAhAAgAAAAAAAMAAAAbABIAAAAAAAAAAAAhAA4AAAAAAAMAAAAhAA0AAAAAAAMAAAALABoAAAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAEAAAACAAEAAAAAAAEAAAACAAIAAAAAAAEAAAACAAMAAAAAAAEAAAACAAQAAAAAAAEAAAACAAUAAAAAAAEAAAACAAYAAAAAAAEAAAACAAcAAAAAAAEAAAACAAgAAAAAAAEAAAACAAkAAAAAAAEAAAACAA0AAAAAAAEAAAACAAwAAAAAAAEAAAACAAsAAAAAAAEAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAeAAoAAAAAAAAAAAAhAAoAAAAAAAAAAAAiAAsAAAAAAAEAAAAiAAwAAAAAAAEAAAAiAA0AAAAAAAEAAAAiAA4AAAAAAAEAAAAiABAAAAAAAAEAAAAiABEAAAAAAAEAAAAiABMAAAAAAAEAAAAiABQAAAAAAAEAAAAiABUAAAAAAAEAAAAiABYAAAAAAAEAAAAiABgAAAAAAAEAAAAiABkAAAAAAAEAAAAiABoAAAAAAAEAAAAKABoAAAAAAAEAAAAKABkAAAAAAAEAAAAKABgAAAAAAAEAAAAKABcAAAAAAAEAAAAKABYAAAAAAAEAAAAKABUAAAAAAAEAAAAKABQAAAAAAAEAAAAKABMAAAAAAAEAAAAKABIAAAAAAAEAAAAKABEAAAAAAAEAAAAKABAAAAAAAAEAAAAKAA8AAAAAAAEAAAAiAAkAAAAAAAEAAAAiAAgAAAAAAAEAAAAiAAcAAAADAAEAAAAiAAYAAAAAAAEAAAAiAAUAAAAAAAEAAAAiAAQAAAAAAAEAAAAiAAMAAAAAAAEAAAAiAAIAAAAAAAEAAAAiAAEAAAAAAAEAAAAiAAAAAAAAAAEAAAAiAAoAAAADAAEAAAAiAA8AAAADAAEAAAAiABcAAAADAAEAAAAiABsAAAADAAIAAAAhABsAAAAAAAAAAAAgABsAAAAAAAAAAAAfABsAAAAAAAAAAAAeABsAAAAAAAAAAAAdABsAAAAAAAAAAAAcABsAAAAAAAAAAAAbABsAAAAAAAAAAAAaABsAAAAAAAAAAAAZABsAAAAAAAAAAAAYABsAAAACAAIAAAAXABsAAAAAAAAAAAAWABsAAAAAAAAAAAAVABsAAAAAAAAAAAAUABsAAAAAAAAAAAATABsAAAAAAAAAAAASABsAAAAAAAAAAAARABsAAAAAAAAAAAAQABsAAAAAAAAAAAAPABsAAAAAAAAAAAAOABsAAAAAAAAAAAANABsAAAAAAAAAAAAMABsAAAAAAAAAAAALABsAAAAAAAAAAAAKABsAAAABAAIAAAACAAoAAAABAAEAAAAKAAoAAAACAAAAAAAKAAsAAAAAAAEAAAAKAA4AAAADAAEAAAADAA4AAAABAAMAAAAEAA4AAAACAAMAAAACAA4AAAABAAIAAAAFAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAGAA4AAAAAAAIAAAAHAA4AAAAAAAIAAAAIAA4AAAAAAAIAAAAYABMAAAAAAAEAAAAYABYAAAAAAAEAAAAYABcAAAABAAEAAAAZABcAAAAAAAAAAAAaABcAAAAAAAAAAAAbABcAAAAAAAAAAAAcABcAAAAAAAAAAAAdABcAAAAAAAAAAAAeABcAAAAAAAAAAAAfABcAAAAAAAAAAAAgABcAAAAAAAAAAAAhABcAAAAAAAAAAAAYABoAAAAAAAEAAAAYABIAAAABAAAAAAAZABIAAAACAAIAAAAaABIAAAAAAAAAAAAZABEAAAAAAAEAAAAZABAAAAAAAAEAAAAZAA8AAAABAAAAAAAaAA8AAAAAAAAAAAAbAA8AAAAAAAAAAAAcAA8AAAAAAAAAAAAdAA8AAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAgAA8AAAAAAAAAAAAhAA8AAAAAAAAAAAAfAAoAAAABAAMAAAAgAAoAAAACAAMAAAADAAwAAAAAAAMAAAADAAsAAAAAAAMAAAAEAAsAAAAAAAMAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAgABIAAAAAAAAAAAAhABIAAAAAAAAAAAAiABIAAAADAAEAAAAYABgAAAAAAAEAAAAhAAcAAAAAAAAAAAAgAAcAAAAAAAAAAAAfAAcAAAAAAAAAAAAeAAcAAAAAAAAAAAAdAAcAAAAAAAAAAAAcAAcAAAAAAAAAAAAbAAcAAAABAAIAAAAbAAYAAAAAAAEAAAAbAAUAAAAAAAEAAAAhAAgAAAAAAAMAAAAbABIAAAAAAAAAAAAhAA4AAAAAAAMAAAAhAA0AAAAAAAMAAAALABoAAAAAAAMAAAAdAAoAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_ns551")
 
 [node name="StationTiles" type="TileMapLayer" parent="KitchenMap" unique_id=130077583]
-tile_map_data = PackedByteArray("AAAdAAoAAAAAAAAAAQAXAAsAAAAAAAAAAQAWAAsAAAAAAAAAAQATAAsAAAAAAAAAAQASAAsAAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAAAQAQAAsAAAAAAAAABAARAAsAAAAAAAAABAAUAAsAAAAAAAAABAAVAAsAAAAAAAAABAAMAAsAAAAAAAAABgALAA8AAAAAAAAAAQAPAA8AAAAAAAAAAQAQAA8AAAAAAAAAAQARAA8AAAAAAAAAAQASAA8AAAAAAAAAAQATAA8AAAAAAAAAAQAUAA8AAAAAAAAAAQAVAA8AAAAAAAAAAwAPABMAAAAAAAAAAQAQABMAAAAAAAAAAQARABMAAAAAAAAAAQASABMAAAAAAAAAAQATABMAAAAAAAAAAQAUABMAAAAAAAAAAQAPABcAAAAAAAAAAQAQABcAAAAAAAAAAQARABcAAAAAAAAAAQASABcAAAAAAAAAAQATABcAAAAAAAAAAQAUABcAAAAAAAAAAQALABgAAAAAAAAAAQALABcAAAAAAAAAAQALABQAAAAAAAAAAQALABMAAAAAAAAAAQALABAAAAAAAAAAAQALABEAAAAAAAAABQALABIAAAAAAAAABQALABUAAAAAAAAABQALABYAAAAAAAAABQAWABoAAAAAAAAABgAMABoAAAAAAAAABgAgAA4AAAAAAAAABgA=")
+tile_map_data = PackedByteArray("AAAXAAsAAAAAAAAAAQAWAAsAAAAAAAAAAQATAAsAAAAAAAAAAQASAAsAAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAAAQAQAAsAAAAAAAAABAARAAsAAAAAAAAABAAUAAsAAAAAAAAABAAVAAsAAAAAAAAABAAMAAsAAAAAAAAABgALAA8AAAAAAAAAAQAPAA8AAAAAAAAAAQAQAA8AAAAAAAAAAQARAA8AAAAAAAAAAQASAA8AAAAAAAAAAQATAA8AAAAAAAAAAQAUAA8AAAAAAAAAAQAVAA8AAAAAAAAAAwAPABMAAAAAAAAAAQAQABMAAAAAAAAAAQARABMAAAAAAAAAAQASABMAAAAAAAAAAQATABMAAAAAAAAAAQAUABMAAAAAAAAAAQAPABcAAAAAAAAAAQAQABcAAAAAAAAAAQARABcAAAAAAAAAAQASABcAAAAAAAAAAQATABcAAAAAAAAAAQAUABcAAAAAAAAAAQALABgAAAAAAAAAAQALABcAAAAAAAAAAQALABQAAAAAAAAAAQALABMAAAAAAAAAAQALABAAAAAAAAAAAQALABEAAAAAAAAABQALABIAAAAAAAAABQALABUAAAAAAAAABQALABYAAAAAAAAABQAWABoAAAAAAAAABgAMABoAAAAAAAAABgAgAA4AAAAAAAAABgAZAAoAAAAAAAAAAgAaAAoAAAAAAAAAAgAbAAoAAAAAAAAAAgAcAAoAAAAAAAAAAgA=")
 tile_set = SubResource("TileSet_gnsnf")
 
 [node name="StartingItems" type="Node2D" parent="." unique_id=356123399]
@@ -218,109 +312,6 @@ position = Vector2(368, 528)
 position = Vector2(148867, 354)
 orderUI = NodePath("../UserInterface/TempOrders/GridContainer")
 
-[node name="TempSpawners" type="Node2D" parent="." unique_id=388945271 groups=["navigation_polygon_source_geometry_group"]]
-
-[node name="ChickenSpawner" parent="TempSpawners" unique_id=1315647313 instance=ExtResource("11_02kkc")]
-position = Vector2(912, 528)
-preview_texture = ExtResource("12_jgkyn")
-
-[node name="PorkSpawner" parent="TempSpawners" unique_id=1811946630 instance=ExtResource("11_02kkc")]
-position = Vector2(848, 528)
-food_item = 2
-preview_texture = ExtResource("19_58qbg")
-
-[node name="BeefSpawner" parent="TempSpawners" unique_id=109346079 instance=ExtResource("11_02kkc")]
-position = Vector2(976, 528)
-food_item = 1
-preview_texture = ExtResource("19_0bxlt")
-
-[node name="LettuceSpawner" parent="TempSpawners" unique_id=1078897837 instance=ExtResource("11_02kkc")]
-position = Vector2(816, 624)
-food_item = 3
-preview_texture = ExtResource("13_qpaub")
-
-[node name="CarrotSpawner" parent="TempSpawners" unique_id=743995909 instance=ExtResource("11_02kkc")]
-position = Vector2(880, 624)
-food_item = 5
-preview_texture = ExtResource("23_gnsnf")
-
-[node name="CucumberSpawner" parent="TempSpawners" unique_id=1753636000 instance=ExtResource("11_02kkc")]
-position = Vector2(944, 624)
-food_item = 7
-preview_texture = ExtResource("24_3bgrf")
-
-[node name="CheeseSpawner" parent="TempSpawners" unique_id=2020751378 instance=ExtResource("11_02kkc")]
-position = Vector2(816, 720)
-food_item = 11
-preview_texture = ExtResource("14_an1vu")
-
-[node name="CreamSpawner" parent="TempSpawners" unique_id=759565090 instance=ExtResource("11_02kkc")]
-position = Vector2(880, 720)
-food_item = 12
-preview_texture = ExtResource("25_vt8ts")
-
-[node name="BellPepperSpawner" parent="TempSpawners" unique_id=215722016 instance=ExtResource("11_02kkc")]
-position = Vector2(944, 720)
-food_item = 4
-preview_texture = ExtResource("25_vt8ts")
-
-[node name="TomatoSpawner" parent="TempSpawners" unique_id=379139991 instance=ExtResource("11_02kkc")]
-position = Vector2(816, 784)
-food_item = 6
-preview_texture = ExtResource("26_vt8ts")
-
-[node name="PastaSpawner" parent="TempSpawners" unique_id=1237794851 instance=ExtResource("11_02kkc")]
-position = Vector2(880, 784)
-food_item = 10
-preview_texture = ExtResource("27_jbexl")
-
-[node name="BreadSpawner" parent="TempSpawners" unique_id=307045568 instance=ExtResource("11_02kkc")]
-position = Vector2(816, 848)
-food_item = 8
-preview_texture = ExtResource("27_bbjgr")
-
-[node name="TortillaSpawner" parent="TempSpawners" unique_id=431318394 instance=ExtResource("11_02kkc")]
-position = Vector2(880, 848)
-food_item = 9
-preview_texture = ExtResource("25_vt8ts")
-
-[node name="SubmissionCTopGroup" type="Node2D" parent="." unique_id=1527930637 groups=["navigation_polygon_source_geometry_group"]]
-position = Vector2(848, 336)
-
-[node name="SubCTop1" parent="SubmissionCTopGroup" unique_id=443532945 instance=ExtResource("16_borgi")]
-position = Vector2(-32, 0)
-script = ExtResource("16_vc13p")
-
-[node name="EastPoint" parent="SubmissionCTopGroup/SubCTop1/InteractionPoints" parent_id_path=PackedInt32Array(443532945, 177124599) index="1" unique_id=349161425]
-visible = false
-
-[node name="SubCTop2" parent="SubmissionCTopGroup" unique_id=2020045135 instance=ExtResource("16_borgi")]
-position = Vector2(6.1035156e-05, 0)
-script = ExtResource("16_vc13p")
-
-[node name="EastPoint" parent="SubmissionCTopGroup/SubCTop2/InteractionPoints" parent_id_path=PackedInt32Array(2020045135, 177124599) index="1" unique_id=349161425]
-visible = false
-
-[node name="WestPoint" parent="SubmissionCTopGroup/SubCTop2/InteractionPoints" parent_id_path=PackedInt32Array(2020045135, 177124599) index="3" unique_id=116872494]
-visible = false
-
-[node name="SubCTop3" parent="SubmissionCTopGroup" unique_id=1783491054 instance=ExtResource("16_borgi")]
-position = Vector2(32, 0)
-script = ExtResource("16_vc13p")
-
-[node name="WestPoint" parent="SubmissionCTopGroup/SubCTop3/InteractionPoints" parent_id_path=PackedInt32Array(1783491054, 177124599) index="3" unique_id=116872494]
-visible = false
-
-[node name="TempSubmissionCTLabel" type="Label" parent="SubmissionCTopGroup" unique_id=83709853]
-offset_left = -58.0
-offset_top = 16.0
-offset_right = 58.0
-offset_bottom = 33.0
-text = "submit orders here!"
-label_settings = SubResource("LabelSettings_w3kou")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="StationManager" type="Node2D" parent="." unique_id=106363551]
 unique_name_in_owner = true
 script = ExtResource("19_hm1wn")
@@ -341,9 +332,12 @@ script = ExtResource("21_qnvbm")
 scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_vvhy6")
 
-[editable path="SubmissionCTopGroup/SubCTop1"]
-[editable path="SubmissionCTopGroup/SubCTop1/InteractionPoints"]
-[editable path="SubmissionCTopGroup/SubCTop2"]
-[editable path="SubmissionCTopGroup/SubCTop2/InteractionPoints"]
-[editable path="SubmissionCTopGroup/SubCTop3"]
-[editable path="SubmissionCTopGroup/SubCTop3/InteractionPoints"]
+[node name="OrderSubmissionLabel" type="Label" parent="." unique_id=83709853]
+offset_left = 773.0
+offset_top = 352.0
+offset_right = 955.0
+offset_bottom = 384.76
+text = "submit orders here!"
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
+vertical_alignment = 1
