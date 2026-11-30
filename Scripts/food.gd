@@ -3,7 +3,7 @@ class_name Food extends usable_object
 const FRIDGE_TEMP = 0
 const CHICKEN_WHOLE_SAFE_TEMP = 78.0
 const CHICKEN_CUT_SAFE_TEMP = 74.0
-const BEEF_PORK_WHOLE_SAFE_TEMP = 63.0
+const BEEF_PORK_WHOLE_SAFE_TEMP = 71.0
 const BEEF_PORK_CUT_SAFE_TEMP = 71.0 # Technically ground
 const PASTA_SAFE_TEMP = 71.0 
 const TOMATO_SAUCE_OPTIMAL_TEMP = 88.0
@@ -62,6 +62,7 @@ var cuttable = false
 var cookable = false
 
 var cut = false
+var visual_cooked = false
 var cooked = false
 var washed = false
 
@@ -82,6 +83,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
+		
 	check_safe_to_eat()
 
 # Load texture based on the FOOD_TEXTURES const
@@ -91,11 +93,11 @@ func update_sprite() -> void:
 	var has_cut_art := false
 	var has_cooked_art := false
 
-	if cooked and cut and variants.has("cooked_cut"):
+	if visual_cooked and cut and variants.has("cooked_cut"):
 		chosen_texture = variants["cooked_cut"]
 		has_cut_art = true
 		has_cooked_art = true
-	elif cooked and variants.has("cooked_whole"):
+	elif visual_cooked and variants.has("cooked_whole"):
 		chosen_texture = variants["cooked_whole"]
 		has_cooked_art = true
 	elif cut and variants.has("raw_cut"):
@@ -106,7 +108,7 @@ func update_sprite() -> void:
 
 	$ObjectSprite.texture = chosen_texture
 	$ObjectSprite/CUT.visible = cut and not has_cut_art
-	$ObjectSprite/COOK.visible = cooked and not has_cooked_art
+	$ObjectSprite/COOK.visible = visual_cooked and not has_cooked_art
 
 func checked_washed():
 	if clean_level >= 1:
@@ -171,7 +173,10 @@ func food_get_temp() -> float:
 	return temp
 
 func check_cooked_temps():
-	var was_cooked = cooked # check if we should change the sprite
+	var was_cooked = visual_cooked # check if we should change the sprite IF THE OBJECT LOOKS COOKED (does NOT mean it is)
+	
+	if temp >= 55:
+		visual_cooked = true
 
 	if item == Item.Chicken && cut && temp >= CHICKEN_CUT_SAFE_TEMP:
 		cooked = true
@@ -193,7 +198,8 @@ func check_cooked_temps():
 	
 	check_bacteria()
 	
-	if cooked and not was_cooked:
+	if visual_cooked and not was_cooked:
+		print("ABCDEFG")
 		update_sprite()
 	
 func check_bacteria():
