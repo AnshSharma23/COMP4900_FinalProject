@@ -36,7 +36,6 @@ signal feedback_updated(rating_value)
 
 @export var orders = [];
 @export var context_menu = false
-
 @export var gameOver = false
 @export var quota = 200
 

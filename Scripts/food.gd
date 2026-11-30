@@ -83,7 +83,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
-		
 	check_safe_to_eat()
 
 # Load texture based on the FOOD_TEXTURES const
@@ -230,7 +229,6 @@ func initialize_food():
 	$Contaminated/e_coli.visible = false
 	$Contaminated/floor_debris.visible = false
 
-	# switch case (just for good practice)
 	match item:
 		Item.Chicken:
 			#washable = false
@@ -257,35 +255,30 @@ func initialize_food():
 			washable = true
 			cuttable = true
 			cookable = false
-
 			food_dirty()
 
 		Item.Bell_Pepper:
 			washable = true
 			cuttable = true
 			#cookable = true
-
 			food_dirty()
 
 		Item.Carrot:
 			washable = true
 			cuttable = true
 			#cookable = true
-
 			food_dirty()
 
 		Item.Tomato:
 			washable = true
 			cuttable = true
 			cookable = true
-
 			food_dirty()
 
 		Item.Cucumber:
 			washable = true
 			cuttable = true
 			cookable = false
-
 			food_dirty()
 
 		Item.Bread:

@@ -1,14 +1,20 @@
 class_name FoodSpawner extends StaticBody2D
 
 var food_scene: PackedScene = preload("res://Scenes/food.tscn")
+
 @export var food_item: Food.Item = Food.Item.Chicken # default
 @export var preview_texture: Texture2D
+const PANTRY_TEXTURE = preload("res://assets/pantry_unit.png")
 
 @onready var interactionPoints = $InteractionPoints
 
 func _ready() -> void:
+	# setup textures
+	if food_item == Food.Item.Tomato || Food.Item.Bread || Food.Item.Tortilla || Food.Item.Pasta:
+		$ContainerTexture.texture = PANTRY_TEXTURE
 	if preview_texture:
 		$PreviewSprite.texture = preview_texture
+	# ai shit
 	interactionPoints.station = self
 	var station_manager := get_tree().get_first_node_in_group("station_manager") as StationManager
 	if station_manager != null:
