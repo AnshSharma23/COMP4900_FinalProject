@@ -38,6 +38,7 @@ signal feedback_updated(rating_value)
 
 const RATING_FAILURE = 0.9
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 
