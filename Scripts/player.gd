@@ -3,12 +3,12 @@ class_name Chef_Player extends Chef
 const SPEED := 225.0
 const ROTATION_SPEED := 22.5
 # tune this however you see fit, I just don't wanna wait as long while testing
-const FASTEST_CUT_TIME := 1.2
+const FASTEST_CUT_TIME := 1.4
 const MIN_SHARPNESS := 0.4
 
 var UI
 
-var sharpness = 0.4
+var sharpness = 1.0
 var busy = false
 
 var hands_salmonella = false
@@ -240,7 +240,7 @@ func _cut_food(target: CuttingBoard):
 		if self.sharpness <= MIN_SHARPNESS:
 			var nGenerator = RandomNumberGenerator.new()
 			var randint = (nGenerator.randi() % 2)
-			print(randint)
+			# print(randint)
 			if randint == 0:
 				bleeding = true
 				hands_blood = true

@@ -42,8 +42,8 @@ signal feedback_updated(rating_value)
 @export var context_menu = false
 @export var gameOver = false
 @export var quota = 200
+@export var rating_failure = 1.0
 
-const RATING_FAILURE = 0.9
 const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
 
 
@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 		#feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
-	if current_rating <= RATING_FAILURE and !gameOver:
+	if current_rating < rating_failure and !gameOver:
 		$GameTimer.stop()
 	
 	if !gameOver:
@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
 		if !gameOver:
 			gameOver = true
-			if current_rating <= RATING_FAILURE:
+			if current_rating < rating_failure:
 				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
 			elif money_earned < quota:
 				ui.OnGameEnd(false, "Gotta Earn More Money!")

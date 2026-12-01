@@ -330,7 +330,7 @@ unique_name_in_owner = true
 script = ExtResource("19_hm1wn")
 
 [node name="Idle1" type="Area2D" parent="StationManager" unique_id=523825286]
-position = Vector2(648, 712)
+position = Vector2(656, 720)
 script = ExtResource("21_qnvbm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle1" unique_id=1921151533]
@@ -338,7 +338,7 @@ scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_vvhy6")
 
 [node name="Idle2" type="Area2D" parent="StationManager" unique_id=1923319248]
-position = Vector2(833, 422)
+position = Vector2(849, 432)
 script = ExtResource("21_qnvbm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle2" unique_id=162804432]
@@ -346,7 +346,7 @@ scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_vvhy6")
 
 [node name="Idle3" type="Area2D" parent="StationManager" unique_id=335669084]
-position = Vector2(278, 375)
+position = Vector2(304, 368)
 script = ExtResource("21_qnvbm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle3" unique_id=757032943]
