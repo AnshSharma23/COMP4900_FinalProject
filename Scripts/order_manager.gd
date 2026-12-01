@@ -107,6 +107,8 @@ func check_order_submission(given_meal:BowlPlate):
 		recent_order_submission_mistakes.append(given_meal.meal_name)
 		if given_meal.meal_type == BowlPlate.Meal.RUINED:
 			recent_order_submission_mistakes.append("This Is Not A Meal, Throw It In The Trash!")
+		elif !given_meal.completed:
+			recent_order_submission_mistakes.append("This Meal Is Missing Ingredients")
 		else:
 			recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
 		mistake_history.append(recent_order_submission_mistakes)

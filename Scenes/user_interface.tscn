@@ -50,6 +50,7 @@ script = ExtResource("1_62x38")
 [node name="OrderInformation" type="CanvasLayer" parent="." unique_id=1204048602]
 
 [node name="Orders" type="Label" parent="OrderInformation" unique_id=314165097]
+visible = false
 offset_left = -1.0
 offset_right = 216.0
 offset_bottom = 55.0
@@ -176,15 +177,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -210.0
 offset_top = -263.0
-offset_right = -16.0
+offset_right = -58.0
 offset_bottom = -239.66666
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
-theme_override_font_sizes/normal_font_size = 12
-text = "[H] Cookbook Guide (X/Y)"
-horizontal_alignment = 1
+theme_override_font_sizes/normal_font_size = 9
+text = "[SPACE] Cookbook Guide <[9] | [0]>"
+
+[node name="PageNum" type="RichTextLabel" parent="Cookbook" unique_id=641172891]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -262.0
+offset_right = -20.0
+offset_bottom = -238.66666
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_uf5wx")
+theme_override_font_sizes/normal_font_size = 8
+text = "(X/Y)"
+horizontal_alignment = 2
 
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=1906331470]
 
@@ -230,7 +248,6 @@ text = "[W,A,S,D] = 	Move
 			Disinfect (Countertop)"
 
 [node name="TemperatureSafety" type="Node2D" parent="Cookbook" unique_id=1837166994]
-visible = false
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=709887903]
 anchors_preset = 3
@@ -294,7 +311,6 @@ text = "Remember to Use the Thermometer [Q} When Cooking!"
 horizontal_alignment = 1
 
 [node name="Conaminants" type="Node2D" parent="Cookbook" unique_id=1004570734]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1619734860]
@@ -393,7 +409,6 @@ theme_override_font_sizes/normal_font_size = 12
 text = "You cannot wash meat, any bacteria must be cooked off meats. Dirt can be washed off Produce!"
 
 [node name="CaesarSaladAssembly" type="Node2D" parent="Cookbook" unique_id=2112619307]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly" unique_id=706537163]
@@ -697,7 +712,6 @@ scale = Vector2(0.875, 0.875)
 texture = ExtResource("17_p2qtt")
 
 [node name="BanhMiAssembly" type="Node2D" parent="Cookbook" unique_id=231146305]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/BanhMiAssembly" unique_id=447745807]
@@ -1046,7 +1060,6 @@ scale = Vector2(0.875, 0.875)
 texture = ExtResource("22_idotl")
 
 [node name="PastaAssembly" type="Node2D" parent="Cookbook" unique_id=2072418559]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/PastaAssembly" unique_id=1854349315]
@@ -1255,7 +1268,6 @@ position = Vector2(111, -22)
 texture = ExtResource("11_sosdh")
 
 [node name="Mistakes" type="Node2D" parent="Cookbook" unique_id=783069370]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2113292878]
@@ -1340,7 +1352,6 @@ text = "If an incorrect ingredient is added to a meal in progress, it will ruin 
 You MUST throw [Q] it out at a garbage can and start the meal over"
 
 [node name="CuttingBoards" type="Node2D" parent="Cookbook" unique_id=209498208]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/CuttingBoards" unique_id=192682583]

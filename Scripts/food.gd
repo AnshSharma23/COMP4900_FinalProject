@@ -174,7 +174,9 @@ func food_get_temp() -> float:
 func check_cooked_temps():
 	var was_cooked = visual_cooked # check if we should change the sprite IF THE OBJECT LOOKS COOKED (does NOT mean it is)
 	
-	if temp >= 55:
+	if temp >= 55 && item != Item.Tomato:
+		visual_cooked = true
+	elif temp >= TOMATO_SAUCE_OPTIMAL_TEMP && item == Item.Tomato:
 		visual_cooked = true
 
 	if item == Item.Chicken && cut && temp >= CHICKEN_CUT_SAFE_TEMP:

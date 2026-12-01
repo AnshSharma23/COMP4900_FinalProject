@@ -83,7 +83,17 @@ func _process(delta: float) -> void:
 		for p in cookbook_pages:
 			p.visible = false
 		cookbook_pages.get(current_page).visible = true
-	$Cookbook/Title.text = "[H] Cookbook Guide ("+str(current_page+1)+"/"+str(cookbook_pages.size())+")"
+	
+	if Input.is_action_just_pressed("cookbook_backward"):
+		current_page = (current_page - 1) % cookbook_pages.size()
+		if current_page < 0:
+			current_page = cookbook_pages.size() + current_page
+		print(current_page)
+		for p in cookbook_pages:
+			p.visible = false
+		cookbook_pages.get(current_page).visible = true
+	
+	$Cookbook/PageNum.text = "("+str(current_page+1)+"/"+str(cookbook_pages.size())+")"
 
 
 
