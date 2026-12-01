@@ -84,7 +84,17 @@ func _process(delta: float) -> void:
 		for p in cookbook_pages:
 			p.visible = false
 		cookbook_pages.get(current_page).visible = true
-	$Cookbook/Title.text = "[H] Cookbook Guide ("+str(current_page+1)+"/"+str(cookbook_pages.size())+")"
+	
+	if Input.is_action_just_pressed("cookbook_backward"):
+		current_page = (current_page - 1) % cookbook_pages.size()
+		if current_page < 0:
+			current_page = cookbook_pages.size() + current_page
+		print(current_page)
+		for p in cookbook_pages:
+			p.visible = false
+		cookbook_pages.get(current_page).visible = true
+	
+	$Cookbook/PageNum.text = "("+str(current_page+1)+"/"+str(cookbook_pages.size())+")"
 
 
 
@@ -108,14 +118,14 @@ func HideThermometer():
 
 func feedback_print(text_string:String, time:float):
 	if text_string != "" && time > 0.0:
-		$RecentFeedback/Feedback.visible = true
+		$RecentFeedback.visible = true
 		$RecentFeedback/Feedback.text = text_string
 		$RecentFeedback/TextTimer.start(time)
 	else:
 		print("Can't Show Feedback")
 
 func _on_text_timer_timeout() -> void:
-	$RecentFeedback/Feedback.visible = false
+	$RecentFeedback.visible = false
 	pass # Replace with function body.
 
 #Signal handler for a recent meal submission's feedback
