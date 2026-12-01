@@ -22,13 +22,13 @@ var ingredients_strings = []
 
 const cooked_cut_chicken = preload("res://assets/chicken_cooked_cut.png")
 const cooked_cut_beef = preload("res://assets/beef_raw_whole.png")
-const cooked_cut_pork = preload("res://assets/pork_raw_whole.png")
+const cooked_cut_pork = preload("res://assets/pork_cooked_cut.png")
 const cut_lettuce = preload("res://assets/lettuce_chopped.png")
-const cut_carrot = preload("res://assets/carrot_whole.png")
-const whole_tomato = preload("res://assets/tomato_whole.png")
-const cut_cucumber = preload("res://assets/cucumber_whole.png")
+const cut_carrot = preload("res://assets/carrot_cut.png")
+const whole_tomato = preload("res://assets/tomato_sauce.png")
+const cut_cucumber = preload("res://assets/cucumber_cut.png")
 const whole_bread = preload("res://assets/bread_whole.png")
-const cooked_pasta = preload("res://assets/pasta_dry.png")
+const cooked_pasta = preload("res://assets/pasta_cooked.png")
 const cut_cheese = preload("res://assets/cheese_cut.png")
 
 
@@ -69,7 +69,7 @@ func _ready() -> void:
 			ui_ing1.texture = cut_lettuce
 			ui_ing1.visible = true
 			
-			ui_ing1.texture = cooked_cut_chicken
+			ui_ing2.texture = cooked_cut_chicken
 			ui_ing2.visible = true
 			
 			ui_ing3.texture = cut_cheese

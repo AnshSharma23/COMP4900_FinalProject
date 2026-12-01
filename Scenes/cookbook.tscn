@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://ddkwophk4pmi6" path="res://assets/lettuce_chopped.png" id="14_tho6t"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="15_yrvoi"]
 [ext_resource type="Texture2D" uid="uid://bfqhv2qrjmwbj" path="res://assets/cheese_cut.png" id="16_rdw2y"]
-[ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="17_jbw8y"]
+[ext_resource type="Texture2D" uid="uid://d02ebip202kt2" path="res://assets/pasta_cooked.png" id="17_jbw8y"]
 [ext_resource type="Texture2D" uid="uid://c7063ft78uokw" path="res://assets/pork_raw_whole.png" id="18_bb55l"]
 [ext_resource type="Texture2D" uid="uid://bsgnhe1vial4i" path="res://assets/carrot_whole.png" id="19_21bhm"]
 [ext_resource type="Texture2D" uid="uid://f0dbrex7mg3d" path="res://assets/cucumber_whole.png" id="20_orin8"]
@@ -26,6 +26,11 @@
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="24_b1dl6"]
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="25_6sksx"]
 [ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="26_qoo5v"]
+[ext_resource type="Texture2D" uid="uid://8xppr32w8uqd" path="res://assets/banh_mi_sandwich.png" id="27_banhmi"]
+[ext_resource type="Texture2D" uid="uid://dx0isucomx8ge" path="res://assets/pork_cooked_cut.png" id="28_porkcc"]
+[ext_resource type="Texture2D" uid="uid://bg37qm8rj73a0" path="res://assets/carrot_cut.png" id="29_carrotc"]
+[ext_resource type="Texture2D" uid="uid://bkfnglb1ccf68" path="res://assets/cucumber_cut.png" id="30_cucumbc"]
+[ext_resource type="Texture2D" uid="uid://bg4gpwg717pcv" path="res://assets/tomato_sauce.png" id="31_tomsauce"]
 
 [sub_resource type="SystemFont" id="SystemFont_o2krb"]
 font_names = PackedStringArray("Nirmala UI")
@@ -914,8 +919,8 @@ text = "______________________________________+"
 
 [node name="Sub" type="Sprite2D" parent="Cookbook/BanhMiAssembly" unique_id=2046538014]
 position = Vector2(162, 144.50002)
-scale = Vector2(0.24218762, 0.22656268)
-texture = ExtResource("17_jbw8y")
+scale = Vector2(1, 1)
+texture = ExtResource("27_banhmi")
 
 [node name="ReadyEat" type="RichTextLabel" parent="Cookbook/BanhMiAssembly" unique_id=761616083]
 anchors_preset = 3
@@ -1019,8 +1024,8 @@ texture = ExtResource("5_gl368")
 
 [node name="CutCookedPork" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Pork" unique_id=135024690]
 position = Vector2(169, -24.999996)
-scale = Vector2(0.23046881, 0.23046881)
-texture = ExtResource("17_jbw8y")
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("28_porkcc")
 
 [node name="Carrot" type="Control" parent="Cookbook/BanhMiAssembly" unique_id=1255869692]
 layout_mode = 3
@@ -1113,8 +1118,8 @@ texture = ExtResource("13_so6m4")
 
 [node name="CutCarrot" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Carrot" unique_id=1127596982]
 position = Vector2(168.00002, -21.999989)
-scale = Vector2(0.21093774, 0.21093774)
-texture = ExtResource("17_jbw8y")
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("29_carrotc")
 
 [node name="Cucumber" type="Control" parent="Cookbook/BanhMiAssembly" unique_id=74840565]
 layout_mode = 3
@@ -1207,8 +1212,8 @@ texture = ExtResource("13_so6m4")
 
 [node name="CutWashedCucumber" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Cucumber" unique_id=787600940]
 position = Vector2(168.00002, -21.999989)
-scale = Vector2(0.21093774, 0.21093774)
-texture = ExtResource("17_jbw8y")
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("30_cucumbc")
 
 [node name="Bread" type="Control" parent="Cookbook/BanhMiAssembly" unique_id=1564892735]
 layout_mode = 3
@@ -1337,7 +1342,7 @@ texture = ExtResource("23_8j7ia")
 
 [node name="CookedPasta" type="Sprite2D" parent="Cookbook/PastaAssembly/Pasta" unique_id=787301510]
 position = Vector2(169, -24.999996)
-scale = Vector2(0.23046881, 0.23046881)
+scale = Vector2(0.875, 0.875)
 texture = ExtResource("17_jbw8y")
 
 [node name="Carrot" type="Control" parent="Cookbook/PastaAssembly" unique_id=1608600665]
@@ -1425,8 +1430,8 @@ texture = ExtResource("13_so6m4")
 
 [node name="TomatoSauce" type="Sprite2D" parent="Cookbook/PastaAssembly/Carrot" unique_id=48231229]
 position = Vector2(168.00002, -21.999989)
-scale = Vector2(0.21093774, 0.21093774)
-texture = ExtResource("17_jbw8y")
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("31_tomsauce")
 
 [node name="Stove" type="Sprite2D" parent="Cookbook/PastaAssembly/Carrot" unique_id=1472667823]
 position = Vector2(111, -22)

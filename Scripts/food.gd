@@ -22,6 +22,9 @@ const FOOD_TEXTURES := {
 	},
 	Item.Pork: {
 		"raw_whole": preload("res://assets/pork_raw_whole.png"),
+		"raw_cut": preload("res://assets/pork_raw_cut.png"),
+		"cooked_whole": preload("res://assets/pork_cooked_whole.png"),
+		"cooked_cut": preload("res://assets/pork_cooked_cut.png"),
 	},
 	Item.Lettuce: {
 		"raw_whole": preload("res://assets/lettuce_whole.png"),
@@ -29,18 +32,23 @@ const FOOD_TEXTURES := {
 	},
 	Item.Carrot: {
 		"raw_whole": preload("res://assets/carrot_whole.png"),
+		"raw_cut": preload("res://assets/carrot_cut.png"),
 	},
 	Item.Tomato: {
 		"raw_whole": preload("res://assets/tomato_whole.png"),
+		"cooked_whole": preload("res://assets/tomato_sauce.png"),
+		"cooked_cut": preload("res://assets/tomato_sauce.png"),
 	},
 	Item.Cucumber: {
 		"raw_whole": preload("res://assets/cucumber_whole.png"),
+		"raw_cut": preload("res://assets/cucumber_cut.png"),
 	},
 	Item.Bread: {
 		"raw_whole": preload("res://assets/bread_whole.png"),
 	},
 	Item.Pasta: {
 		"raw_whole": preload("res://assets/pasta_dry.png"),
+		"cooked_whole": preload("res://assets/pasta_cooked.png"),
 	},
 	Item.Cheese: {
 		"raw_whole": preload("res://assets/cheese_whole.png"),
@@ -176,7 +184,7 @@ func check_cooked_temps():
 	
 	if temp >= 55 && item != Item.Tomato:
 		visual_cooked = true
-	elif temp >= TOMATO_SAUCE_OPTIMAL_TEMP && item == Item.Tomato:
+	elif temp >= 70 && item == Item.Tomato:
 		visual_cooked = true
 
 	if item == Item.Chicken && cut && temp >= CHICKEN_CUT_SAFE_TEMP:
