@@ -23,6 +23,12 @@ func cut_food():
 			return true
 	return false
 
+func cuttable_food() -> bool:
+	if held_item.size() >= 1 and held_item[0] is Food:
+		var f:Food = held_item.get(0)
+		return !f.cut
+	return false
+
 func initialize_type():
 	if type == BoardType.RawMeat:
 		$ObjectSprite.modulate = Color.INDIAN_RED
