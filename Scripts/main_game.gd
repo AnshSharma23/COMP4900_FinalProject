@@ -44,6 +44,9 @@ const RATING_FAILURE = 0.9
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	#makes the game pausable
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
@@ -52,10 +55,10 @@ func _ready() -> void:
 	feedback_updated.connect(ui._on_feedback_updated)
 
 	# signal to ui with the default values in here
-	money_updated.emit(money_earned)
-	orders_updated.emit(active_orders)
-	rating_updated.emit(current_rating)
-	feedback_updated.emit(all_feedback)
+	#money_updated.emit(money_earned)
+	#orders_updated.emit(active_orders)
+	#rating_updated.emit(current_rating)
+	#feedback_updated.emit(all_feedback)
 
 	# helper for tilemap setup
 	_initialize_kitchen_map()
@@ -155,3 +158,10 @@ func _place_starting_items(countertops_by_cell: Dictionary[Vector2i, Countertop]
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
 		get_tree().quit()
+	#if event.is_action_pressed("pause_game"):
+		#print("paused pressed")
+		#if !game_paused:
+			#game_paused = true
+		#else:
+			#game_paused = false
+		#get_tree().paused = game_paused

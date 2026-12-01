@@ -107,14 +107,14 @@ func HideThermometer():
 
 func feedback_print(text_string:String, time:float):
 	if text_string != "" && time > 0.0:
-		$RecentFeedback/Feedback.visible = true
+		$RecentFeedback.visible = true
 		$RecentFeedback/Feedback.text = text_string
 		$RecentFeedback/TextTimer.start(time)
 	else:
 		print("Can't Show Feedback")
 
 func _on_text_timer_timeout() -> void:
-	$RecentFeedback/Feedback.visible = false
+	$RecentFeedback.visible = false
 	pass # Replace with function body.
 
 #Signal handler for a recent meal submission's feedback

@@ -9,6 +9,7 @@ var safe_meal = false
 
 var ownedBy = null
 
+var meal_name = ""
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	meal_type = Meal.NONE;
@@ -19,8 +20,17 @@ func _process(delta: float) -> void:
 	check_contaminated()
 	check_meal()
 	if meal_type == Meal.RUINED:
+		meal_name = "Ruined Meal"
 		clear_food()
 		$ObjectSprite/MealRuined/component_ruined.visible = true
+	elif meal_type == Meal.CaesarSalad:
+		meal_name = "Caesar Salad"
+	elif meal_type == Meal.BanhMi:
+		meal_name = "Banh Mi"
+	elif meal_type == Meal.Pasta:
+		meal_name = "Pasta"
+	else:
+		meal_name = "Empty PLate"
 		
 	if completed:
 		check_safe_to_eat_meal()

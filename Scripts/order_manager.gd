@@ -58,20 +58,15 @@ func check_expired_orders():
 
 func check_order_submission(given_meal:BowlPlate):
 	var review = ""
+	var meal_found = false
 	for o in active_orders:
 		if o is Order:
 			var meal_order = o as Order
 			
-			if given_meal.meal_type == BowlPlate.Meal.RUINED:
-				var recent_order_submission_mistakes = []
-				recent_order_submission_mistakes.append(given_meal.order)
-				recent_order_submission_mistakes.append("This Meal Is Not A Proper Meal!")
-				mistake_history.append(recent_order_submission_mistakes)
-			
-			#if given_meal.meal_type == BowlPlate.Meal.NONE:
+			#if given_meal.meal_type == BowlPlate.Meal.RUINED:
 				#var recent_order_submission_mistakes = []
 				#recent_order_submission_mistakes.append(given_meal.order)
-				#recent_order_submission_mistakes.append("Nothing On This Plate")
+				#recent_order_submission_mistakes.append("This Meal Is Not A Proper Meal!")
 				#mistake_history.append(recent_order_submission_mistakes)
 					
 			if !meal_order.check_expired() && given_meal.completed && given_meal.meal_type == meal_order.order:
@@ -104,11 +99,17 @@ func check_order_submission(given_meal:BowlPlate):
 				given_meal.clear_plate()
 				active_orders.erase(o)
 				o.queue_free()
+				meal_found = true
 				break
-	var recent_order_submission_mistakes = []
-	recent_order_submission_mistakes.append(given_meal.order)
-	recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
-	mistake_history.append(recent_order_submission_mistakes)
+	
+	if !meal_found:
+		var recent_order_submission_mistakes = []
+		recent_order_submission_mistakes.append(given_meal.meal_name)
+		if given_meal.meal_type == BowlPlate.Meal.RUINED:
+			recent_order_submission_mistakes.append("This Is Not A Meal, Throw It In The Trash!")
+		else:
+			recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
+		mistake_history.append(recent_order_submission_mistakes)
 
 
 func calculate_reviews()->float:

@@ -1506,24 +1506,31 @@ offset_right = 171.0
 offset_bottom = 145.0
 
 [node name="RecentFeedback" type="CanvasLayer" parent="." unique_id=2143239404]
+visible = false
+
+[node name="Sheet" type="Sprite2D" parent="RecentFeedback" unique_id=1065639765]
+position = Vector2(1129.9205, 380)
+rotation = 1.5707964
+scale = Vector2(0.39902115, 0.59598017)
+texture = ExtResource("4_4d574")
+flip_v = true
 
 [node name="Feedback" type="RichTextLabel" parent="RecentFeedback" unique_id=1617693440]
-visible = false
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -301.0
-offset_top = -114.5
-offset_right = -17.0
-offset_bottom = 114.5
+offset_left = -297.0
+offset_top = -47.0
+offset_right = -8.0
+offset_bottom = 88.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 text = "Order Feedback"
-horizontal_alignment = 2
-vertical_alignment = 1
+horizontal_alignment = 1
 
 [node name="TextTimer" type="Timer" parent="RecentFeedback" unique_id=2000105498]
 wait_time = 12.0

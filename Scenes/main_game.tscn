@@ -130,6 +130,7 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vvhy6"]
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
+process_mode = 1
 script = ExtResource("1_ykeeq")
 
 [node name="GameTimer" type="Timer" parent="." unique_id=1968317267]
