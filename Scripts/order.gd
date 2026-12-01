@@ -1,8 +1,8 @@
 class_name Order extends Node2D
 
-const caesar_salad_time = 200.0
-const banh_mi_time = 220.0
-const pasta_time = 180.0
+const caesar_salad_time = 240.0
+const banh_mi_time = 280.0
+const pasta_time = 220.0
 
 var order:BowlPlate.Meal
 var ingredients = []

@@ -4,6 +4,7 @@ class_name usable_object extends Node2D
 @export var salmonella = false
 @export var e_coli = false
 @export var floor_debris = false
+@export var blood = false
 @export var movable_item = true
 @export var clean_level = 1
 @export var object_name = "Nothing"
@@ -17,6 +18,7 @@ func _ready() -> void:
 	salmonella = false
 	e_coli = false
 	floor_debris = false
+	blood = false
 	check_contaminated()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -27,6 +29,7 @@ func check_contaminated():
 	$Contaminated/salmonella.visible = salmonella
 	$Contaminated/e_coli.visible = e_coli
 	$Contaminated/floor_debris.visible = floor_debris
+	$Contaminated/blood.visible = blood
 
 # Hides sprite and disables collision
 func ghost():
@@ -58,4 +61,4 @@ func visual_colission_held():
 	$CollisionShape2D.disabled = true
 	
 func is_contaminated():
-	return salmonella or e_coli or floor_debris
+	return salmonella or e_coli or floor_debris or blood

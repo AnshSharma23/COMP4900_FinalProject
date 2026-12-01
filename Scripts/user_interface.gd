@@ -13,10 +13,10 @@ var s_pasta_t = str(Food.PASTA_SAFE_TEMP)
 var tomato_sauce_t = str(Food.TOMATO_SAUCE_OPTIMAL_TEMP)
 
 var cookbook_hide = true
-
 var cookbook_pages= []
 var current_page = 0
 
+@onready var main = get_parent()
 @onready var playerData = get_tree().get_first_node_in_group("player")
 @onready var thermometerDisplay = $Thermometer/ThermometerControl
 @onready var thermometerText = $Thermometer/ThermometerControl/Label
@@ -33,6 +33,7 @@ func _ready() -> void:
 	
 	#Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
+	cookbook_pages.append($Cookbook/HowToPlay)
 	cookbook_pages.append($Cookbook/TemperatureSafety)
 	cookbook_pages.append($Cookbook/Conaminants)
 	cookbook_pages.append($Cookbook/CaesarSaladAssembly)
@@ -40,6 +41,7 @@ func _ready() -> void:
 	cookbook_pages.append($Cookbook/PastaAssembly)
 	cookbook_pages.append($Cookbook/Mistakes)
 	cookbook_pages.append($Cookbook/CuttingBoards)
+	cookbook_pages.append($Cookbook/AiChef)
 	
 	for p in cookbook_pages:
 		p.visible = false
@@ -60,6 +62,8 @@ func _ready() -> void:
 	Fresh Pasta (Eggs) = "+s_pasta_t+"ºC
 	\nCreating Optimal Tomato Sauce:
 	Tomato Sauce = "+tomato_sauce_t+"ºC"
+	
+	$Cookbook/HowToPlay/Goal.text = "GOAL: Make at least $"+ str(main.quota) +" WITHOUT having less than a "+str(main.RATING_FAILURE)+" star review!"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

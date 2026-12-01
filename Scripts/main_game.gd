@@ -1,4 +1,5 @@
-extends Node2D
+class_name main_game extends Node2D
+
 
 @onready var ui: Node2D = $UserInterface
 @onready var floor_tiles: TileMapLayer = $KitchenMap/FloorTiles
@@ -38,9 +39,7 @@ signal feedback_updated(rating_value)
 @export var context_menu = false
 @export var gameOver = false
 @export var quota = 200
-
-const RATING_FAILURE = 0.9
-
+@export var RATING_FAILURE = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -74,7 +73,7 @@ func _process(delta: float) -> void:
 		#feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
-	if current_rating <= RATING_FAILURE and !gameOver:
+	if current_rating < RATING_FAILURE and !gameOver:
 		$GameTimer.stop()
 	
 	if !gameOver:
