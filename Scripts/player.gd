@@ -3,16 +3,31 @@ class_name Chef_Player extends Chef
 const SPEED := 225.0
 const ROTATION_SPEED := 22.5
 # tune this however you see fit, I just don't wanna wait as long while testing
-const FASTEST_CUT_TIME := 1.5 
+const FASTEST_CUT_TIME := 1.2
 const MIN_SHARPNESS := 0.4
 
 var UI
 
-var sharpness = 1.0
+var sharpness = 0.4
 var busy = false
+
+var hands_salmonella = false
+var hands_e_coli = false
+var hands_floor_debris = false
+var hands_blood = false
+
+var bleeding = false
 
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
+
+@onready var sprite_contaminated = $Sprite/StateIndicators/indicator
+@onready var sprite_salmonella = $Sprite/StateIndicators/salmonella
+@onready var sprite_e_coli = $Sprite/StateIndicators/e_coli
+@onready var sprite_floor_debris = $Sprite/StateIndicators/floor_debris
+@onready var sprite_blood = $Sprite/StateIndicators/blood
+@onready var sprite_knife = $Sprite/StateIndicators/knife
+@onready var sprite_knife_indicator_background = $Sprite/StateIndicators/knife/indicator
 
 @export var playerNum: int = 1
 
@@ -28,7 +43,10 @@ func _ready():
 
 # Player interaction loop, all mechanics handled here!
 func _process(delta):
-
+	if bleeding:
+		hands_blood = true
+	state_represent()
+	
 	# progress bar updates (if cutting something), prevent movement
 	if busy:
 		$ProgressBarSprite.global_rotation_degrees = 0
@@ -104,13 +122,15 @@ func _process(delta):
 		if target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
 		elif target is CuttingBoard:
-			if target.held_item.size() > 0:
+			if target.held_item.size() > 0:	
 				_cut_food(target)
+				
 			else:
 				target.container_disinfect()
 		elif target is Sink:
 			if target.held_item.size() <= 0:
-				target.wash_hands(self)
+				target.wash_hands(self)	#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!REMOVE FOR DIFFERENT SINKS (move into a check for correct sink)
+				wash_player_hands_clean()
 				target.container_disinfect()
 			elif target.held_item[0] is Food:
 				target.wash_food()
@@ -216,9 +236,72 @@ func _cut_food(target: CuttingBoard):
 		$ProgressTimer.start(FASTEST_CUT_TIME / sharpness)
 		if sharpness > MIN_SHARPNESS:
 			sharpness -= 0.1
+			
+		if self.sharpness <= MIN_SHARPNESS:
+			var nGenerator = RandomNumberGenerator.new()
+			var randint = (nGenerator.randi() % 2)
+			print(randint)
+			if randint == 0:
+				bleeding = true
+				hands_blood = true
+				target.blood = true
+
+func state_represent():
+	if hands_salmonella: sprite_salmonella.visible = true
+	else: sprite_salmonella.visible = false
+	
+	if hands_e_coli: sprite_e_coli.visible = true
+	else: sprite_e_coli.visible = false
+	
+	if hands_floor_debris: sprite_floor_debris.visible = true
+	else: sprite_floor_debris.visible = false
+	
+	if hands_blood: sprite_blood.visible = true
+	else: sprite_blood.visible = false
+	
+	if bleeding: sprite_contaminated.modulate = Color(0.714, 0.141, 0.0, 0.608)
+	else: sprite_contaminated.modulate = Color(0.49, 0.49, 0.49, 0.322)
+	
+	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
+	else: sprite_contaminated.visible = false
+	
+	if sharpness < 0.7: 
+		sprite_knife.visible = true
+		if sharpness <= 0.4: 
+			sprite_knife_indicator_background.modulate = Color.RED
+		elif sharpness == 0.5: 
+			sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
+		else:
+			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
+	else: 
+		sprite_knife.visible = false
+
+func hand_contaminate(item: usable_object):
+	#If the item is contaminated, contaminate player hands
+	if item.salmonella: hands_salmonella = true
+	if item.e_coli: hands_e_coli = true
+	if item.floor_debris: hands_floor_debris = true
+	if item.blood: hands_blood = true
+	
+	#If the hands are contaminated, contaminate item
+	if hands_salmonella: item.salmonella = true
+	if hands_e_coli: item.e_coli = true
+	if hands_floor_debris: item.floor_debris = true
+	if hands_blood: item.blood = true
+
+func wash_player_hands_clean():
+	hands_salmonella = false
+	hands_e_coli = false
+	hands_floor_debris = false
+	hands_blood = false
+	
+func heal_player():
+	bleeding = false
+	wash_player_hands_clean()
 
 func _hold_item(item: usable_object) -> void:
 	super._hold_item(item)
+	hand_contaminate(item)
 	if item is Food:
 		item.AssignItem(self)
 	elif item is CuttingBoard:
@@ -235,4 +318,5 @@ func _remove_item_from_station(station: Node):
 			print("cutting board in use")
 			return
 	print("valid pickup")
+	hand_contaminate(item)
 	return super._remove_item_from_station(station)

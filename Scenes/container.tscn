@@ -12,17 +12,4 @@ movable_item = false
 
 [node name="InteractionPoints" parent="." index="3" unique_id=177124599 instance=ExtResource("3_cvqip")]
 
-[node name="NorthPoint" parent="InteractionPoints" index="0" unique_id=390191694]
-position = Vector2(0, -30)
-
-[node name="EastPoint" parent="InteractionPoints" index="1" unique_id=349161425]
-visible = true
-position = Vector2(30, 0)
-
-[node name="SouthPoint" parent="InteractionPoints" index="2" unique_id=558040182]
-position = Vector2(0, 30)
-
-[node name="WestPoint" parent="InteractionPoints" index="3" unique_id=116872494]
-position = Vector2(-30, 0)
-
 [editable path="InteractionPoints"]

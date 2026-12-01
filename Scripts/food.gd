@@ -119,15 +119,15 @@ func check_safe_to_eat() -> bool:
 	check_cooked_temps()
 	check_bacteria()
 	if item == Item.Chicken or item == Item.Beef or item == Item.Pork or item == Item.Pasta:
-		if !is_contaminated() && cooked:
+		if !is_contaminated() && cooked && !blood:
 			return true
 			
 	elif item == Item.Lettuce || item == Item.Bell_Pepper || item == Item.Carrot || item == Item.Tomato || item == Item.Cucumber:
-		if !is_contaminated() && clean_level >= 1 && !floor_debris:
+		if !is_contaminated() && clean_level >= 1 && !floor_debris && !blood:
 			return true
 
 	elif item == Item.Bread || item == Item.Tortilla || Item.Cheese || Item.Cream:
-		if !is_contaminated():
+		if !is_contaminated() && !floor_debris && !blood:
 			return true
 			
 	return false
@@ -230,6 +230,7 @@ func initialize_food():
 	$Contaminated/salmonella.visible = false
 	$Contaminated/e_coli.visible = false
 	$Contaminated/floor_debris.visible = false
+	$Contaminated/blood.visible = false
 
 	match item:
 		Item.Chicken:
