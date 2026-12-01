@@ -18,6 +18,7 @@ var busy = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+
 	# coloring for the players so people don't get mixed up
 	if playerNum == 1:
 		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)

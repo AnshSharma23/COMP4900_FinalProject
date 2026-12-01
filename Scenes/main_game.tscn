@@ -292,13 +292,17 @@ tile_set = SubResource("TileSet_gnsnf")
 position = Vector2(496, 560)
 
 [node name="CuttingBoard2" parent="StartingItems" unique_id=1263242210 instance=ExtResource("8_l5ukw")]
-position = Vector2(592, 560)
+position = Vector2(624, 464)
 type = 4
+
+[node name="CuttingBoard3" parent="StartingItems" unique_id=1815198845 instance=ExtResource("8_l5ukw")]
+position = Vector2(592, 560)
+type = 3
 
 [node name="BowlPlate1" parent="StartingItems" unique_id=1539697765 instance=ExtResource("7_f52ns")]
 position = Vector2(464, 464)
 
-[node name="BowlPlate2" parent="StartingItems" unique_id=1815198845 instance=ExtResource("7_f52ns")]
+[node name="BowlPlate2" parent="StartingItems" unique_id=340090755 instance=ExtResource("7_f52ns")]
 position = Vector2(496, 464)
 
 [node name="BowlPlate3" parent="StartingItems" unique_id=1287195475 instance=ExtResource("7_f52ns")]
