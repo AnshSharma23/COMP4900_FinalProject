@@ -32,12 +32,12 @@ position = Vector2(0, -4)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("2_cvnsp")
 
-[node name="StateIndicators" type="Node2D" parent="Sprite" unique_id=484673810]
+[node name="StateIndicators" type="Node2D" parent="." unique_id=484673810]
 show_behind_parent = true
-position = Vector2(0, 79.99999)
-scale = Vector2(19.999998, 19.999998)
+position = Vector2(0, -2.3841858e-07)
+scale = Vector2(0.99999994, 0.99999994)
 
-[node name="indicator" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1236393458]
+[node name="indicator" type="Sprite2D" parent="StateIndicators" unique_id=1236393458]
 modulate = Color(0.49, 0.49, 0.49, 0.322)
 show_behind_parent = true
 texture_filter = 1
@@ -46,12 +46,12 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_3smsa")
 flip_v = true
 
-[node name="salmonella" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1608245481]
+[node name="salmonella" type="Sprite2D" parent="StateIndicators" unique_id=1608245481]
 position = Vector2(-16.000002, -24.000004)
 scale = Vector2(0.31249997, 0.31249997)
 texture = ExtResource("3_6t5aa")
 
-[node name="floor_debris" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=27672445]
+[node name="floor_debris" type="Sprite2D" parent="StateIndicators" unique_id=27672445]
 modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
 texture_filter = 1
 position = Vector2(16, -24.000004)
@@ -60,12 +60,12 @@ texture = ExtResource("3_6t5aa")
 flip_h = true
 flip_v = true
 
-[node name="e_coli" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=319962521]
+[node name="e_coli" type="Sprite2D" parent="StateIndicators" unique_id=319962521]
 position = Vector2(-6.000001, -25.000004)
 scale = Vector2(0.31249997, 0.31249997)
 texture = ExtResource("4_vgqql")
 
-[node name="blood" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1000548732]
+[node name="blood" type="Sprite2D" parent="StateIndicators" unique_id=1000548732]
 modulate = Color(1, 0, 0, 1)
 texture_filter = 1
 position = Vector2(5, -25.000004)
@@ -74,14 +74,14 @@ texture = ExtResource("4_vgqql")
 flip_h = true
 flip_v = true
 
-[node name="knife" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=902892359]
+[node name="knife" type="Sprite2D" parent="StateIndicators" unique_id=902892359]
 texture_filter = 1
 position = Vector2(0.9999998, 21)
 rotation = -0.7853983
 scale = Vector2(0.0636842, 0.0636842)
 texture = ExtResource("5_x3wgy")
 
-[node name="indicator" type="Sprite2D" parent="Sprite/StateIndicators/knife" unique_id=974553595]
+[node name="indicator" type="Sprite2D" parent="StateIndicators/knife" unique_id=974553595]
 modulate = Color(0.92156863, 0.63529414, 0, 1)
 show_behind_parent = true
 texture_filter = 1
@@ -89,6 +89,26 @@ position = Vector2(-11.103353, -11.103307)
 rotation = 0.7853983
 scale = Vector2(1.5702482, 1.5702482)
 texture = ExtResource("6_3smsa")
+
+[node name="Interact" type="Label" parent="StateIndicators" unique_id=684925140]
+offset_left = -40.000004
+offset_top = -8.0
+offset_right = -16.000004
+offset_bottom = 15.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "[Q]"
+horizontal_alignment = 1
+
+[node name="Pickup_Dropoff" type="Label" parent="StateIndicators" unique_id=2085601891]
+offset_left = 16.0
+offset_top = -8.0
+offset_right = 40.0
+offset_bottom = 15.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "[E]"
+horizontal_alignment = 1
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 visible = false

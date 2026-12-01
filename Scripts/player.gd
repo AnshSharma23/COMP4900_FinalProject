@@ -21,19 +21,24 @@ var bleeding = false
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
 
-@onready var sprite_contaminated = $Sprite/StateIndicators/indicator
-@onready var sprite_salmonella = $Sprite/StateIndicators/salmonella
-@onready var sprite_e_coli = $Sprite/StateIndicators/e_coli
-@onready var sprite_floor_debris = $Sprite/StateIndicators/floor_debris
-@onready var sprite_blood = $Sprite/StateIndicators/blood
-@onready var sprite_knife = $Sprite/StateIndicators/knife
-@onready var sprite_knife_indicator_background = $Sprite/StateIndicators/knife/indicator
+@onready var sprite_contaminated = $StateIndicators/indicator
+@onready var sprite_salmonella = $StateIndicators/salmonella
+@onready var sprite_e_coli = $StateIndicators/e_coli
+@onready var sprite_floor_debris = $StateIndicators/floor_debris
+@onready var sprite_blood = $StateIndicators/blood
+@onready var sprite_knife = $StateIndicators/knife
+@onready var sprite_knife_indicator_background = $StateIndicators/knife/indicator
+
+@onready var text_interact = $StateIndicators/Interact
+@onready var text_pickdrop = $StateIndicators/Pickup_Dropoff
 
 @export var playerNum: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-
+	text_pickdrop.visible = false
+	text_interact.visible = false
+	
 	# coloring for the players so people don't get mixed up
 	if playerNum == 1:
 		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
@@ -62,6 +67,31 @@ func _process(delta):
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
+	
+	if target != null:
+		var pd_moveableobject = (target is usable_object and target.movable_item)
+		var pd_foodspawner = (target is FoodSpawner and held_node == null)
+		var pd_container = (target is ContainerHolder and target.held_item.size() >= 1)
+		var pd_trashcan = (target is TrashCan and held_node != null and held_node is Food)
+		var pd_dropoff = (target is Countertop and target.held_item.size() <=0 and held_node != null)
+		if pd_moveableobject or pd_foodspawner or pd_container or pd_trashcan or pd_dropoff:
+			text_pickdrop.visible = true
+		else:
+			text_pickdrop.visible = false
+		
+		var i_sharpener = (target is Sharpener and held_node == null) 
+		var i_cuttingboard = (target is CuttingBoard and target.held_item.size() > 0)
+		var i_sink = (target is Sink)
+		var i_stove = (target is Stove and target.held_item.size() > 0)
+		var i_countertop = (target is Countertop and ((target.held_item.size() <= 0 and target.is_contaminated() and held_node == null) or (target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0 and target.held_item[0].cuttable_food())))
+		if i_sharpener or i_cuttingboard or i_sink or i_stove or i_countertop:
+			text_interact.visible = true
+		else:
+			text_interact.visible = false
+	else:
+		text_pickdrop.visible = false
+		text_interact.visible = false
+		
 	
 	# picking up items
 	if Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node == null:
@@ -145,21 +175,21 @@ func _process(delta):
 			else:
 				target.container_disinfect()
 		elif target is Countertop:
-			if target.held_item.size() <= 0:
-				target.container_disinfect()
-			elif (target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
-				and target.held_item[0] is not BowlPlate): # prevents cleaning plates outside of a sink
-				target.container_disinfect()
-				target.held_item[0].container_disinfect()
-			elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
-				_cut_food(target.held_item[0])
+			if held_node == null:
+				if target.held_item.size() <= 0:
+					target.container_disinfect()
+				elif (target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
+					and target.held_item[0] is not BowlPlate): # prevents cleaning plates outside of a sink
+					target.container_disinfect()
+					target.held_item[0].container_disinfect()
+				elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
+					_cut_food(target.held_item[0])
 
 
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
 
 # Handles player movement, rotation, and collisions
 func movement_controller(delta):
-
 	# normalized 2D vector based on WASD, prevents diagonal movement from being faster
 	var direction = Input.get_vector("p" + str(playerNum) + "_move_left",
 									 "p" + str(playerNum) + "_move_right",
@@ -170,11 +200,12 @@ func movement_controller(delta):
 	if direction.length() > 0.0:
 		var target_angle := Vector2(0, -1).angle_to(direction)
 		rotation = lerp_angle(rotation, target_angle, 1.0 - exp(-ROTATION_SPEED * delta))
-		
+	
 	# These are built-in to CharacterBody2D 
 	velocity = direction * SPEED	# update built-in velocity attribute so the next func works
 	agent.velocity = velocity 		# for friendly chef avoidance
 	move_and_slide()				# handles movement based on delta time and collisions
+	$StateIndicators.global_rotation_degrees = 0
 
 
 # Handles finding the closest interactable object efficiently

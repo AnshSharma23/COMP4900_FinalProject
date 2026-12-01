@@ -13,11 +13,13 @@ func _ready() -> void:
 	reviews.append(4.0)
 	add_to_group("order_manager")
 	var order = order_scene.instantiate()
-	orderUI.add_child(order)
+	$OrderTimer.wait_time = 12.0
+	$OrderTimer.start()
+	#orderUI.add_child(order)
 	current_rating = calculate_reviews()
 	#add_child(order)
 	
-	active_orders.append(order)
+	#active_orders.append(order)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -53,7 +55,8 @@ func check_expired_orders():
 			var meal_order = o as Order
 			if meal_order.check_expired():
 				active_orders.erase(meal_order)
-
+				reviews.append(0.5)
+				current_rating = calculate_reviews()
 				o.queue_free()
 
 func check_order_submission(given_meal:BowlPlate):
@@ -84,16 +87,18 @@ func check_order_submission(given_meal:BowlPlate):
 					if given_meal.salmonella:
 						#"Contaminated with Salmonella, make sure to cook your CUT CHICKEN to "+str(Food.CHICKEN_CUT_SAFE_TEMP)+" degrees C and WHOLE CHICKEN to " +str(Food.CHICKEN_WHOLE_SAFE_TEMP)+" degrees C"
 						recent_order_submission_mistakes.append("Salmonella Contaminated Order, Clean Workspace And Cook Chicken Properly!")
+						review = "\nCUSTOMER NOTE: Got really sick! NEVER COMING AGAIN"
 					if given_meal.e_coli:
 						#"Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" 
 						recent_order_submission_mistakes.append("E.Coli Contaminated Order, Clean Workspace And Cook Beef/Pork Properly!")
+						review = "\nCUSTOMER NOTE: Got really sick! THIS PLACE SUCKS"
 					if given_meal.floor_debris:
 						recent_order_submission_mistakes.append("Dirty Unwashed Food In Order, Wash Your Food Properly!")
+						review = "\nCUSTOMER NOTE: Everything tasted gross and unwashed"
 						#print("Floor Debris Contaminated Order Submitted")
 						
 					reviews.append(0.00)
 					mistake_history.append(recent_order_submission_mistakes)
-					review = "Got really sick! NEVER COMING AGAIN"
 					
 				current_rating = calculate_reviews()
 				given_meal.clear_plate()
