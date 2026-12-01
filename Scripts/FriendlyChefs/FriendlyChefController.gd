@@ -16,6 +16,7 @@ var ingredient: Food.Item = Food.Item.Cheese
 var taskList = []
 var targetStation
 var atTarget = false
+var targetAngle = rotation
 
 var temp = 0
 
@@ -274,6 +275,10 @@ func _physics_process(delta: float):
 	else:
 		velocity = desired_velocity
 		move_and_slide()
+		
+	if dir.length_squared() > 0.0001:
+		var angle := dir.angle()
+		rotation = lerp_angle(rotation - 90, angle, 10 * delta) + 90
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	if !moving:

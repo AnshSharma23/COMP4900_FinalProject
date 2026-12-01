@@ -79,9 +79,6 @@ position = Vector2(316, 191)
 scale = Vector2(0.2, 0.2)
 preview_texture = ExtResource("6_uimj2")
 
-[node name="NorthPoint" parent="StationManager/ChickenSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="0" unique_id=390191694]
-visible = true
-
 [node name="WestPoint" parent="StationManager/ChickenSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1811946630, 177124599) index="3" unique_id=116872494]
 visible = false
 
@@ -91,9 +88,6 @@ scale = Vector2(0.2, 0.2)
 food_item = 3
 preview_texture = ExtResource("7_hmgno")
 
-[node name="NorthPoint" parent="StationManager/LettuceSpawner/InteractionPoints" parent_id_path=PackedInt32Array(670369880, 177124599) index="0" unique_id=390191694]
-visible = true
-
 [node name="WestPoint" parent="StationManager/LettuceSpawner/InteractionPoints" parent_id_path=PackedInt32Array(670369880, 177124599) index="3" unique_id=116872494]
 visible = false
 
@@ -102,9 +96,6 @@ position = Vector2(248, 190)
 scale = Vector2(0.2, 0.2)
 food_item = 11
 preview_texture = ExtResource("8_o053l")
-
-[node name="NorthPoint" parent="StationManager/CheeseSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1974477967, 177124599) index="0" unique_id=390191694]
-visible = true
 
 [node name="WestPoint" parent="StationManager/CheeseSpawner/InteractionPoints" parent_id_path=PackedInt32Array(1974477967, 177124599) index="3" unique_id=116872494]
 visible = false
