@@ -49,7 +49,8 @@ func _process(delta):
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
 			
-		elif target is ContainerHolder and not target is Countertop and target.held_item.size() == 1:
+		elif (target is ContainerHolder and not target is Countertop
+			and not target is BowlPlate and target.held_item.size() == 1):
 			_remove_item_from_station(target)
 			
 		elif target is usable_object and target.movable_item:

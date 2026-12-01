@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://hv8beo17jycu"]
+
+[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/Countertops/countertop.tscn" id="1_nhrd1"]
+[ext_resource type="Script" uid="uid://dyrt8ufdhvhh4" path="res://Scripts/Countertops/submission_countertop.gd" id="2_727as"]
+[ext_resource type="Texture2D" uid="uid://ccg04kmksstsy" path="res://assets/countertop_submission.png" id="2_q6dfq"]
+
+[node name="SubmissionCountertop" unique_id=1815198845 instance=ExtResource("1_nhrd1")]
+script = ExtResource("2_727as")
+
+[node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
+texture = ExtResource("2_q6dfq")
+
+[editable path="InteractionPoints"]

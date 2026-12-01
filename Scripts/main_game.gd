@@ -40,6 +40,7 @@ signal feedback_updated(rating_value)
 @export var quota = 200
 
 const RATING_FAILURE = 0.9
+const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -94,38 +95,38 @@ func _process(delta: float) -> void:
 			get_tree().quit()
 
 
-# Sets up navigation for the friendly chef, station registration for StationManager,
+# Sets up spawners, navigation for the friendly chef, station registration for StationManager,
 # autocomputes what interaction points are reachable, and places the starting items
 func _initialize_kitchen_map() -> void:
 	# deferred instantiation to prevent errors
 	await get_tree().process_frame
 
-	# temporary workaround until I make scenes for submission countertops and individual food spawners
-	var non_tilemap_stations: Array[Node2D] = []
-	for group_name in ["TempSpawners", "SubmissionCTopGroup"]:
-		var container := get_node_or_null(group_name)
-		if container == null:
+	# convert atlas spawner tiles on StationTiles into real FoodSpawner nodes
+	var spawner_cells: Array[Vector2i] = []
+	for cell in station_tiles.get_used_cells():
+		var tile_data := station_tiles.get_cell_tile_data(cell)
+		if tile_data == null:
 			continue
-		for child in container.get_children():
-			if child is Node2D and (child is StaticBody2D or child is ContainerHolder or child is FoodSpawner):
-				non_tilemap_stations.append(child)
+		var is_spawner: bool = tile_data.get_custom_data("is_spawner")
+		var item_id: int = tile_data.get_custom_data("food_item")
+		if is_spawner and item_id >= 0:
+			station_tiles.erase_cell(cell)
+			spawner_cells.append(cell)
+			var spawner := FOOD_SPAWNER_SCENE.instantiate() as FoodSpawner
+			spawner.food_item = item_id as Food.Item
+			spawner.preview_texture = Food.FOOD_TEXTURES.get(spawner.food_item, {}).get("raw_whole", null)
+			spawner.position = station_tiles.map_to_local(cell)
+			station_tiles.add_child(spawner)
 
-	# exclude non-tilemap stations from FloorTiles navigation
-	var extra_blocked: Array[Vector2i] = []
-	for station in non_tilemap_stations:
-		extra_blocked.append(floor_tiles.local_to_map(floor_tiles.to_local(station.global_position)))
+	# keep erased spawner tile cells marked as blocked for neighbor InteractionPoints
 	if floor_tiles.has_method("set_extra_blocked_cells"):
-		floor_tiles.set_extra_blocked_cells(extra_blocked)
+		floor_tiles.set_extra_blocked_cells(spawner_cells)
 
-	var all_stations: Array[Node2D] = []
-	for child in station_tiles.get_children():
-		if child is Node2D:
-			all_stations.append(child)
-	all_stations.append_array(non_tilemap_stations)
-
-	# register and setup interaction points for stations
+	# register stations, setup interaction points, and index countertops
 	var countertops_by_cell: Dictionary[Vector2i, Countertop] = {}
-	for station in all_stations:
+	for station in station_tiles.get_children():
+		if not (station is Node2D):
+			continue
 		station_manager.register_station(station)
 		var ip := station.get_node_or_null("InteractionPoints")
 		if ip != null and ip.has_method("compute_valid_points"):
@@ -133,7 +134,7 @@ func _initialize_kitchen_map() -> void:
 		if station is Countertop:
 			var cell := floor_tiles.local_to_map(floor_tiles.to_local(station.global_position))
 			countertops_by_cell[cell] = station
-	
+
 	# auto sets up the friendly chef's navigation region based on colliders (layer 1)
 	$FChefNavigationRegion.bake_navigation_polygon()
 

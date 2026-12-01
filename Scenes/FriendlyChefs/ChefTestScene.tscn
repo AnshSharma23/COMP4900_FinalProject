@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="1_25h4i"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="3_4urcr"]
-[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/countertop.tscn" id="4_keoam"]
+[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/Countertops/countertop.tscn" id="4_keoam"]
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="5_b3yu2"]
 [ext_resource type="PackedScene" uid="uid://dyyeruid1a0gu" path="res://Scenes/food_spawner.tscn" id="5_flnlj"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="6_uimj2"]
