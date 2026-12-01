@@ -63,7 +63,11 @@ func _hold_item(item: usable_object) -> void:
 
 func _drop_held_item(item: Node2D) -> void:
 	held_item_slot.remove_child(item)
-	get_tree().root.add_child(item)
+	var parent_scene := get_tree().current_scene
+	if parent_scene != null:
+		parent_scene.add_child(item)
+	else:
+		get_tree().root.add_child(item)
 
 	if item is usable_object:
 		item.container = null

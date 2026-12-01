@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
-[ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://camera_controller.gd" id="3_jbexl"]
+[ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
 [ext_resource type="Texture2D" uid="uid://bf06tmqeiqw10" path="res://assets/tilemaps/floor_tilemap.png" id="6_ns551"]
 [ext_resource type="Texture2D" uid="uid://bhs1hmfmio5q1" path="res://assets/tilemaps/wall_tilemap.png" id="7_0bxlt"]
@@ -301,6 +301,10 @@ type = 4
 position = Vector2(592, 560)
 type = 3
 
+[node name="CuttingBoard4" parent="StartingItems" unique_id=122619171 instance=ExtResource("8_l5ukw")]
+position = Vector2(368, 560)
+type = 1
+
 [node name="BowlPlate1" parent="StartingItems" unique_id=1539697765 instance=ExtResource("7_f52ns")]
 position = Vector2(464, 464)
 
@@ -319,7 +323,7 @@ position = Vector2(560, 560)
 item = 11
 
 [node name="Chicken" parent="StartingItems" unique_id=674639922 instance=ExtResource("6_2pltu")]
-position = Vector2(368, 560)
+position = Vector2(368, 464)
 
 [node name="OrderManager" parent="." unique_id=1344228537 node_paths=PackedStringArray("orderUI") instance=ExtResource("15_ordmg")]
 position = Vector2(148867, 354)

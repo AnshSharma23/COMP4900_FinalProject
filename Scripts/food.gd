@@ -234,6 +234,7 @@ func initialize_food():
 
 	match item:
 		Item.Chicken:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -241,6 +242,7 @@ func initialize_food():
 			$Contaminated/salmonella.visible = true
 
 		Item.Beef:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -248,6 +250,7 @@ func initialize_food():
 			$Contaminated/e_coli.visible = true
 
 		Item.Pork:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -255,36 +258,42 @@ func initialize_food():
 			$Contaminated/e_coli.visible = true
 
 		Item.Lettuce:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = false
 			food_dirty()
 
 		Item.Bell_Pepper:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			#cookable = true
 			food_dirty()
 
 		Item.Carrot:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			#cookable = true
 			food_dirty()
 
 		Item.Tomato:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = true
 			food_dirty()
 
 		Item.Cucumber:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = false
 			food_dirty()
 
 		Item.Bread:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = true
 			cookable = true
@@ -292,24 +301,28 @@ func initialize_food():
 			clean_level = 1
 
 		Item.Tortilla:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = true
 			cookable = true
 			clean_level = 1
 
 		Item.Pasta:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = false
 			cookable = true
 			clean_level = 0
 
 		Item.Cheese:
+			food_type = FoodTypes.Dairy
 			washable = false
 			cuttable = true
 			cookable = true
 			clean_level = 1
 
 		Item.Cream:
+			food_type = FoodTypes.Dairy
 			washable = false
 			cuttable = false
 			cookable = true
