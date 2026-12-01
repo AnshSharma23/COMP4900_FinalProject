@@ -16,8 +16,7 @@ signal money_updated(new_amount)
 signal rating_updated(rating_value)
 signal feedback_updated(rating_value)
 
-# Variable Exports
-# the set(value) block will auto-signal whenever the var value is changed
+# Variable Exports: the set(value) block will auto-signal whenever the var value is changed
 @export var active_orders = false:
 	set(value):
 		active_orders = value
