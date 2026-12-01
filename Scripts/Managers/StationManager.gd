@@ -10,7 +10,8 @@ var trash = []
 
 @onready var idles = [
 	$Idle1,
-	$Idle2
+	$Idle2,
+	$Idle3
 ]
 
 var sinks = []

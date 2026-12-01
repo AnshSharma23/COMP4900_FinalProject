@@ -37,6 +37,7 @@ font_size = 45
 
 [sub_resource type="SystemFont" id="SystemFont_o2krb"]
 font_names = PackedStringArray("Nirmala UI")
+subpixel_positioning = 0
 
 [sub_resource type="FontVariation" id="FontVariation_uf5wx"]
 base_font = SubResource("SystemFont_o2krb")

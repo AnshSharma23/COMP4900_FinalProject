@@ -17,7 +17,8 @@ var cookbook_hide = true
 var cookbook_pages= []
 var current_page = 0
 
-@onready var playerData = get_tree().get_first_node_in_group("player")
+@onready var playerData1 = get_tree().get_nodes_in_group("player")[0]
+@onready var playerData2 = get_tree().get_nodes_in_group("player")[1]
 @onready var thermometerDisplay = $Thermometer/ThermometerControl
 @onready var thermometerText = $Thermometer/ThermometerControl/Label
 @onready var rating_stars = $Stats/StatsVBox/Stars/Rating
@@ -28,8 +29,8 @@ var timer: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print(playerData)
-	playerData.LinkUI(self)
+	playerData1.LinkUI(self)
+	playerData2.LinkUI(self)
 	
 	#Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
