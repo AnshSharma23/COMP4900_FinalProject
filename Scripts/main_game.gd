@@ -1,5 +1,9 @@
 extends Node2D
 
+# For interfacing with the main menu
+const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
+@export var player_count: int = 2
+
 @onready var ui: Node2D = $UserInterface
 @onready var floor_tiles: TileMapLayer = $KitchenMap/FloorTiles
 @onready var station_tiles: TileMapLayer = $KitchenMap/StationTiles
@@ -38,15 +42,20 @@ signal feedback_updated(rating_value)
 @export var context_menu = false
 @export var gameOver = false
 @export var quota = 200
+@export var rating_failure = 1.0
 
-const RATING_FAILURE = 0.9
 const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	#makes the game pausable
+	if player_count == 1 and has_node("Player2"):
+		var p2 := $Player2
+		remove_child(p2)
+		p2.queue_free()
+
+	# makes the game pausable
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	# signal connections for the UI
@@ -54,12 +63,6 @@ func _ready() -> void:
 	orders_updated.connect(ui._on_orders_updated)
 	rating_updated.connect(ui._on_rating_updated)
 	feedback_updated.connect(ui._on_feedback_updated)
-
-	# signal to ui with the default values in here
-	#money_updated.emit(money_earned)
-	#orders_updated.emit(active_orders)
-	#rating_updated.emit(current_rating)
-	#feedback_updated.emit(all_feedback)
 
 	# helper for tilemap setup
 	_initialize_kitchen_map()
@@ -75,7 +78,7 @@ func _process(delta: float) -> void:
 		#feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
-	if current_rating <= RATING_FAILURE and !gameOver:
+	if current_rating < rating_failure and !gameOver:
 		$GameTimer.stop()
 	
 	if !gameOver:
@@ -83,7 +86,7 @@ func _process(delta: float) -> void:
 	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
 		if !gameOver:
 			gameOver = true
-			if current_rating <= RATING_FAILURE:
+			if current_rating < rating_failure:
 				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
 			elif money_earned < quota:
 				ui.OnGameEnd(false, "Gotta Earn More Money!")
@@ -92,12 +95,13 @@ func _process(delta: float) -> void:
 			$GameTimer.wait_time = 5
 			$GameTimer.start()
 		else:
-			get_tree().quit()
+			_return_to_main_menu()
 
 
 # Sets up spawners, navigation for the friendly chef, station registration for StationManager,
 # autocomputes what interaction points are reachable, and places the starting items
 func _initialize_kitchen_map() -> void:
+
 	# deferred instantiation to prevent errors
 	await get_tree().process_frame
 
@@ -154,15 +158,13 @@ func _place_starting_items(countertops_by_cell: Dictionary[Vector2i, Countertop]
 					push_warning("Starting item '%s' at cell %s is not positioned on top of a countertop." % [item.name, str(cell)])
 
 
-# quit game by pressing 'ESC', REMOVE FOR THE WEB EXPORT since it freezes the game instead.
-# better implementation could be pausing or returning to the main menu
+# Handles the 'ESC' keypress for returning to the main menu
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit_game"):
-		get_tree().quit()
-	#if event.is_action_pressed("pause_game"):
-		#print("paused pressed")
-		#if !game_paused:
-			#game_paused = true
-		#else:
-			#game_paused = false
-		#get_tree().paused = game_paused
+		_return_to_main_menu()
+
+
+# Sends back to the main menu via filepath (prone to breaking but wtv)
+func _return_to_main_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

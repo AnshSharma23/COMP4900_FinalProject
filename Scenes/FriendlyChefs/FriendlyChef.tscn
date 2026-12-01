@@ -24,7 +24,7 @@ shape = SubResource("CircleShape2D_sgmg2")
 [node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=591672605]
 modulate = Color(0.50220066, 0.7458352, 0.39513278, 1)
 position = Vector2(-5.9604645e-08, 8.940697e-08)
-scale = Vector2(0.032421876, 0.032421876)
+scale = Vector2(0.042, 0.042)
 texture = ExtResource("2_gnr8f")
 
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

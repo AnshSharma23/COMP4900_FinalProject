@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RawChicken"
-run/main_scene="uid://ce4cwccwffpcb"
+run/main_scene="uid://n1y2j3f53s7a"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

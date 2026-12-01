@@ -17,8 +17,6 @@ var cookbook_hide = true
 var cookbook_pages= []
 var current_page = 0
 
-@onready var playerData1 = get_tree().get_nodes_in_group("player")[0]
-@onready var playerData2 = get_tree().get_nodes_in_group("player")[1]
 @onready var thermometerDisplay = $Thermometer/ThermometerControl
 @onready var thermometerText = $Thermometer/ThermometerControl/Label
 @onready var rating_stars = $Stats/StatsVBox/Stars/Rating
@@ -29,10 +27,12 @@ var timer: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	playerData1.LinkUI(self)
-	playerData2.LinkUI(self)
+
+	# link the UI to players based on how many there are
+	for player in get_tree().get_nodes_in_group("player"):
+		player.LinkUI(self)
 	
-	#Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
+	# Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
 	cookbook_pages.append($Cookbook/HowToPlay)
 	cookbook_pages.append($Cookbook/TemperatureSafety)
@@ -48,8 +48,6 @@ func _ready() -> void:
 		p.visible = false
 	cookbook_pages.get(0).visible = true
 	
-	
-
 	# preset visibility so I can still see stuff in the inspector
 	$GameOver/Label.visible = false
 	thermometerDisplay.visible = false

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://n1y2j3f53s7a"]
+
+[ext_resource type="FontFile" uid="uid://cvfd7iik0judd" path="res://assets/fonts/BoldPixels.ttf" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dsgb1a4ifnby8" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://b0qy72bon0ju6" path="res://assets/menu_bg.png" id="2_1ehe0"]
+[ext_resource type="AudioStream" uid="uid://6jivi26qy1nx" path="res://assets/music-sfx/menu_music.mp3" id="2_48xlc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_ce3w2"]
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_n45e2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_dkp6t"]
+font = ExtResource("1_28flt")
+font_size = 52
+font_color = Color(0.926511, 0.926511, 0.926511, 1)
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
+font = ExtResource("1_28flt")
+font_size = 112
+outline_size = 24
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 28
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_offset = Vector2(0, 8)
+
+[node name="MainMenuControl" type="Control" unique_id=553034077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ce3w2")
+script = ExtResource("1_ce3w2")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1246807215]
+stream = ExtResource("2_48xlc")
+volume_db = -12.0
+pitch_scale = 0.95
+autoplay = true
+
+[node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=354587351]
+z_index = -1
+position = Vector2(640, 360)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_1ehe0")
+
+[node name="PlayGame1P" type="Button" parent="." unique_id=1329535284]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -354.5
+offset_top = -275.0
+offset_right = 354.5
+offset_bottom = -176.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "All controls are on the keyboard, click 'Space' in-game for specifics."
+
+[node name="ButtonLabel1P" type="Label" parent="PlayGame1P" unique_id=1116239315]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.5
+offset_top = -43.0
+offset_right = 347.5
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play Single Player"
+label_settings = SubResource("LabelSettings_dkp6t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayGame2P" type="Button" parent="." unique_id=1275070105]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -354.5
+offset_top = -155.0
+offset_right = 354.5
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "Player 1 uses the left side of the keyboard while Player 2 uses the right (or a game controller). "
+
+[node name="ButtonLabel2P" type="Label" parent="PlayGame2P" unique_id=1780689454]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.5
+offset_top = -43.0
+offset_right = 347.5
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play Local Co-op (2 Player)"
+label_settings = SubResource("LabelSettings_dkp6t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=435359100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -577.5
+offset_top = -308.75
+offset_right = 577.5
+offset_bottom = -91.25
+grow_horizontal = 2
+grow_vertical = 2
+text = "Please Eat Raw Chicken!"
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="PlayGame1P" to="." method="_on_start_game_1p"]
+[connection signal="pressed" from="PlayGame2P" to="." method="_on_start_game_2p"]
