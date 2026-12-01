@@ -19,13 +19,11 @@ shape = SubResource("RectangleShape2D_ga8is")
 [node name="Contaminated" type="Node2D" parent="." unique_id=672100723]
 
 [node name="e_coli" type="Sprite2D" parent="Contaminated" unique_id=1776840483]
-visible = false
 texture_filter = 1
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_m0i5e")
 
 [node name="floor_debris" type="Sprite2D" parent="Contaminated" unique_id=561866959]
-visible = false
 modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
 texture_filter = 1
 scale = Vector2(0.75, 0.75)
@@ -34,13 +32,11 @@ flip_h = true
 flip_v = true
 
 [node name="salmonella" type="Sprite2D" parent="Contaminated" unique_id=1549238909]
-visible = false
 texture_filter = 1
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_0rwqs")
 
 [node name="blood" type="Sprite2D" parent="Contaminated" unique_id=59690464]
-visible = false
 modulate = Color(1, 0, 0, 1)
 texture_filter = 1
 position = Vector2(1.7881393e-06, -2.3841858e-07)

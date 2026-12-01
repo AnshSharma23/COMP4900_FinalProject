@@ -68,10 +68,12 @@ func container_wash():
 	floor_debris = false
 	salmonella = false
 	e_coli = false
+	blood = false
 	state_clean()
 	
 func container_disinfect():
 	salmonella = false
 	e_coli = false
 	floor_debris = false
+	blood = false
 	state_clean()

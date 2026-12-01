@@ -34,6 +34,7 @@ func _ready() -> void:
 	
 	#Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
+	cookbook_pages.append($Cookbook/HowToPlay)
 	cookbook_pages.append($Cookbook/TemperatureSafety)
 	cookbook_pages.append($Cookbook/Conaminants)
 	cookbook_pages.append($Cookbook/CaesarSaladAssembly)
@@ -41,6 +42,7 @@ func _ready() -> void:
 	cookbook_pages.append($Cookbook/PastaAssembly)
 	cookbook_pages.append($Cookbook/Mistakes)
 	cookbook_pages.append($Cookbook/CuttingBoards)
+	cookbook_pages.append($Cookbook/AiChef)
 	
 	for p in cookbook_pages:
 		p.visible = false

@@ -230,6 +230,7 @@ func initialize_food():
 	$Contaminated/salmonella.visible = false
 	$Contaminated/e_coli.visible = false
 	$Contaminated/floor_debris.visible = false
+	$Contaminated/blood.visible = false
 
 	match item:
 		Item.Chicken:
