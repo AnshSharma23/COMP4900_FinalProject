@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b43xoqq4ywoqg"]
 
 [ext_resource type="Script" uid="uid://dnon5cr7fl4f6" path="res://Scripts/sharpener.gd" id="1_gxys5"]
-[ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="2_gxys5"]
+[ext_resource type="Texture2D" uid="uid://wlkhmigq6vm2" path="res://assets/knife_block.png" id="2_gxys5"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_xc3m1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
@@ -12,6 +12,7 @@ collision_layer = 3
 script = ExtResource("1_gxys5")
 
 [node name="SharpenerSprite" type="Sprite2D" parent="." unique_id=1377221152]
+self_modulate = Color(0.70980394, 0.6666667, 0.6, 1)
 texture_filter = 1
 texture_repeat = 1
 texture = ExtResource("2_gxys5")

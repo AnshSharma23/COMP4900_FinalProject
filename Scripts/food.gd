@@ -22,6 +22,9 @@ const FOOD_TEXTURES := {
 	},
 	Item.Pork: {
 		"raw_whole": preload("res://assets/pork_raw_whole.png"),
+		"raw_cut": preload("res://assets/pork_raw_cut.png"),
+		"cooked_whole": preload("res://assets/pork_cooked_whole.png"),
+		"cooked_cut": preload("res://assets/pork_cooked_cut.png"),
 	},
 	Item.Lettuce: {
 		"raw_whole": preload("res://assets/lettuce_whole.png"),
@@ -29,18 +32,23 @@ const FOOD_TEXTURES := {
 	},
 	Item.Carrot: {
 		"raw_whole": preload("res://assets/carrot_whole.png"),
+		"raw_cut": preload("res://assets/carrot_cut.png"),
 	},
 	Item.Tomato: {
 		"raw_whole": preload("res://assets/tomato_whole.png"),
+		"cooked_whole": preload("res://assets/tomato_sauce.png"),
+		"cooked_cut": preload("res://assets/tomato_sauce.png"),
 	},
 	Item.Cucumber: {
 		"raw_whole": preload("res://assets/cucumber_whole.png"),
+		"raw_cut": preload("res://assets/cucumber_cut.png"),
 	},
 	Item.Bread: {
 		"raw_whole": preload("res://assets/bread_whole.png"),
 	},
 	Item.Pasta: {
 		"raw_whole": preload("res://assets/pasta_dry.png"),
+		"cooked_whole": preload("res://assets/pasta_cooked.png"),
 	},
 	Item.Cheese: {
 		"raw_whole": preload("res://assets/cheese_whole.png"),
@@ -176,7 +184,7 @@ func check_cooked_temps():
 	
 	if temp >= 55 && item != Item.Tomato:
 		visual_cooked = true
-	elif temp >= TOMATO_SAUCE_OPTIMAL_TEMP && item == Item.Tomato:
+	elif temp >= 70 && item == Item.Tomato:
 		visual_cooked = true
 
 	if item == Item.Chicken && cut && temp >= CHICKEN_CUT_SAFE_TEMP:
@@ -234,6 +242,7 @@ func initialize_food():
 
 	match item:
 		Item.Chicken:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -241,6 +250,7 @@ func initialize_food():
 			$Contaminated/salmonella.visible = true
 
 		Item.Beef:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -248,6 +258,7 @@ func initialize_food():
 			$Contaminated/e_coli.visible = true
 
 		Item.Pork:
+			food_type = FoodTypes.Meat
 			#washable = false
 			cuttable = true
 			cookable = true
@@ -255,36 +266,42 @@ func initialize_food():
 			$Contaminated/e_coli.visible = true
 
 		Item.Lettuce:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = false
 			food_dirty()
 
 		Item.Bell_Pepper:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			#cookable = true
 			food_dirty()
 
 		Item.Carrot:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			#cookable = true
 			food_dirty()
 
 		Item.Tomato:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = true
 			food_dirty()
 
 		Item.Cucumber:
+			food_type = FoodTypes.Vegetable
 			washable = true
 			cuttable = true
 			cookable = false
 			food_dirty()
 
 		Item.Bread:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = true
 			cookable = true
@@ -292,24 +309,28 @@ func initialize_food():
 			clean_level = 1
 
 		Item.Tortilla:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = true
 			cookable = true
 			clean_level = 1
 
 		Item.Pasta:
+			food_type = FoodTypes.Grain
 			washable = false
 			cuttable = false
 			cookable = true
 			clean_level = 0
 
 		Item.Cheese:
+			food_type = FoodTypes.Dairy
 			washable = false
 			cuttable = true
 			cookable = true
 			clean_level = 1
 
 		Item.Cream:
+			food_type = FoodTypes.Dairy
 			washable = false
 			cuttable = false
 			cookable = true

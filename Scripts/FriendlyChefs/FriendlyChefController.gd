@@ -15,6 +15,7 @@ var step: int = 0
 var ingredient: Food.Item = Food.Item.Cheese
 var taskList = []
 var targetStation
+var claimedObject = null
 var atTarget = false
 var targetAngle = rotation
 
@@ -22,16 +23,16 @@ var temp = 0
 
 var abandon: bool = false
 var delay: bool = false
-var reset: bool = true
+var reset: bool = false
 
 var newTask: ChefTask = ChefTask.Idle
 var newIngredient: Food.Item = Food.Item.Cheese
 
 func _ready():
 	add_to_group("chefs")
-	manager = get_tree().get_first_node_in_group("station_manager") as StationManager
+	manager = get_node_or_null("%StationManager") as StationManager
 	if manager == null:
-		manager = get_node_or_null("%StationManager") as StationManager
+		manager = get_tree().get_first_node_in_group("station_manager") as StationManager
 	super._ready()
 	
 ## TEMP
@@ -120,18 +121,15 @@ func BuildTaskList():
 	DecideAction()
 	
 func DecideAction():
+	_release_claimed_object()
 	delay = false
 	if step >= taskList.size():
 		taskList.clear()
 		step = 0
-		#SetRole(ChefTask.Idle)
-		#if temp == 0:
-			#AssignIngredient(Food.Item.Chicken)
-			#temp += 1
-		#elif temp == 1:
-			#AssignIngredient(Food.Item.Lettuce)
-			#temp += 1
-		#else:
+		if abandon or reset:
+			abandon = true
+			CheckContinue()
+			return
 		IdleRole()
 		return
 	var current: TaskStep = taskList.get(step)
@@ -158,6 +156,7 @@ func DecideAction():
 		var station = manager.GetSinkTarget()
 		if station != null:
 			station.AssignSink(self)
+			claimedObject = station
 			GoToStation(station)
 		else:
 			delay = true
@@ -166,18 +165,21 @@ func DecideAction():
 		var station = manager.GetEmptyStove()
 		if station != null:
 			station.AssignStove(self)
+			claimedObject = station
 			GoToStation(station)
 		else:
 			delay = true
 			CheckContinue()
 	elif current == TaskStep.Chop:
-		if not is_instance_valid(heldItem):
+		if not is_instance_valid(heldItem) or not (heldItem is Food):
 			abandon = true
 			CheckContinue()
 			return
-		var station = manager.GetEmptyCuttingBoard(heldItem.food_type)
+		var station = manager.GetEmptyCuttingBoard(heldItem)
 		if station != null:
-			manager.GetBoard(station).AssignBoard(self)
+			var board = manager.GetBoard(station)
+			board.AssignBoard(self)
+			claimedObject = board
 			GoToStation(station)
 		else:
 			delay = true
@@ -185,7 +187,9 @@ func DecideAction():
 	elif current == TaskStep.Plate:
 		var station = manager.GetPlateTarget(ingredient)
 		if station != null:
-			manager.GetPlate(station).AssignPlate(self)
+			var plate = manager.GetPlate(station)
+			plate.AssignPlate(self)
+			claimedObject = plate
 			GoToStation(station)
 		else:
 			delay = true
@@ -216,6 +220,8 @@ func DecideAction():
 			Wait()
 
 func CompleteAction():
+	if not CheckContinue():
+		return
 	step += 1
 	DecideAction()
 	
@@ -276,9 +282,10 @@ func _physics_process(delta: float):
 		velocity = desired_velocity
 		move_and_slide()
 		
-	if dir.length_squared() > 0.0001:
-		var angle := dir.angle()
-		rotation = lerp_angle(rotation - 90, angle, 10 * delta) + 90
+	var move_dir = velocity if velocity.length_squared() > 1.0 else dir
+	if move_dir.length_squared() > 0.0001:
+		var angle := Vector2(0, -1).angle_to(move_dir)
+		rotation = lerp_angle(rotation, angle, 1.0 - exp(-10.0 * delta))
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	if !moving:
@@ -411,7 +418,7 @@ func PlateIngredient():
 	await get_tree().create_timer(GetRandomWait()).timeout
 	if !CheckContinue(): return
 	var plate = manager.GetPlate(targetStation)
-	if not (plate is BowlPlate) or not is_instance_valid(heldItem):
+	if not (plate is BowlPlate) or not is_instance_valid(heldItem) or not manager.CheckFoodMatch(plate, ingredient):
 		delay = true
 		CheckContinue()
 		return
@@ -419,6 +426,7 @@ func PlateIngredient():
 	_place_item_on_station(heldItem, plate)
 	item.ghost()
 	plate.check_meal()
+	_release_claimed_object()
 	await get_tree().create_timer(GetRandomWait()).timeout
 	CompleteAction()
 	
@@ -429,14 +437,26 @@ func Wait():
 func GetRandomWait():
 	return randf_range(0.8, 1.5)
 
+func _release_claimed_object() -> void:
+	if is_instance_valid(claimedObject) and claimedObject.ownedBy == self:
+		claimedObject.ownedBy = null
+	claimedObject = null
+
+func _get_current_step() -> TaskStep:
+	if step >= 0 and step < taskList.size():
+		return taskList.get(step)
+	return TaskStep.Idle
+
 func CheckContinue():
 	if !abandon:
 		if !delay:
 			return true
 		else:
+			_release_claimed_object()
 			taskList.insert(step, TaskStep.Wait)
 			DecideAction()
 			return false
+	_release_claimed_object()
 	if reset:
 		reset = false
 		abandon = false
@@ -457,20 +477,24 @@ func ItemStolen(food: Food):
 	abandon = true
 	
 func BoardStolen():
-	print("board has been stolen")
-	delay = true
+	if _get_current_step() == TaskStep.Chop:
+		print("board has been stolen")
+		delay = true
 
 func StoveStolen():
-	print("stove has been stolen")
-	delay = true
+	if _get_current_step() == TaskStep.Cook:
+		print("stove has been stolen")
+		delay = true
 	
 func SinkStolen():
-	print("sink has been stolen")
-	delay = true
+	if _get_current_step() == TaskStep.Wash:
+		print("sink has been stolen")
+		delay = true
 	
 func PlateStolen():
-	print("plate has been stolen")
-	delay = true
+	if _get_current_step() == TaskStep.Plate:
+		print("plate has been stolen")
+		delay = true
 
 ## PLAN - if multiple friendly chefs (out of scope?)
 ## containers track who is heading for each point

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_hkgb7"]
 [ext_resource type="Texture2D" uid="uid://5u77cfle13nq" path="res://assets/MealProgress/quarter.png" id="4_xyk3u"]
 [ext_resource type="Texture2D" uid="uid://bfl6mtgxgcha0" path="res://assets/MealProgress/Third.png" id="5_hxfly"]
-[ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="5_ok4uq"]
+[ext_resource type="Texture2D" uid="uid://8xppr32w8uqd" path="res://assets/banh_mi_sandwich.png" id="5_ok4uq"]
 [ext_resource type="Texture2D" uid="uid://l5egw5nwc4en" path="res://assets/tomato_pasta_plated.png" id="6_lhldh"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="6_tbs6q"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="7_hxfly"]

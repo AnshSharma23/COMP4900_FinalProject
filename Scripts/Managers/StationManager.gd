@@ -56,27 +56,49 @@ func GetIdleSpot():
 		return null
 	return idles.pick_random()
 
-# should path to the correct cutboard based on foodtype, implement later
-func GetEmptyCuttingBoard(type: Food.FoodTypes):
+func _has_valid_interaction_point(station) -> bool:
+	return (
+		is_instance_valid(station)
+		and station.interactionPoints != null
+		and not station.interactionPoints.validPoints.is_empty()
+	)
+
+func GetRequiredBoardType(food: Food) -> CuttingBoard.BoardType:
+	match food.food_type:
+		Food.FoodTypes.Vegetable:
+			return CuttingBoard.BoardType.FruitVeg
+		Food.FoodTypes.Dairy, Food.FoodTypes.Grain:
+			return CuttingBoard.BoardType.BakeDairy
+		Food.FoodTypes.Meat:
+			return CuttingBoard.BoardType.CookedMeat if food.cooked else CuttingBoard.BoardType.RawMeat
+	return CuttingBoard.BoardType.FreeFrom
+
+func GetEmptyCuttingBoard(food: Food):
+	if not is_instance_valid(food):
+		return null
+	var required_type := GetRequiredBoardType(food)
 	for c in stations:
-		if not c.held_item.is_empty():
+		if not _has_valid_interaction_point(c):
+			continue
+		if not c.held_item.is_empty() and is_instance_valid(c.held_item.get(0)):
 			if c.held_item.get(0) is CuttingBoard:
 				var board := c.held_item.get(0) as CuttingBoard
-				if board.held_item.is_empty() and board.usedBy == null:
+				if board.type == required_type and board.held_item.is_empty() and board.usedBy == null:
 					return c
-	print("no cutting board found")
+	print("no matching cutting board found for " + str(required_type))
 	return null
 	
 func GetEmptyStove():
 	for s in stoves:
-		if s.held_item.is_empty():
+		if _has_valid_interaction_point(s) and s.held_item.is_empty():
 			return s
 	return null
 
 func GetBoard(station):
-	if station == null or station.held_item.is_empty():
+	if not is_instance_valid(station) or station.held_item.is_empty():
 		return null
-	return station.held_item.get(0)
+	var item = station.held_item.get(0)
+	return item if is_instance_valid(item) else null
 
 func GetPlateTarget(ing: Food.Item):
 	var plates = GetPlatesInOrder()
@@ -88,19 +110,22 @@ func GetPlateTarget(ing: Food.Item):
 
 func GetSinkTarget():
 	for s in sinks:
-		if s.held_item.is_empty():
+		if _has_valid_interaction_point(s) and s.held_item.is_empty():
 			return s
 	return null
 
 func GetPlate(station):
-	if station == null or station.held_item.is_empty():
+	if not is_instance_valid(station) or station.held_item.is_empty():
 		return null
-	return station.held_item.get(0)
+	var item = station.held_item.get(0)
+	return item if is_instance_valid(item) else null
 	
 func GetPlatesInOrder():
 	var plates = []
 	for c in stations:
-		if not c.held_item.is_empty():
+		if not _has_valid_interaction_point(c):
+			continue
+		if not c.held_item.is_empty() and is_instance_valid(c.held_item.get(0)):
 			if c.held_item.get(0) is BowlPlate:
 				var c_plate := c.held_item.get(0) as BowlPlate
 				var i = plates.size()
@@ -113,6 +138,8 @@ func GetPlatesInOrder():
 	return plates
 	
 func CheckFoodMatch(plate: BowlPlate, food: Food.Item):
+	if not is_instance_valid(plate) or plate.completed or plate.meal_type == BowlPlate.Meal.RUINED:
+		return false
 	if plate.held_item.is_empty():
 		return true
 	if caesarSalad.has(food):

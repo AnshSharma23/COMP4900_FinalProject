@@ -18,7 +18,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	for f in held_item:
-		if is_instance_valid(f) and f is usable_object:
+		if is_instance_valid(f) and f is usable_object and not (f is BowlPlate):
 			# Contaminate self
 			if f.salmonella: self.salmonella = true
 			if f.e_coli: self.e_coli = true
