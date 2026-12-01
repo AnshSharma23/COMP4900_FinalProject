@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://k4ox7hhfaw4" path="res://assets/Knife.png" id="5_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://c2hsv4yfktskm" path="res://assets/Indicator.png" id="6_3smsa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g6spl"]
 radius = 12.0
@@ -28,7 +32,72 @@ position = Vector2(0, -4)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("2_cvnsp")
 
+[node name="StateIndicators" type="Node2D" parent="Sprite" unique_id=484673810]
+show_behind_parent = true
+position = Vector2(0, 79.99999)
+scale = Vector2(19.999998, 19.999998)
+
+[node name="indicator" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1236393458]
+visible = false
+modulate = Color(0.49019608, 0.49019608, 0.49019608, 0.32156864)
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(4.814825e-35, -16.000002)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_3smsa")
+flip_v = true
+
+[node name="salmonella" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1608245481]
+visible = false
+position = Vector2(-16.000002, -24.000004)
+scale = Vector2(0.31249997, 0.31249997)
+texture = ExtResource("3_6t5aa")
+
+[node name="floor_debris" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=27672445]
+visible = false
+modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
+texture_filter = 1
+position = Vector2(16, -24.000004)
+scale = Vector2(0.32031253, 0.265625)
+texture = ExtResource("3_6t5aa")
+flip_h = true
+flip_v = true
+
+[node name="e_coli" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=319962521]
+visible = false
+position = Vector2(-6.000001, -25.000004)
+scale = Vector2(0.31249997, 0.31249997)
+texture = ExtResource("4_vgqql")
+
+[node name="blood" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=1000548732]
+visible = false
+modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+position = Vector2(5, -25.000004)
+scale = Vector2(0.375, 0.234375)
+texture = ExtResource("4_vgqql")
+flip_h = true
+flip_v = true
+
+[node name="knife" type="Sprite2D" parent="Sprite/StateIndicators" unique_id=902892359]
+visible = false
+texture_filter = 1
+position = Vector2(0.9999998, 21)
+rotation = -0.7853983
+scale = Vector2(0.0636842, 0.0636842)
+texture = ExtResource("5_x3wgy")
+
+[node name="indicator" type="Sprite2D" parent="Sprite/StateIndicators/knife" unique_id=974553595]
+modulate = Color(1, 0.44313726, 0, 1)
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(-11.103353, -11.103307)
+rotation = 0.7853983
+scale = Vector2(1.5702482, 1.5702482)
+texture = ExtResource("6_3smsa")
+
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
+visible = false
 light_mask = 3
 visibility_layer = 3
 shape = SubResource("CircleShape2D_g6spl")
@@ -37,13 +106,16 @@ shape = SubResource("CircleShape2D_g6spl")
 radius = 20.0
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1038598325]
+visible = false
 radius = 17.54
 affect_navigation_mesh = true
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=515002757]
+visible = false
 collision_mask = 2
 
 [node name="InteractionHitbox" type="CollisionShape2D" parent="InteractionArea" unique_id=512814467]
+visible = false
 position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_w3kou")
 

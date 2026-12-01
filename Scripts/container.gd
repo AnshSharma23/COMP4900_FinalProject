@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 			if f.salmonella: self.salmonella = true
 			if f.e_coli: self.e_coli = true
 			if f.floor_debris: self.floor_debris = true
+			if f.blood: self.blood = true
 	
 	for f in held_item:
 		if is_instance_valid(f) and f is usable_object:
@@ -32,6 +33,7 @@ func _process(delta: float) -> void:
 			if self.floor_debris:
 				container_dirty(0.0)
 				f.floor_debris = true
+			if self.blood: f.blood = true
 
 func add_item(i: usable_object):
 	# changed from <= to <, was letting multiple items be added to a container
