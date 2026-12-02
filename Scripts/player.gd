@@ -56,7 +56,7 @@ func _process(delta):
 	if busy:
 		$ProgressBarSprite.global_rotation_degrees = 0
 		$ProgressBarSprite.global_position = self.global_position + Vector2(0,-14.0)
-		if not $ProgressBarSprite.visible:	
+		if not $ProgressBarSprite.visible:
 			$ProgressBarSprite.visible = true
 		$SubViewport/ProgressBar.set_value_no_signal( 1-($ProgressTimer.time_left/$ProgressTimer.wait_time))
 		if $ProgressTimer.is_stopped():
@@ -79,12 +79,13 @@ func _process(delta):
 		else:
 			text_pickdrop.visible = false
 		
-		var i_sharpener = (target is Sharpener and held_node == null) 
+		var i_sharpener = (target is Sharpener and held_node == null)
+		var i_firstaid = (target is FirstAid and held_node == null)
 		var i_cuttingboard = (target is CuttingBoard and target.held_item.size() > 0)
 		var i_sink = (target is Sink)
 		var i_stove = (target is Stove and target.held_item.size() > 0)
 		var i_countertop = (target is Countertop and ((target.held_item.size() <= 0 and target.is_contaminated() and held_node == null) or (target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0 and target.held_item[0].cuttable_food())))
-		if i_sharpener or i_cuttingboard or i_sink or i_stove or i_countertop:
+		if i_sharpener or i_cuttingboard or i_sink or i_stove or i_countertop or i_firstaid:
 			text_interact.visible = true
 		else:
 			text_interact.visible = false
@@ -116,7 +117,7 @@ func _process(delta):
 				else: _remove_item_from_station(placed_item)
 			else:
 				var item := target.remove_item() as usable_object
-				if item != null: _hold_item(item) 
+				if item != null: _hold_item(item)
 	
 	# dropping items
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node != null:
@@ -149,10 +150,12 @@ func _process(delta):
 	
 	# object interaction
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_interact"):
-		if target is Sharpener and held_node == null:
+		if target is FirstAid and held_node == null:
+			target.heal(self)
+		elif target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
 		elif target is CuttingBoard:
-			if target.held_item.size() > 0:	
+			if target.held_item.size() > 0:
 				_cut_food(target)
 			elif held_node is SprayBottle:
 				target.container_disinfect()
@@ -191,9 +194,9 @@ func _process(delta):
 func movement_controller(delta):
 	# normalized 2D vector based on WASD, prevents diagonal movement from being faster
 	var direction = Input.get_vector("p" + str(playerNum) + "_move_left",
-									 "p" + str(playerNum) + "_move_right",
-									 "p" + str(playerNum) + "_move_up",
-									 "p" + str(playerNum) + "_move_down")
+		"p" + str(playerNum) + "_move_right",
+		"p" + str(playerNum) + "_move_up",
+		"p" + str(playerNum) + "_move_down")
 
 	# smooth rotation handling (via linear interpolation)
 	if direction.length() > 0.0:
@@ -295,15 +298,15 @@ func state_represent():
 	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
 	else: sprite_contaminated.visible = false
 	
-	if sharpness < 0.7: 
+	if sharpness < 0.7:
 		sprite_knife.visible = true
-		if sharpness <= 0.4: 
+		if sharpness <= 0.4:
 			sprite_knife_indicator_background.modulate = Color.RED
-		elif sharpness == 0.5: 
+		elif sharpness == 0.5:
 			sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
 		else:
 			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
-	else: 
+	else:
 		sprite_knife.visible = false
 
 func hand_contaminate(item: usable_object):
