@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dsgb1a4ifnby8" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://b0qy72bon0ju6" path="res://assets/menu_bg.png" id="2_1ehe0"]
 [ext_resource type="AudioStream" uid="uid://6jivi26qy1nx" path="res://assets/music-sfx/menu_music.mp3" id="2_48xlc"]
+[ext_resource type="PackedScene" uid="uid://dl3s7k0lekvkj" path="res://Scenes/cookbook.tscn" id="5_n45e2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
 bg_color = Color(0, 0, 0, 1)
@@ -133,6 +134,8 @@ text = "Please Eat Raw Chicken!"
 label_settings = SubResource("LabelSettings_w3kou")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Cookbook" parent="." unique_id=1579365131 instance=ExtResource("5_n45e2")]
 
 [connection signal="pressed" from="PlayGame1P" to="." method="_on_start_game_1p"]
 [connection signal="pressed" from="PlayGame2P" to="." method="_on_start_game_2p"]
