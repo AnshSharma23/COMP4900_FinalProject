@@ -54,6 +54,7 @@ func wash_food():
 func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1
 	floor_debris = false
+	player.hands_floor_debris = false
 	$WashHandsSFX.pitch_scale = randf_range(0.95, 1.05)
 	$WashHandsSFX.play()
 	_trigger_running_visual()

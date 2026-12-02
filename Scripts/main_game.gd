@@ -90,11 +90,12 @@ func _process(delta: float) -> void:
 		gameOver = true
 		var mistake_count := _get_mistake_count()
 		if current_rating < rating_failure:
-			ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!", mistake_count)
+			ui.OnGameEnd(false, "Rating Too Low,\n Ensure Food Is To Eat Safe Next Time!", mistake_count)
 		elif money_earned < quota:
 			ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
 		elif money_earned >= quota:
 			ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
+		
 
 
 func _get_mistake_count() -> int:

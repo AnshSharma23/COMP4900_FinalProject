@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
-[ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
+[ext_resource type="PackedScene" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="AudioStream" uid="uid://fuwxhgsyy44r" path="res://assets/music-sfx/game_music_SunshineSamba.mp3" id="2_sgmg2"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_4srsv"]
-[ext_resource type="PackedScene" uid="uid://hv8beo17jycu" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
+[ext_resource type="PackedScene" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_an1vu"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
@@ -24,7 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://c7063ft78uokw" path="res://assets/pork_raw_whole.png" id="19_58qbg"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
-[ext_resource type="Script" uid="uid://talolwwiiy0i" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
+[ext_resource type="Script" uid="uid://d302hdxi6vjrm" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
 [ext_resource type="Texture2D" uid="uid://bsgnhe1vial4i" path="res://assets/carrot_whole.png" id="23_gnsnf"]
 [ext_resource type="Texture2D" uid="uid://f0dbrex7mg3d" path="res://assets/cucumber_whole.png" id="24_3bgrf"]
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="26_vt8ts"]
@@ -247,7 +247,6 @@ autostart = true
 stream = ExtResource("2_sgmg2")
 volume_db = -4.0
 autoplay = true
-bus = &"Music"
 
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 

@@ -179,9 +179,11 @@ func _process(delta):
 			elif target.held_item[0] is Food:
 				target.wash_food()
 				target.container_wash()
+				target.wash_hands(self)
 			elif target.held_item[0] is BowlPlate:
 				target.wash_dish()
 				target.container_wash()
+				target.wash_hands(self)
 		elif target is Stove:
 			if target.held_item.size() > 0:
 				_check_temperature(target.held_item[0])

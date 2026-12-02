@@ -159,7 +159,7 @@ func check_CaesarSalad() -> bool:
 				meal_type = Meal.RUINED;
 		
 			
-	if cut_lettuce && cut_chicken && cut_cheese && held_item.size() == 3 && meal_type == Meal.CaesarSalad:
+	if cut_lettuce && cut_chicken && cut_cheese && meal_type == Meal.CaesarSalad:
 		completed = true;
 		
 		$ObjectSprite/CaesarSalad/component_lettuce.visible = false
@@ -259,7 +259,7 @@ func check_BanhMi() -> bool:
 				meal_type = Meal.RUINED;
 		
 			
-	if cut_pork && cut_cucumber && cut_carrot && bread && meal_type == Meal.BanhMi && held_item.size() == 4:
+	if cut_pork && cut_cucumber && cut_carrot && bread && meal_type == Meal.BanhMi:
 		completed = true;
 		$ObjectSprite/BanhMi/component_bread.visible = false
 		$ObjectSprite/BanhMi/component_carrot.visible = false
@@ -312,7 +312,7 @@ func check_Pasta() -> bool:
 		if meal_type == Meal.Pasta && !((f.item == Food.Item.Pasta) || (f.item == Food.Item.Tomato)):
 			meal_type = Meal.RUINED;
 	
-	if cooked_tomato && cooked_pasta && held_item.size() == 2 && meal_type == Meal.Pasta:
+	if cooked_tomato && cooked_pasta && meal_type == Meal.Pasta:
 		completed = true;
 		$ObjectSprite/Pasta/component_pasta.visible = false
 		$ObjectSprite/Pasta/component_tomato.visible = false

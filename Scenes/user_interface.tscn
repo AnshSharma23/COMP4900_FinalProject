@@ -145,9 +145,9 @@ texture = ExtResource("4_4d574")
 flip_v = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
-visible = false
 
 [node name="Label" type="Label" parent="GameOver" unique_id=108022575]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
