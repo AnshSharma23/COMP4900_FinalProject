@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dl3s7k0lekvkj"]
 
 [ext_resource type="Texture2D" uid="uid://sc2kdrlv6g6i" path="res://assets/page.png" id="1_7xxcj"]
+[ext_resource type="Script" uid="uid://csm6n0eodtawu" path="res://Scenes/cookbook.gd" id="1_mxagd"]
 [ext_resource type="Texture2D" uid="uid://by7gi5vf5jnlq" path="res://assets/rating_unfilled.png" id="2_3mwht"]
 [ext_resource type="Texture2D" uid="uid://b87q020gm2kcs" path="res://assets/rating_filled.png" id="3_e0uxa"]
 [ext_resource type="Texture2D" uid="uid://b21mbxe8f2ggp" path="res://assets/CuttingBoard.png" id="4_hoi0t"]
@@ -9,10 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="7_mxagd"]
 [ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="8_s7g6s"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="9_j5uk8"]
+[ext_resource type="Texture2D" uid="uid://dox6stltg7kv3" path="res://assets/knife_sharpener.png" id="10_hdnhe"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="10_s6de0"]
 [ext_resource type="Texture2D" uid="uid://trb58kaio28m" path="res://assets/chicken_cooked_cut.png" id="11_hdnhe"]
+[ext_resource type="Texture2D" uid="uid://bmcrd8fle0pjc" path="res://assets/first_aid_kit.png" id="11_mds5x"]
 [ext_resource type="Texture2D" uid="uid://dhdrwhkw0ksmv" path="res://assets/lettuce_whole.png" id="12_mds5x"]
+[ext_resource type="Texture2D" uid="uid://chpaafsf2qx" path="res://assets/spray_bottle.png" id="12_so6m4"]
 [ext_resource type="Texture2D" uid="uid://cyucm7dgeqf00" path="res://assets/sink_running.png" id="13_so6m4"]
+[ext_resource type="Texture2D" uid="uid://surlgm2lvluu" path="res://assets/trash_placeholder.png" id="13_tho6t"]
 [ext_resource type="Texture2D" uid="uid://ddkwophk4pmi6" path="res://assets/lettuce_chopped.png" id="14_tho6t"]
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="15_yrvoi"]
 [ext_resource type="Texture2D" uid="uid://bfqhv2qrjmwbj" path="res://assets/cheese_cut.png" id="16_rdw2y"]
@@ -39,7 +44,15 @@ subpixel_positioning = 0
 [sub_resource type="FontVariation" id="FontVariation_ccqgd"]
 base_font = SubResource("SystemFont_o2krb")
 
-[node name="Node2D" type="Node2D" unique_id=1579365131]
+[sub_resource type="SystemFont" id="SystemFont_andcj"]
+font_names = PackedStringArray("Nirmala UI")
+subpixel_positioning = 0
+
+[sub_resource type="FontVariation" id="FontVariation_mxagd"]
+base_font = SubResource("SystemFont_andcj")
+
+[node name="Cookbook" type="Node2D" unique_id=1579365131]
+script = ExtResource("1_mxagd")
 
 [node name="Cookbook" type="CanvasLayer" parent="." unique_id=71925070]
 offset = Vector2(0, 245)
@@ -66,6 +79,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 9
 theme_override_font_sizes/bold_font_size = 9
 text = "[SPACE] Cookbook Guide <[V] | [B]>"
+metadata/_edit_use_anchors_ = true
 
 [node name="PageNum" type="RichTextLabel" parent="Cookbook" unique_id=1959202728]
 anchors_preset = 3
@@ -84,6 +98,7 @@ theme_override_font_sizes/normal_font_size = 9
 theme_override_font_sizes/bold_font_size = 8
 text = "(X/Y)"
 horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=796867369]
 visible = false
@@ -105,6 +120,7 @@ theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = " Player 1 Controls"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="P1Controls" type="RichTextLabel" parent="Cookbook/Controls" unique_id=985968300]
 anchors_preset = 3
@@ -128,6 +144,7 @@ text = "[W,A,S,D] = 	Move
 [V] | [B] = Cookbook Scroll
 [1,2,3] = Assign AI Chef
 [Backspace] = Pause"
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/Controls" unique_id=549014408]
 anchors_preset = 3
@@ -146,6 +163,7 @@ theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = " Player 2 Controls"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="P2Controls" type="RichTextLabel" parent="Cookbook/Controls" unique_id=333002177]
 anchors_preset = 3
@@ -169,6 +187,7 @@ text = "[I,J,K,L]/(LS) or (D-Pad) = 	Move
 (RB) | (LB) = Cookbook Scroll
 (LT, RT, Y) = Assign AI Chef
 (Start) = Pause"
+metadata/_edit_use_anchors_ = true
 
 [node name="HowToPlay" type="Node2D" parent="Cookbook" unique_id=1263188177]
 visible = false
@@ -189,6 +208,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "How To Play!"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Goal" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=1342236578]
 anchors_preset = 3
@@ -208,6 +228,7 @@ theme_override_font_sizes/normal_font_size = 12
 text = "GOAL: Make at least $250 WITHOUT having less than a 1 star review!
 "
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Money" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=215741740]
 anchors_preset = 3
@@ -227,6 +248,7 @@ theme_override_font_sizes/normal_font_size = 11
 text = "Earn money from completing orders and submitting them to the counter.
 Fast orders will also yield tips!
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Ratings" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=1689560388]
 anchors_preset = 3
@@ -246,6 +268,7 @@ theme_override_font_sizes/normal_font_size = 11
 text = "Ratings are influenced by the quality and timeliness of your orders
 "
 horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Fast" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=1076226083]
 anchors_preset = 3
@@ -264,6 +287,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 11
 text = "= Fast Orders
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Slow" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=244355224]
 anchors_preset = 3
@@ -282,6 +306,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 11
 text = "Slow Orders = 
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Stars" type="Control" parent="Cookbook/HowToPlay" unique_id=1246549998]
 layout_mode = 3
@@ -302,6 +327,7 @@ value = 100.0
 texture_under = ExtResource("2_3mwht")
 texture_progress = ExtResource("3_e0uxa")
 tint_under = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="RatingBad" type="TextureProgressBar" parent="Cookbook/HowToPlay/Stars" unique_id=855593227]
 modulate = Color(0.679, 0.2, 0.249, 1)
@@ -317,6 +343,7 @@ value = 20.0
 texture_under = ExtResource("2_3mwht")
 texture_progress = ExtResource("3_e0uxa")
 tint_under = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="RatingFail" type="TextureProgressBar" parent="Cookbook/HowToPlay/Stars" unique_id=337982598]
 modulate = Color(0.679, 0.2, 0.249, 1)
@@ -331,6 +358,7 @@ offset_bottom = 3546.0
 texture_under = ExtResource("2_3mwht")
 texture_progress = ExtResource("3_e0uxa")
 tint_under = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ContaminatedOrders" type="RichTextLabel" parent="Cookbook/HowToPlay" unique_id=955439060]
 anchors_preset = 3
@@ -347,6 +375,120 @@ grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 text = "Orders Contaminated with Salmoella, E.Coli, or Dirt will yield no money &"
+metadata/_edit_use_anchors_ = true
+
+[node name="Conaminants" type="Node2D" parent="Cookbook" unique_id=2023044319]
+visible = false
+position = Vector2(1079, 539)
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1285144578]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 183.0
+offset_bottom = -39.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/bold_font_size = 12
+text = "Contaminants"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Names" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1149852490]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -46.0
+offset_right = 191.0
+offset_bottom = 65.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
+theme_override_font_sizes/normal_font_size = 11
+text = "= Salmonella (On Chicken)
+
+= E.Coli (On Pork)
+
+= Dirty (Unwashed Food/Floor)
+
+= Blood (Unsharpend Knife Injury)
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Salmoella" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=39983120]
+position = Vector2(7.999999, -32.999996)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("7_mxagd")
+
+[node name="E_Coli" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=819671871]
+position = Vector2(7.999999, -4.999998)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("8_s7g6s")
+
+[node name="Dirt" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=293971263]
+modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
+position = Vector2(4.9999504, 22.000023)
+scale = Vector2(0.9062516, 0.65624857)
+texture = ExtResource("7_mxagd")
+flip_h = true
+flip_v = true
+
+[node name="Blood" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=770976519]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+position = Vector2(7, 49)
+scale = Vector2(1, 0.625)
+texture = ExtResource("8_s7g6s")
+flip_h = true
+flip_v = true
+
+[node name="Ensure" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=495616941]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = 104.0
+offset_right = 189.0
+offset_bottom = 176.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+text = ">Check Meat With Thermometer
+>Wash All Produce Before Use
+>Clean Hands And Counters To Avoid Cross Contamination
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Removal" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=872378433]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = 57.0
+offset_right = 195.0
+offset_bottom = 106.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
+theme_override_font_sizes/normal_font_size = 11
+text = "You cannot wash meat, any bacteria must be cooked. Dirt can be washed off produce yet Blood/Bacteria cannot!"
+metadata/_edit_use_anchors_ = true
 
 [node name="WorldItems" type="Node2D" parent="Cookbook" unique_id=692158954]
 visible = false
@@ -368,6 +510,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "World Items"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Names" type="RichTextLabel" parent="Cookbook/WorldItems" unique_id=699177703]
 anchors_preset = 3
@@ -375,45 +518,80 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -44.0
-offset_right = 184.0
-offset_bottom = 174.0
+offset_left = 25.0
+offset_top = -40.0
+offset_right = 188.0
+offset_bottom = 169.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 12
-text = "= Cutting Board, Cuts Items
+theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/bold_font_size = 9
+text = "Cutting Board, Cuts Items
 
-= Stove/Pan, Cooks Items
+Stove/Pan, Cooks Items
 	& Can Check Temperatures
 
-= Sink, Washes Dishes, 	
-	Produce, OR Player's Hands 
-	(seperate sinks)
+Sink, Washes Items or Hands
 
-= Sharpening Block, Sharpens Knife
+Sharpening Block, Sharpens Knife
+	(Knife may cause bleeding if dull)
+
+First Aid Kit, Stops bleeding
+
+Spray Bottle, Cleans Counters
+
+Trash Can, Throws Items/Meals Out
+
 "
 
-[node name="Salmoella" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=1834587960]
-position = Vector2(3, -32)
-scale = Vector2(0.2375, 0.2375)
+[node name="CuttingBoard" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=1834587960]
+position = Vector2(2.9999566, -30.999956)
+scale = Vector2(0.20312445, 0.20312445)
 texture = ExtResource("4_hoi0t")
 
-[node name="E_Coli" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=874455300]
-position = Vector2(2, 4.000002)
+[node name="Stove" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=874455300]
+position = Vector2(1, 1.9073486e-06)
 texture = ExtResource("5_gl368")
 
-[node name="Dirt" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=787142417]
-position = Vector2(2.9999504, 45.000023)
+[node name="Sink" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=787142417]
+position = Vector2(0.9999504, 32.000023)
 rotation = 3.1415927
 texture = ExtResource("6_andcj")
 flip_h = true
 flip_v = true
 
+[node name="SharpeningBlock" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=14950312]
+position = Vector2(0.9999504, 64.00002)
+rotation = 3.1415927
+texture = ExtResource("10_hdnhe")
+flip_h = true
+flip_v = true
+
+[node name="FirstAidKit" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=489148530]
+position = Vector2(1.9999504, 95.00003)
+rotation = 3.1415927
+texture = ExtResource("11_mds5x")
+flip_h = true
+flip_v = true
+
+[node name="SprayBottle" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=307939379]
+position = Vector2(1, 123)
+rotation = -3.1415925
+scale = Vector2(0.780941, 0.780941)
+texture = ExtResource("12_so6m4")
+flip_h = true
+flip_v = true
+
+[node name="TrashCan" type="Sprite2D" parent="Cookbook/WorldItems" unique_id=11587599]
+position = Vector2(1, 147)
+rotation = -3.1415925
+scale = Vector2(0.780941, 0.780941)
+texture = ExtResource("13_tho6t")
+flip_h = true
+flip_v = true
+
 [node name="TemperatureSafety" type="Node2D" parent="Cookbook" unique_id=129894421]
-visible = false
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1975714671]
 anchors_preset = 3
@@ -431,6 +609,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Cooking Safety"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="SafeTemps" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=132687937]
 anchors_preset = 3
@@ -441,7 +620,7 @@ anchor_bottom = 1.0
 offset_left = 1069.0
 offset_top = 499.0
 offset_right = 1265.0
-offset_bottom = 657.0
+offset_bottom = 673.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -453,6 +632,7 @@ Whole Chicken  = 74.0ºC
 Cut Pork = 71.0ºC
 Whole Pork Piece = 71.0ºC
 Fresh Pasta (Eggs) = 71.0ºC
+****FOOD BURNS ABOVE 180ºC****
 
 Creating Optimal Tomato Sauce:
 Tomato Sauce = 88ºC
@@ -465,9 +645,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1063.0
-offset_top = 668.0
+offset_top = 674.0
 offset_right = 1264.0
-offset_bottom = 702.0
+offset_bottom = 708.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -475,105 +655,7 @@ theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = "Remember to Use the Thermometer [Q} When Cooking!"
 horizontal_alignment = 1
-
-[node name="Conaminants" type="Node2D" parent="Cookbook" unique_id=297614857]
-visible = false
-position = Vector2(1079, 539)
-
-[node name="Title" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1278457055]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = -65.0
-offset_right = 183.0
-offset_bottom = -39.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/bold_font_size = 12
-text = "Contaminants"
-horizontal_alignment = 1
-
-[node name="Names" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1317225333]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = -44.0
-offset_right = 184.0
-offset_bottom = 44.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 12
-text = "= Salmonella (On Chicken)
-
-= E.Coli (On Pork)
-
-= Dirty (Unwashed Food/Floor)
-"
 metadata/_edit_use_anchors_ = true
-
-[node name="Salmoella" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=2031146732]
-position = Vector2(-2, -31.999998)
-scale = Vector2(0.875, 0.875)
-texture = ExtResource("7_mxagd")
-
-[node name="E_Coli" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=861504403]
-position = Vector2(-2, -1.9999981)
-scale = Vector2(0.875, 0.875)
-texture = ExtResource("8_s7g6s")
-
-[node name="Dirt" type="Sprite2D" parent="Cookbook/Conaminants" unique_id=1377464724]
-modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
-position = Vector2(0.4999504, 32.500023)
-scale = Vector2(0.9062516, 0.65624857)
-texture = ExtResource("7_mxagd")
-flip_h = true
-flip_v = true
-
-[node name="Ensure" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1946870745]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -10.0
-offset_top = 103.0
-offset_right = 186.0
-offset_bottom = 175.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/bold_font_size = 12
-text = ">Check Meat With Thermometer
->Wash All Produce Before Use
->Clean [Q] Counters to Avoid Cross cContamination With Food
-"
-
-[node name="Removal" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1293050202]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -17.0
-offset_top = 49.0
-offset_right = 187.0
-offset_bottom = 104.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 12
-text = "You cannot wash meat, any bacteria must be cooked off meats. Dirt can be washed off Produce!"
 
 [node name="CaesarSaladAssembly" type="Node2D" parent="Cookbook" unique_id=405269943]
 visible = false
@@ -595,6 +677,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Assembly - Caesar Salad"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Addition" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly" unique_id=1396552162]
 anchors_preset = 3
@@ -612,6 +695,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "______________________________________+"
+metadata/_edit_use_anchors_ = true
 
 [node name="Salad" type="Sprite2D" parent="Cookbook/CaesarSaladAssembly" unique_id=1922724912]
 position = Vector2(169, 100)
@@ -634,12 +718,14 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "Caesar Salad Ready To Eat!"
+metadata/_edit_use_anchors_ = true
 
 [node name="Chicken" type="Control" parent="Cookbook/CaesarSaladAssembly" unique_id=403844012]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Chicken" unique_id=1061156535]
 layout_mode = 1
@@ -659,6 +745,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Chicken" unique_id=1141587928]
 layout_mode = 1
@@ -678,6 +765,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Chicken" unique_id=452742086]
 layout_mode = 1
@@ -697,6 +785,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/CaesarSaladAssembly/Chicken" unique_id=737193454]
 modulate = Color(0.8193912, 0.40193573, 1.347661e-06, 1)
@@ -731,6 +820,7 @@ offset_left = 1.0
 offset_top = 38.0
 offset_right = 41.0
 offset_bottom = 78.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Lettuce" unique_id=1020762447]
 layout_mode = 1
@@ -750,6 +840,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Lettuce" unique_id=826909837]
 layout_mode = 1
@@ -769,6 +860,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Lettuce" unique_id=2080821599]
 layout_mode = 1
@@ -788,6 +880,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/CaesarSaladAssembly/Lettuce" unique_id=1625893024]
 modulate = Color(0, 1, 0, 1)
@@ -825,6 +918,7 @@ offset_left = 1.0
 offset_top = 76.0
 offset_right = 41.0
 offset_bottom = 116.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Cheese" unique_id=1289286795]
 layout_mode = 1
@@ -844,6 +938,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/CaesarSaladAssembly/Cheese" unique_id=13428233]
 layout_mode = 1
@@ -863,6 +958,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/CaesarSaladAssembly/Cheese" unique_id=484035616]
 position = Vector2(111, -22)
@@ -899,6 +995,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Assembly - Banh Mi"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Addition" type="RichTextLabel" parent="Cookbook/BanhMiAssembly" unique_id=146833252]
 anchors_preset = 3
@@ -916,10 +1013,10 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "______________________________________+"
+metadata/_edit_use_anchors_ = true
 
 [node name="Sub" type="Sprite2D" parent="Cookbook/BanhMiAssembly" unique_id=2046538014]
 position = Vector2(162, 144.50002)
-scale = Vector2(1, 1)
 texture = ExtResource("27_banhmi")
 
 [node name="ReadyEat" type="RichTextLabel" parent="Cookbook/BanhMiAssembly" unique_id=761616083]
@@ -937,12 +1034,14 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "Banh Mi Ready To Eat!"
+metadata/_edit_use_anchors_ = true
 
 [node name="Pork" type="Control" parent="Cookbook/BanhMiAssembly" unique_id=3226198]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Pork" unique_id=1795426181]
 layout_mode = 1
@@ -962,6 +1061,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Pork" unique_id=2016499661]
 layout_mode = 1
@@ -981,6 +1081,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Pork" unique_id=934293530]
 layout_mode = 1
@@ -1000,6 +1101,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Pork" unique_id=1379164000]
 modulate = Color(0.8193912, 0.40193573, 1.347661e-06, 1)
@@ -1034,6 +1136,7 @@ offset_left = 1.0
 offset_top = 38.0
 offset_right = 41.0
 offset_bottom = 78.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Carrot" unique_id=1259160068]
 layout_mode = 1
@@ -1053,6 +1156,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Carrot" unique_id=1084451982]
 layout_mode = 1
@@ -1072,6 +1176,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Carrot" unique_id=36685161]
 layout_mode = 1
@@ -1091,6 +1196,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Carrot" unique_id=502278367]
 modulate = Color(0, 1, 0, 1)
@@ -1128,6 +1234,7 @@ offset_left = 1.0
 offset_top = 76.0
 offset_right = 41.0
 offset_bottom = 116.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Cucumber" unique_id=1174509845]
 layout_mode = 1
@@ -1147,6 +1254,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Cucumber" unique_id=1438932011]
 layout_mode = 1
@@ -1166,6 +1274,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/BanhMiAssembly/Cucumber" unique_id=79303609]
 layout_mode = 1
@@ -1185,6 +1294,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoard" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Cucumber" unique_id=1510777606]
 modulate = Color(0, 1, 0, 1)
@@ -1222,6 +1332,7 @@ offset_left = 1.0
 offset_top = 113.0
 offset_right = 41.0
 offset_bottom = 153.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Bread" type="Sprite2D" parent="Cookbook/BanhMiAssembly/Bread" unique_id=1627598762]
 position = Vector2(169, -24)
@@ -1248,6 +1359,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Assembly - Pasta"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Addition" type="RichTextLabel" parent="Cookbook/PastaAssembly" unique_id=2033224215]
 anchors_preset = 3
@@ -1265,6 +1377,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "______________________________________+"
+metadata/_edit_use_anchors_ = true
 
 [node name="TomatoPasta" type="Sprite2D" parent="Cookbook/PastaAssembly" unique_id=292266836]
 position = Vector2(156.99998, 63.999977)
@@ -1286,12 +1399,14 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "Pasta Ready To Eat!"
+metadata/_edit_use_anchors_ = true
 
 [node name="Pasta" type="Control" parent="Cookbook/PastaAssembly" unique_id=1300618484]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/PastaAssembly/Pasta" unique_id=556020107]
 layout_mode = 1
@@ -1311,6 +1426,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/PastaAssembly/Pasta" unique_id=926827370]
 layout_mode = 1
@@ -1330,6 +1446,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Stove" type="Sprite2D" parent="Cookbook/PastaAssembly/Pasta" unique_id=200165327]
 position = Vector2(111, -22)
@@ -1352,6 +1469,7 @@ offset_left = 1.0
 offset_top = 38.0
 offset_right = 41.0
 offset_bottom = 78.0
+metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/PastaAssembly/Carrot" unique_id=173652434]
 layout_mode = 1
@@ -1371,6 +1489,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/PastaAssembly/Carrot" unique_id=1792170873]
 layout_mode = 1
@@ -1390,6 +1509,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "+
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Equals" type="RichTextLabel" parent="Cookbook/PastaAssembly/Carrot" unique_id=1262026515]
 layout_mode = 1
@@ -1409,6 +1529,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "=
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Tomato" type="Sprite2D" parent="Cookbook/PastaAssembly/Carrot" unique_id=734745212]
 position = Vector2(9, -24)
@@ -1457,6 +1578,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Mistakes (It Happens!)"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Names" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2134676326]
 anchors_preset = 3
@@ -1474,6 +1596,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= Ruined Meal"
+metadata/_edit_use_anchors_ = true
 
 [node name="RuinedMeal" type="Sprite2D" parent="Cookbook/Mistakes" unique_id=154667067]
 position = Vector2(44.000008, -23.000008)
@@ -1503,6 +1626,7 @@ theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = ">Ensure food is cut before throwing onto a plate!
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="Removal" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1917070398]
 anchors_preset = 3
@@ -1520,7 +1644,8 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "If an incorrect ingredient is added to a meal in progress, it will ruin the whole meal.
-You MUST throw [Q] it out at a garbage can and start the meal over"
+You MUST throw it out at a garbage can and start the meal over"
+metadata/_edit_use_anchors_ = true
 
 [node name="CuttingBoards" type="Node2D" parent="Cookbook" unique_id=1324487223]
 visible = false
@@ -1542,6 +1667,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "Cutting Boards"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Uses" type="RichTextLabel" parent="Cookbook/CuttingBoards" unique_id=221731630]
 anchors_preset = 3
@@ -1561,6 +1687,7 @@ theme_override_font_sizes/normal_font_size = 12
 text = "Various cutting boards exist to avoid cross contamination between types of food items!
 This is a way to organize them (Similar to a real kitchen)
 You can move them around!"
+metadata/_edit_use_anchors_ = true
 
 [node name="RawMeat" type="RichTextLabel" parent="Cookbook/CuttingBoards" unique_id=726632121]
 anchors_preset = 3
@@ -1579,6 +1706,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= Raw Meat"
 metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
 
 [node name="RawMeatBoard" type="Sprite2D" parent="Cookbook/CuttingBoards" unique_id=875405125]
 modulate = Color(1, 0, 0, 1)
@@ -1604,6 +1732,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= Cooked Meat"
 metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
 
 [node name="CookedMeatBoard" type="Sprite2D" parent="Cookbook/CuttingBoards" unique_id=1713917538]
 modulate = Color(0.8363439, 0.4282007, 0.18533465, 1)
@@ -1629,6 +1758,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= Veggies & Fruit"
 metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
 
 [node name="VegFruitBoard" type="Sprite2D" parent="Cookbook/CuttingBoards" unique_id=430686820]
 modulate = Color(0, 1, 0, 1)
@@ -1654,6 +1784,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= Baked & Dairy"
 metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
 
 [node name="DairyBoard" type="Sprite2D" parent="Cookbook/CuttingBoards" unique_id=1523483139]
 position = Vector2(5.999943, 55.94445)
@@ -1680,6 +1811,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/bold_font_size = 12
 text = "AI Assistant Chef"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Goal" type="RichTextLabel" parent="Cookbook/AiChef" unique_id=193469502]
 anchors_preset = 3
@@ -1698,6 +1830,7 @@ theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "You can assign the AI Chef to work on a certain ingredient for a Caesar Salad to help you work more effeciently!
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="ContaminatedOrders" type="RichTextLabel" parent="Cookbook/AiChef" unique_id=1646438974]
 anchors_preset = 3
@@ -1713,8 +1846,10 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
-text = "Make sure your workspace is clean for your AI Companion"
+text = "Make sure your workspace is clean for your AI Companion.
+Lil man don't know how to check"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Chef" type="Sprite2D" parent="Cookbook/AiChef" unique_id=302576058]
 modulate = Color(0.50220066, 0.7458352, 0.39513278, 1)
@@ -1743,6 +1878,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= [1]/(LT)"
+metadata/_edit_use_anchors_ = true
 
 [node name="Cheese" type="Sprite2D" parent="Cookbook/AiChef" unique_id=1378423532]
 position = Vector2(1102, 625)
@@ -1765,6 +1901,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= [2]/(RT)"
+metadata/_edit_use_anchors_ = true
 
 [node name="Chicken" type="Sprite2D" parent="Cookbook/AiChef" unique_id=328711839]
 position = Vector2(1174, 601)
@@ -1787,6 +1924,7 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "= [3]/(Y)"
+metadata/_edit_use_anchors_ = true
 
 [node name="CaesarSalad" type="Sprite2D" parent="Cookbook/AiChef" unique_id=531966427]
 position = Vector2(1248, 627)
@@ -1809,3 +1947,4 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "Makes"
+metadata/_edit_use_anchors_ = true

@@ -7,6 +7,7 @@ const BEEF_PORK_WHOLE_SAFE_TEMP = 71.0
 const BEEF_PORK_CUT_SAFE_TEMP = 71.0 # Technically ground
 const PASTA_SAFE_TEMP = 71.0 
 const TOMATO_SAUCE_OPTIMAL_TEMP = 88.0
+const BURN_TEMP = 180.0
 
 # For Loading Ed's Textures
 const DEFAULT_TEXTURE = preload("res://assets/Apple.png")
@@ -206,7 +207,7 @@ func check_cooked_temps():
 	elif item == Item.Tomato && temp >= TOMATO_SAUCE_OPTIMAL_TEMP:
 		cooked = true
 	
-	if temp > 180:
+	if temp > BURN_TEMP:
 		burnt = true
 		$ObjectSprite.modulate = Color(0.101, 0.057, 0.037)
 	else:
