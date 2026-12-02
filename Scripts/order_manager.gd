@@ -76,6 +76,7 @@ func check_order_submission(given_meal:BowlPlate):
 				if given_meal.check_safe_to_eat_meal():
 					current_money += meal_order.get_gain()
 					reviews.append(meal_order.get_effecieny())
+					$GoodOrderSFX.play()
 					print("Good Order Submitted! Current Money = $" + str(current_money))
 					
 				else:
@@ -107,6 +108,7 @@ func check_order_submission(given_meal:BowlPlate):
 					recent_order_submission_mistakes.append(review)
 					reviews.append(0.00)
 					mistake_history.append(recent_order_submission_mistakes)
+					$BadOrderSFX.play()
 					
 				current_rating = calculate_reviews()
 				given_meal.clear_plate()
@@ -126,7 +128,6 @@ func check_order_submission(given_meal:BowlPlate):
 			recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
 		mistake_history.append(recent_order_submission_mistakes)
 		given_meal.clear_plate()
-
 
 func calculate_reviews()->float:
 	var sum = 0.00

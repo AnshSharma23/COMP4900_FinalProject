@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ctrtc2t5fvons"]
 
 [ext_resource type="Script" uid="uid://fe18qbwhhnpe" path="res://Scripts/order_manager.gd" id="1_pibws"]
+[ext_resource type="AudioStream" uid="uid://ccd8rd5ww4tlf" path="res://assets/music-sfx/good-order-sfx.mp3" id="2_rxmv6"]
+[ext_resource type="AudioStream" uid="uid://y748lphtpcwh" path="res://assets/music-sfx/bad-order-sfx.mp3" id="3_ahrlp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o2krb"]
 radius = 32.0
@@ -8,6 +10,18 @@ height = 116.0
 
 [node name="OrderManager" type="Node2D" unique_id=1344228537]
 script = ExtResource("1_pibws")
+
+[node name="GoodOrderSFX" type="AudioStreamPlayer" parent="." unique_id=1175595823]
+stream = ExtResource("2_rxmv6")
+volume_db = -10.0
+pitch_scale = 1.05
+bus = &"SFX"
+
+[node name="BadOrderSFX" type="AudioStreamPlayer" parent="." unique_id=1523791993]
+stream = ExtResource("3_ahrlp")
+volume_db = -18.0
+pitch_scale = 0.9
+bus = &"SFX"
 
 [node name="Zone" type="Area2D" parent="." unique_id=2103124179]
 
