@@ -84,13 +84,13 @@ func check_order_submission(given_meal:BowlPlate):
 					#Adds the meal type to the begining of each of the sub array at index 0
 					recent_order_submission_mistakes.append(o.order_type)
 					
-					if given_meal.salmonella:
+					if given_meal.salmonella || given_meal.undercooked_chicken:
 						#"Contaminated with Salmonella, make sure to cook your CUT CHICKEN to "+str(Food.CHICKEN_CUT_SAFE_TEMP)+" degrees C and WHOLE CHICKEN to " +str(Food.CHICKEN_WHOLE_SAFE_TEMP)+" degrees C"
 						recent_order_submission_mistakes.append("Salmonella Contaminated Order, Clean Workspace And Cook Chicken Properly!")
 						review = review+"Got really sick probably from salmonella! NEVER COMING AGAIN."
-					if given_meal.e_coli:
+					if given_meal.e_coli || given_meal.undercooked_pork:
 						#"Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" 
-						recent_order_submission_mistakes.append("E.Coli Contaminated Order, Clean Workspace And Cook Beef/Pork Properly!")
+						recent_order_submission_mistakes.append("E.Coli Contaminated Order, Clean Workspace And Cook Pork Properly!")
 						review = review+"Super sick from the e.coli! THIS PLACE SUCKS."
 					if given_meal.floor_debris:
 						recent_order_submission_mistakes.append("Dirty Unwashed Food In Order, Wash Your Food Properly!")
