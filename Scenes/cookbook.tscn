@@ -142,7 +142,6 @@ theme_override_font_sizes/bold_font_size = 9
 text = "<BACK [V] (LB)				(RB) [B]FORWARD>"
 
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=796867369]
-visible = false
 
 [node name="P1" type="RichTextLabel" parent="Cookbook/Controls" unique_id=450520143]
 anchors_preset = 3
@@ -184,7 +183,7 @@ text = "[W,A,S,D] = 	Move
 [Space] = Cookbook
 [V] | [B] = Cookbook Scroll
 [1,2,3] = Assign AI Chef
-[Backspace] = Pause"
+[ESC] = Main Menu"
 metadata/_edit_use_anchors_ = true
 
 [node name="P2" type="RichTextLabel" parent="Cookbook/Controls" unique_id=549014408]
@@ -227,7 +226,7 @@ text = "[I,J,K,L]/(LS) or (D-Pad) = 	Move
 (Select) = Cookbook
 (RB) | (LB) = Cookbook Scroll
 (LT, RT, Y) = Assign AI Chef
-(Start) = Pause"
+(Start) = Main Menu"
 metadata/_edit_use_anchors_ = true
 
 [node name="HowToPlay" type="Node2D" parent="Cookbook" unique_id=1263188177]
@@ -419,6 +418,7 @@ text = "Orders Contaminated with Salmoella/E.Coli/Dirt/Blood will yield NO $ &"
 metadata/_edit_use_anchors_ = true
 
 [node name="Conaminants" type="Node2D" parent="Cookbook" unique_id=2023044319]
+visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1285144578]
