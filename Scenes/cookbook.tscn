@@ -80,6 +80,8 @@ scale = Vector2(0.6236775, 0.5164737)
 texture = ExtResource("1_7xxcj")
 
 [node name="Title" type="Label" parent="Cookbook" unique_id=1113307231]
+texture_filter = 1
+texture_repeat = 2
 offset_left = 1068.0
 offset_top = 460.0
 offset_right = 1233.0
@@ -464,7 +466,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
-theme_override_font_sizes/normal_font_size = 11
+theme_override_font_sizes/normal_font_size = 10
 text = "= Salmonella (On Chicken)"
 
 [node name="E" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1394049278]
@@ -482,7 +484,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
-theme_override_font_sizes/normal_font_size = 11
+theme_override_font_sizes/normal_font_size = 10
 text = "= E.Coli (On Pork)"
 
 [node name="D" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=210275698]
@@ -500,7 +502,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
-theme_override_font_sizes/normal_font_size = 11
+theme_override_font_sizes/normal_font_size = 10
 text = "= Dirty (Unwashed Food/Floor)"
 
 [node name="B" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=484350203]
@@ -518,7 +520,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
-theme_override_font_sizes/normal_font_size = 11
+theme_override_font_sizes/normal_font_size = 10
 text = "= Blood (Unsharpend Knife Injury)"
 fit_content = true
 scroll_active = false
@@ -564,8 +566,7 @@ offset_bottom = 181.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/normal_font_size = 11
 text = ">Check Meat With Thermometer
 >Wash All PRODUCE Before Use
 >Clean Hands And Counters To Avoid Cross Contamination
@@ -631,7 +632,8 @@ grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
-text = "Indicators are present showing the state of the player (conaminants on the hands, bleeding, knife sharpness, etc...)"
+text = "Indicators are present showing the state of the player (conaminants on hands)"
+fit_content = true
 
 [node name="KnifeIndicator" type="RichTextLabel" parent="Cookbook/PlayerIndicators" unique_id=839546037]
 texture_filter = 1
@@ -648,8 +650,10 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/normal_font_size = 11
 text = "Will change colour based on how dull your knife is"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 2
 
 [node name="BleedingIndicator" type="RichTextLabel" parent="Cookbook/PlayerIndicators" unique_id=2013154103]
@@ -667,8 +671,10 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/normal_font_size = 11
 text = "The indicator background will show if you are currently bleeding"
+fit_content = true
+scroll_active = false
 
 [node name="KnifeIndicator2" type="RichTextLabel" parent="Cookbook/PlayerIndicators" unique_id=1568375178]
 texture_filter = 1
@@ -1996,9 +2002,10 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 11
+theme_override_font_sizes/normal_font_size = 9
 text = "If an incorrect item is added to a meal in progress, it will ruin the whole meal.
 You MUST throw it out at a garbage can and start the meal over"
+scroll_active = false
 
 [node name="ExpiredOrder" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2074799246]
 texture_filter = 1
