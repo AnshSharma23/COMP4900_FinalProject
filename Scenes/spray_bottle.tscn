@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_ao2wg"]
 [ext_resource type="Script" uid="uid://de2hw8wlnc6qc" path="res://Scripts/spray_bottle.gd" id="2_0e7bo"]
 [ext_resource type="Texture2D" uid="uid://chpaafsf2qx" path="res://assets/spray_bottle.png" id="3_0e7bo"]
+[ext_resource type="AudioStream" uid="uid://dl1k46elpn3yu" path="res://assets/music-sfx/spray-bottle-sfx.mp3" id="4_uxovu"]
 
 [node name="SprayBottle" unique_id=1798977111 instance=ExtResource("1_ao2wg")]
 script = ExtResource("2_0e7bo")
@@ -11,6 +12,11 @@ object_name = "SprayBottle"
 [node name="ObjectSprite" parent="." index="1" unique_id=1555670922]
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(-2, -3.0000005)
+position = Vector2(-1, -2.0000005)
 scale = Vector2(0.8904622, 0.8904622)
 texture = ExtResource("3_0e7bo")
+
+[node name="SpraySFX" type="AudioStreamPlayer" parent="." index="2" unique_id=161449900]
+stream = ExtResource("4_uxovu")
+volume_db = -9.0
+bus = &"SFX"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxe7bhnbnrljr" path="res://Scripts/first_aid.gd" id="1_r3gtw"]
 [ext_resource type="Texture2D" uid="uid://bmcrd8fle0pjc" path="res://assets/first_aid_kit.png" id="2_r3gtw"]
+[ext_resource type="AudioStream" uid="uid://co3hhg15kyb58" path="res://assets/music-sfx/first_aid_sfx.mp3" id="3_2ej5w"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_2kwap"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
@@ -12,13 +13,18 @@ collision_layer = 3
 script = ExtResource("1_r3gtw")
 
 [node name="FirstAidSprite" type="Sprite2D" parent="." unique_id=1377221152]
-position = Vector2(-4.768371e-07, 5)
+position = Vector2(-4.768371e-07, 4)
 scale = Vector2(0.81249994, 0.81249994)
 texture = ExtResource("2_r3gtw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 scale = Vector2(1.015, 1.015)
 shape = SubResource("RectangleShape2D_43he1")
+
+[node name="FirstAidSFX" type="AudioStreamPlayer" parent="." unique_id=1097648764]
+stream = ExtResource("3_2ej5w")
+max_polyphony = 2
+bus = &"SFX"
 
 [node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("3_2kwap")]
 

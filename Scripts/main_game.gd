@@ -56,6 +56,9 @@ func _ready() -> void:
 	# makes the game pausable
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
+	if $GameMusic.stream is AudioStreamMP3:
+		($GameMusic.stream as AudioStreamMP3).loop = true
+
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
 	orders_updated.connect(ui._on_orders_updated)
@@ -83,19 +86,23 @@ func _process(delta: float) -> void:
 	
 	if !gameOver:
 		ui._on_time_updated($GameTimer.time_left)
-	if $GameTimer.is_stopped() || $GameTimer.time_left<=0:
-		if !gameOver:
-			gameOver = true
-			if current_rating < rating_failure:
-				ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!")
-			elif money_earned < quota:
-				ui.OnGameEnd(false, "Gotta Earn More Money!")
-			elif money_earned >= quota:
-				ui.OnGameEnd(true, "Successful Work Day Chef!")
-			$GameTimer.wait_time = 5
-			$GameTimer.start()
-		else:
-			_return_to_main_menu()
+	if !gameOver and ($GameTimer.is_stopped() || $GameTimer.time_left<=0):
+		gameOver = true
+		var mistake_count := _get_mistake_count()
+		if current_rating < rating_failure:
+			ui.OnGameEnd(false, "Rating Too Low, Ensure Food Is To Eat Safe Next Time!", mistake_count)
+		elif money_earned < quota:
+			ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
+		elif money_earned >= quota:
+			ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
+
+
+func _get_mistake_count() -> int:
+	var count := 0
+	for entry in $OrderManager.mistake_history:
+		if entry is Array and entry.size() > 1:
+			count += entry.size() - 1
+	return count
 
 
 # Sets up spawners, navigation for the friendly chef, station registration for StationManager,

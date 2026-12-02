@@ -6,6 +6,7 @@ class_name FirstAid extends StaticBody2D
 # boilerplate
 func _ready() -> void:
 	pass
+
 # boilerplate
 func _process(delta: float) -> void:
 	pass
@@ -14,3 +15,4 @@ func _process(delta: float) -> void:
 func heal(player: Chef_Player) -> void:
 	player.bleeding = false
 	player.hands_blood = false
+	$FirstAidSFX.play()

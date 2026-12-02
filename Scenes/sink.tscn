@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_0f0hj"]
 [ext_resource type="Script" uid="uid://dljxjbx0dcg7r" path="res://Scripts/sink.gd" id="2_hg6cf"]
 [ext_resource type="Texture2D" uid="uid://brhlr5f8824rf" path="res://assets/sink_clean.png" id="3_0ia01"]
+[ext_resource type="AudioStream" uid="uid://kaplernebrlp" path="res://assets/music-sfx/sink_used_sfx.mp3" id="4_8i4t1"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="4_mt8ew"]
+[ext_resource type="AudioStream" uid="uid://c53sp4ft8aodm" path="res://assets/music-sfx/hand-wash-sfx.mp3" id="5_a111c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8is"]
 size = Vector2(48, 48)
@@ -21,7 +23,19 @@ texture_filter = 1
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("3_0ia01")
 
-[node name="InteractionPoints" parent="." index="3" unique_id=177124599 instance=ExtResource("4_mt8ew")]
+[node name="WashSFX" type="AudioStreamPlayer" parent="." index="2" unique_id=665370589]
+stream = ExtResource("4_8i4t1")
+volume_db = 10.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="WashHandsSFX" type="AudioStreamPlayer" parent="." index="3" unique_id=2024840198]
+stream = ExtResource("5_a111c")
+volume_db = -6.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="InteractionPoints" parent="." index="5" unique_id=177124599 instance=ExtResource("4_mt8ew")]
 
 [node name="ContaminationZone" type="Area2D" parent="." index="4" unique_id=828700234]
 

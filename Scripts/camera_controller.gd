@@ -3,8 +3,8 @@ class_name CameraController extends Camera2D
 # tune these in the inspector for a diff camera feel
 @export var default_zoom: float = 2.2
 @export var min_zoom: float = 1.4
-@export var zoom_smoothing: float = 5.0
-@export var player_padding: Vector2 = Vector2(150.0, 120.0)
+@export var zoom_smoothing: float = 2.0
+@export var player_padding: Vector2 = Vector2(200.0, 160.0)
 
 
 func _ready() -> void:

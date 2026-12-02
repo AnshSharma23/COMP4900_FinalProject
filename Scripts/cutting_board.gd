@@ -20,6 +20,8 @@ func cut_food():
 		var f:Food = held_item.get(0)
 		if not f.cut:
 			f.food_cut();
+			$CutSFX.pitch_scale = randf_range(0.95, 1.05)
+			$CutSFX.play()
 			return true
 	return false
 

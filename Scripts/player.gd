@@ -88,8 +88,11 @@ func _process(delta):
 		var i_cuttingboard = (target is CuttingBoard and target.held_item.size() > 0)
 		var i_sink = (target is Sink)
 		var i_stove = (target is Stove and target.held_item.size() > 0)
-		var i_countertop = (target is Countertop and ((target.held_item.size() <= 0 and target.is_contaminated() and held_node == null) or (target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0 and target.held_item[0].cuttable_food())))
-		if i_sharpener or i_cuttingboard or i_sink or i_stove or i_countertop or i_firstaid:
+		var i_countertop = (target is Countertop and
+			(target.held_item.size() > 0 and target.held_item[0] is CuttingBoard) and 
+			(target.held_item[0].held_item.size() > 0 and target.held_item[0].cuttable_food()))
+		var i_spray = _can_spray_object(held_node, target)
+		if i_sharpener or i_cuttingboard or i_sink or i_stove or i_countertop or i_firstaid or i_spray:
 			text_interact.visible = true
 		else:
 			text_interact.visible = false
@@ -97,7 +100,6 @@ func _process(delta):
 		text_pickdrop.visible = false
 		text_interact.visible = false
 		
-	
 	# picking up items
 	if Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node == null:
 		if target is FoodSpawner:
@@ -154,42 +156,38 @@ func _process(delta):
 	
 	# object interaction
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_interact"):
-		if target is FirstAid and held_node == null:
+		if _can_spray_object(held_node, target):
+			target.container_disinfect()
+			if (target is Countertop and target.held_item.size() > 0 and 
+				target.held_item[0] is ContainerHolder and 
+				target.held_item[0].held_item.size() <= 0 and 
+				target.held_item[0] is not BowlPlate
+				):
+				target.held_item[0].container_disinfect()
+			(held_node as SprayBottle)._play_spray_sfx()
+		elif target is FirstAid and held_node == null:
 			target.heal(self)
 		elif target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
 		elif target is CuttingBoard:
 			if target.held_item.size() > 0:
 				_cut_food(target)
-			elif held_node is SprayBottle:
-				target.container_disinfect()
 		elif target is Sink:
 			if target.held_item.size() <= 0:
-				target.wash_hands(self)	#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!REMOVE FOR DIFFERENT SINKS (move into a check for correct sink)
+				target.wash_hands(self)	# !!!!!!!!!! REMOVE FOR DIFFERENT SINKS (move into a check for correct sink)
 				wash_player_hands_clean()
-				if(held_node is SprayBottle):
-					target.container_disinfect()
 			elif target.held_item[0] is Food:
 				target.wash_food()
 				target.container_wash()
 			elif target.held_item[0] is BowlPlate:
-				var p := target.held_item[0] as BowlPlate # potentially remove since this is unused
 				target.wash_dish()
 				target.container_wash()
 		elif target is Stove:
 			if target.held_item.size() > 0:
 				_check_temperature(target.held_item[0])
-			elif(held_node is SprayBottle):
-				target.container_disinfect()
-		elif target is Countertop:
-			if held_node is SprayBottle:
-				target.container_disinfect()
-				if (target.held_item.size() > 0 and target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
-					and target.held_item[0] is not BowlPlate):
-						target.held_item[0].container_disinfect()
-			elif held_node == null:
-				if target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
-					_cut_food(target.held_item[0])
+		elif target is Countertop and held_node == null:
+			if target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
+				_cut_food(target.held_item[0])
 
 
 ''' ===== MAIN CONTROL OBJECTS (CALLED EVERY FRAME) ===== '''
@@ -276,7 +274,7 @@ func _cut_food(target: CuttingBoard):
 			
 		if self.sharpness <= MIN_SHARPNESS:
 			var nGenerator = RandomNumberGenerator.new()
-			var randint = (nGenerator.randi() % 2)
+			var randint = (nGenerator.randi() % 4) # making the chance lower cuz it seems to proc immediately every time
 			# print(randint)
 			if randint == 0:
 				bleeding = true
@@ -302,14 +300,14 @@ func state_represent():
 	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
 	else: sprite_contaminated.visible = false
 	
-	if sharpness <= 0.7: 
+	if sharpness <= 0.85:
 		sprite_knife.visible = true
-		if sharpness <= MIN_SHARPNESS: 
-			sprite_knife_indicator_background.modulate = Color.RED
-		#elif sharpness == (MIN_SHARPNESS + 0.1): 
-			#sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
-		else:
-			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
+		if sharpness <= 0.5: 		# Red between (0.4 -- 0.5)
+			sprite_knife_indicator_background.self_modulate = Color.RED
+		elif sharpness <= 0.65: 	# Orange between (0.5 -- 0.65)
+			sprite_knife_indicator_background.self_modulate = Color(1.0, 0.6, 0.22)
+		else:						# Yellow between (0.65 -- 0.85)
+			sprite_knife_indicator_background.self_modulate = Color(1.0, 1.0, 0.25)
 	else:
 		sprite_knife.visible = false
 
@@ -357,3 +355,20 @@ func _remove_item_from_station(station: Node):
 	print("valid pickup")
 	hand_contaminate(item)
 	return super._remove_item_from_station(station)
+
+# GOD DAMN THIS IS CRAZY
+func _can_spray_object(held_node: Node2D, target: Node2D) -> bool:
+	if (held_node is SprayBottle and (
+			(target is CuttingBoard and target.held_item.size() <= 0 and target.is_contaminated()) or
+			(target is Stove and target.held_item.size() <= 0 and target.is_contaminated()) or
+			(target is Sink and target.held_item.size() <= 0 and target.is_contaminated()) or
+			(target is Countertop and (
+				target.is_contaminated() or (
+					target.held_item.size() > 0 and
+					target.held_item[0] is ContainerHolder and
+					target.held_item[0].held_item.size() <= 0 and
+					target.held_item[0] is not BowlPlate and
+					target.held_item[0].is_contaminated())
+			))
+		)): return true
+	return false
