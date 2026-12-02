@@ -139,7 +139,7 @@ grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 9
 theme_override_font_sizes/bold_font_size = 9
-text = "<BACK [V] (RB)				(LB) [B]FORWARD>"
+text = "<BACK [V] (LB)				(RB) [B]FORWARD>"
 
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=796867369]
 visible = false
