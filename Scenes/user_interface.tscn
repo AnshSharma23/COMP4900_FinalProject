@@ -190,13 +190,15 @@ offset_top = 44.0
 offset_right = 171.0
 offset_bottom = 145.0
 
+[node name="Cookbook" parent="." unique_id=1579365131 instance=ExtResource("6_7jfck")]
+
 [node name="RecentFeedback" type="CanvasLayer" parent="." unique_id=2143239404]
 visible = false
 
 [node name="Sheet" type="Sprite2D" parent="RecentFeedback" unique_id=1065639765]
-position = Vector2(1126, 303.00003)
+position = Vector2(1126, 279.00003)
 rotation = 1.5707964
-scale = Vector2(0.6619547, 0.59598017)
+scale = Vector2(0.61, 0.596)
 texture = ExtResource("4_4d574")
 flip_v = true
 
@@ -207,9 +209,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -291.0
-offset_top = -164.0
+offset_top = -182.0
 offset_right = -11.0
-offset_bottom = 60.0
+offset_bottom = 14.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -221,7 +223,5 @@ scroll_following = true
 wait_time = 12.0
 one_shot = true
 autostart = true
-
-[node name="Cookbook" parent="." unique_id=1579365131 instance=ExtResource("6_7jfck")]
 
 [connection signal="timeout" from="RecentFeedback/TextTimer" to="." method="_on_text_timer_timeout"]

@@ -1,4 +1,8 @@
-extends Node2D
+extends Control
+
+@export var cookbook_scale: float = 1.3
+const BASE_VIEWPORT_SIZE := Vector2(1280.0, 720.0)
+const BASE_COOKBOOK_OFFSET := 245.0
 
 var s_c_chicken_t = str(Food.CHICKEN_CUT_SAFE_TEMP)
 var s_w_chicken_t = str(Food.CHICKEN_WHOLE_SAFE_TEMP)
@@ -29,6 +33,9 @@ func _ready() -> void:
 	cookbook_pages.append($Cookbook/Mistakes)
 	cookbook_pages.append($Cookbook/CuttingBoards)
 	cookbook_pages.append($Cookbook/AiChef)
+
+	$Cookbook.scale = Vector2(cookbook_scale, cookbook_scale)
+	$Cookbook.offset.x = BASE_VIEWPORT_SIZE.x * (1.0 - cookbook_scale)
 	
 	for p in cookbook_pages:
 		p.visible = false
@@ -49,10 +56,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("cookbook_toggle"):
 		cookbook_hide = !cookbook_hide
 	
+	var open_y := BASE_VIEWPORT_SIZE.y * (1.0 - cookbook_scale)
 	if !cookbook_hide:
-		$Cookbook.offset.y = 0.0
+		$Cookbook.offset.y = open_y
 	else:
-		$Cookbook.offset.y = 245.0
+		$Cookbook.offset.y = open_y + BASE_COOKBOOK_OFFSET * cookbook_scale
 	
 	if Input.is_action_just_pressed("cookbook_forward"):
 		current_page = (current_page + 1) % cookbook_pages.size()
