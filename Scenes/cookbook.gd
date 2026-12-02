@@ -18,8 +18,10 @@ func _ready() -> void:
 	# Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
 	cookbook_pages.append($Cookbook/Controls)
 	cookbook_pages.append($Cookbook/HowToPlay)
-	cookbook_pages.append($Cookbook/TemperatureSafety)
 	cookbook_pages.append($Cookbook/Conaminants)
+	cookbook_pages.append($Cookbook/PlayerIndicators)
+	cookbook_pages.append($Cookbook/WorldItems)
+	cookbook_pages.append($Cookbook/TemperatureSafety)
 	cookbook_pages.append($Cookbook/CaesarSaladAssembly)
 	cookbook_pages.append($Cookbook/BanhMiAssembly)
 	cookbook_pages.append($Cookbook/PastaAssembly)
@@ -37,8 +39,7 @@ func _ready() -> void:
 	Whole Chicken Breast = "+s_w_chicken_t+"ºC
 	Cut Pork = "+s_w_pork_t+"ºC
 	Whole Pork Piece = "+s_w_pork_t+"ºC
-	Fresh Pasta (Eggs) = "+s_pasta_t+"ºC
-	*******FOOD BURNS AT "+burn_t+"ºC*******
+	Fresh Pasta (Eggs) = "+s_pasta_t+"ºC\n****FOOD BURNS ABOVE "+burn_t+"ºC****
 	\nCreating Optimal Tomato Sauce:
 	Tomato Sauce = "+tomato_sauce_t+"ºC"
 
