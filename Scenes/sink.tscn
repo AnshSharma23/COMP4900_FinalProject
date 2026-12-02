@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="4_mt8ew"]
 [ext_resource type="AudioStream" uid="uid://c53sp4ft8aodm" path="res://assets/music-sfx/hand-wash-sfx.mp3" id="5_a111c"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga8is"]
+size = Vector2(48, 48)
+
 [node name="Usable_Object" unique_id=1798977111 node_paths=PackedStringArray("held_item") instance=ExtResource("1_0f0hj")]
 collision_layer = 3
 script = ExtResource("2_hg6cf")
@@ -33,3 +36,8 @@ max_polyphony = 2
 bus = &"SFX"
 
 [node name="InteractionPoints" parent="." index="5" unique_id=177124599 instance=ExtResource("4_mt8ew")]
+
+[node name="ContaminationZone" type="Area2D" parent="." index="4" unique_id=828700234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContaminationZone" index="0" unique_id=266942080]
+shape = SubResource("RectangleShape2D_ga8is")

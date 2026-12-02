@@ -5,7 +5,10 @@ enum Meal {NONE, RUINED, CaesarSalad, BanhMi, Pasta}
 var meal_type : Meal
 var completed:bool = false;
 
-var burnt_item
+var burnt_item = false
+var undercooked_chicken = false
+var undercooked_pork = false
+
 
 var safe_meal = false
 
@@ -74,6 +77,8 @@ func clear_food():
 	
 	burnt_item = false
 	completed = false
+	undercooked_chicken = false
+	undercooked_pork = false
 	meal_type = Meal.NONE;
 	
 	super.container_dirty()
@@ -112,6 +117,7 @@ func check_CaesarSalad() -> bool:
 					$ObjectSprite/CaesarSalad/component_chicken.visible = true
 					if !f.cooked:
 						$ObjectSprite/CaesarSalad/component_chicken.modulate = Color.HOT_PINK
+						undercooked_chicken = true
 					elif f.burnt:
 						$ObjectSprite/CaesarSalad/component_chicken.modulate = Color.BLACK
 						burnt_item = true
@@ -195,6 +201,7 @@ func check_BanhMi() -> bool:
 					$ObjectSprite/BanhMi/component_pork.visible = true
 					if !f.cooked:
 						$ObjectSprite/BanhMi/component_pork.modulate = Color.HOT_PINK
+						undercooked_pork = true
 					elif f.burnt:
 						$ObjectSprite/BanhMi/component_pork.modulate = Color.BLACK
 						burnt_item = true
@@ -326,6 +333,8 @@ func clear_plate() -> void:
 	completed = false
 	safe_meal = false
 	burnt_item = false
+	undercooked_chicken = false
+	undercooked_pork = false
 
 	var components := [
 		$ObjectSprite/Pasta/component_pasta,
