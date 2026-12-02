@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl3s7k0lekvkj"]
 
 [ext_resource type="Texture2D" uid="uid://sc2kdrlv6g6i" path="res://assets/page.png" id="1_7xxcj"]
-[ext_resource type="Script" uid="uid://csm6n0eodtawu" path="res://Scenes/cookbook.gd" id="1_mxagd"]
+[ext_resource type="Script" uid="uid://csm6n0eodtawu" path="res://Scripts/cookbook.gd" id="1_mxagd"]
 [ext_resource type="Texture2D" uid="uid://by7gi5vf5jnlq" path="res://assets/rating_unfilled.png" id="2_3mwht"]
 [ext_resource type="Texture2D" uid="uid://b87q020gm2kcs" path="res://assets/rating_filled.png" id="3_e0uxa"]
 [ext_resource type="Texture2D" uid="uid://b21mbxe8f2ggp" path="res://assets/CuttingBoard.png" id="4_hoi0t"]
@@ -39,6 +39,14 @@
 [ext_resource type="Texture2D" uid="uid://bkfnglb1ccf68" path="res://assets/cucumber_cut.png" id="30_cucumbc"]
 [ext_resource type="Texture2D" uid="uid://bg4gpwg717pcv" path="res://assets/tomato_sauce.png" id="31_tomsauce"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
+font_size = 10
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dkp6t"]
+font_size = 10
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SystemFont" id="SystemFont_o2krb"]
 font_names = PackedStringArray("Nirmala UI")
 subpixel_positioning = 0
@@ -53,54 +61,43 @@ subpixel_positioning = 0
 [sub_resource type="FontVariation" id="FontVariation_mxagd"]
 base_font = SubResource("SystemFont_andcj")
 
-[node name="Cookbook" type="Node2D" unique_id=1579365131]
+[node name="Cookbook" type="Control" unique_id=952594950]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_mxagd")
 
 [node name="Cookbook" type="CanvasLayer" parent="." unique_id=71925070]
-offset = Vector2(0, 245)
-transform = Transform2D(1, 0, 0, 1, 0, 245)
 
 [node name="Sheet" type="Sprite2D" parent="Cookbook" unique_id=851022972]
 position = Vector2(1164.4922, 586)
 scale = Vector2(0.6236775, 0.5164737)
 texture = ExtResource("1_7xxcj")
 
-[node name="Title" type="RichTextLabel" parent="Cookbook" unique_id=753976119]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -263.0
-offset_right = 79.0
-offset_bottom = -239.66666
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 9
-theme_override_font_sizes/bold_font_size = 9
-text = "[SPACE] Cookbook Guide <[V] | [B]>"
-metadata/_edit_use_anchors_ = true
+[node name="Title" type="Label" parent="Cookbook" unique_id=1113307231]
+offset_left = 1068.0
+offset_top = 460.0
+offset_right = 1233.0
+offset_bottom = 476.0
+text = "[SPACE] Cookbook Guide <[V]|[B]>"
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PageNum" type="RichTextLabel" parent="Cookbook" unique_id=1959202728]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -56.0
-offset_top = -263.0
-offset_right = -19.0
-offset_bottom = -239.66666
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 9
-theme_override_font_sizes/bold_font_size = 8
+[node name="PageNum" type="Label" parent="Cookbook" unique_id=694536416]
+offset_left = 1237.0
+offset_top = 459.0
+offset_right = 1268.0
+offset_bottom = 476.0
+scale = Vector2(1.05, 1.05)
 text = "(X/Y)"
-horizontal_alignment = 2
-metadata/_edit_use_anchors_ = true
+label_settings = SubResource("LabelSettings_dkp6t")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Cover" type="Node2D" parent="Cookbook" unique_id=1400550619]
 visible = false

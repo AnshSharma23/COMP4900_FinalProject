@@ -14,7 +14,7 @@ TooltipPanel/styles/panel = SubResource("StyleBoxFlat_n45e2")
 
 [sub_resource type="LabelSettings" id="LabelSettings_dkp6t"]
 font = ExtResource("1_28flt")
-font_size = 52
+font_size = 48
 font_color = Color(0.926511, 0.926511, 0.926511, 1)
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
@@ -60,7 +60,7 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -354.5
 offset_top = -275.0
-offset_right = 354.5
+offset_right = 255.5
 offset_bottom = -176.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -93,7 +93,7 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -354.5
 offset_top = -155.0
-offset_right = 354.5
+offset_right = 255.5
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -136,6 +136,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Cookbook" parent="." unique_id=1579365131 instance=ExtResource("5_n45e2")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 0
 
 [connection signal="pressed" from="PlayGame1P" to="." method="_on_start_game_1p"]
 [connection signal="pressed" from="PlayGame2P" to="." method="_on_start_game_2p"]
