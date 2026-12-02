@@ -154,14 +154,14 @@ func _process(delta):
 		elif target is CuttingBoard:
 			if target.held_item.size() > 0:	
 				_cut_food(target)
-				
-			else:
+			elif held_node is SprayBottle:
 				target.container_disinfect()
 		elif target is Sink:
 			if target.held_item.size() <= 0:
 				target.wash_hands(self)	#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!REMOVE FOR DIFFERENT SINKS (move into a check for correct sink)
 				wash_player_hands_clean()
-				target.container_disinfect()
+				if(held_node is SprayBottle):
+					target.container_disinfect()
 			elif target.held_item[0] is Food:
 				target.wash_food()
 				target.container_wash()
@@ -172,17 +172,16 @@ func _process(delta):
 		elif target is Stove:
 			if target.held_item.size() > 0:
 				_check_temperature(target.held_item[0])
-			else:
+			elif(held_node is SprayBottle):
 				target.container_disinfect()
 		elif target is Countertop:
-			if held_node == null:
-				if target.held_item.size() <= 0:
-					target.container_disinfect()
-				elif (target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
-					and target.held_item[0] is not BowlPlate): # prevents cleaning plates outside of a sink
-					target.container_disinfect()
-					target.held_item[0].container_disinfect()
-				elif target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
+			if held_node is SprayBottle:
+				target.container_disinfect()
+				if (target.held_item.size() > 0 and target.held_item[0] is ContainerHolder and target.held_item[0].held_item.size() <= 0
+					and target.held_item[0] is not BowlPlate):
+						target.held_item[0].container_disinfect()
+			elif held_node == null:
+				if target.held_item.size() > 0 and target.held_item[0] is CuttingBoard and target.held_item[0].held_item.size() > 0:
 					_cut_food(target.held_item[0])
 
 
