@@ -2,16 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
-[ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
+[ext_resource type="PackedScene" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
-[ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
+[ext_resource type="Script" uid="uid://bq5tw6hknq6ai" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
 [ext_resource type="Texture2D" uid="uid://bf06tmqeiqw10" path="res://assets/tilemaps/floor_tilemap.png" id="6_ns551"]
 [ext_resource type="Texture2D" uid="uid://bhs1hmfmio5q1" path="res://assets/tilemaps/wall_tilemap.png" id="7_0bxlt"]
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_4srsv"]
-[ext_resource type="PackedScene" uid="uid://hv8beo17jycu" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
+[ext_resource type="PackedScene" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_an1vu"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
@@ -19,16 +19,18 @@
 [ext_resource type="Texture2D" uid="uid://oebq672atif8" path="res://assets/cheese_whole.png" id="14_an1vu"]
 [ext_resource type="PackedScene" uid="uid://b43xoqq4ywoqg" path="res://Scenes/sharpener.tscn" id="15_gpk8t"]
 [ext_resource type="PackedScene" uid="uid://ctrtc2t5fvons" path="res://Scenes/order_manager.tscn" id="15_ordmg"]
-[ext_resource type="PackedScene" uid="uid://c72qgy0oib27r" path="res://Scenes/Countertops/countertop.tscn" id="16_borgi"]
+[ext_resource type="PackedScene" path="res://Scenes/Countertops/countertop.tscn" id="16_borgi"]
 [ext_resource type="Texture2D" uid="uid://c7063ft78uokw" path="res://assets/pork_raw_whole.png" id="19_58qbg"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
-[ext_resource type="Script" uid="uid://talolwwiiy0i" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
+[ext_resource type="Script" uid="uid://d302hdxi6vjrm" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
 [ext_resource type="Texture2D" uid="uid://bsgnhe1vial4i" path="res://assets/carrot_whole.png" id="23_gnsnf"]
 [ext_resource type="Texture2D" uid="uid://f0dbrex7mg3d" path="res://assets/cucumber_whole.png" id="24_3bgrf"]
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="26_vt8ts"]
 [ext_resource type="Texture2D" uid="uid://cg0tfmjhieme2" path="res://assets/bread_whole.png" id="27_bbjgr"]
 [ext_resource type="Texture2D" uid="uid://cpfkfg32iqo5f" path="res://assets/pasta_dry.png" id="27_jbexl"]
+[ext_resource type="PackedScene" uid="uid://ds4rw5s6qylo3" path="res://Scenes/spray_bottle.tscn" id="28_sgmg2"]
+[ext_resource type="PackedScene" uid="uid://4o40ntr8o3ff" path="res://Scenes/first_aid.tscn" id="29_g6spl"]
 [ext_resource type="FontFile" uid="uid://bfu1qn5osxaio" path="res://assets/fonts/DansHandWriting.ttf" id="30_sgmg2"]
 [ext_resource type="Texture2D" uid="uid://dj3exfiklqns" path="res://assets/beef_raw_whole.png" id="31_beef1"]
 
@@ -124,6 +126,7 @@ scenes/3/scene = ExtResource("15_gpk8t")
 scenes/4/scene = ExtResource("11_an1vu")
 scenes/5/scene = ExtResource("9_4srsv")
 scenes/6/scene = ExtResource("10_mf81u")
+scenes/7/scene = ExtResource("29_g6spl")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_chicken"]
 resource_name = "spawner_chicken"
@@ -285,7 +288,7 @@ tile_map_data = PackedByteArray("AAACAAAAAAAAAAEAAAACAAEAAAAAAAEAAAACAAIAAAAAAAE
 tile_set = SubResource("TileSet_ns551")
 
 [node name="StationTiles" type="TileMapLayer" parent="KitchenMap" unique_id=130077583]
-tile_map_data = PackedByteArray("AAAZAAoAAAAAAAAAAgAOAA4AAAAAAAAAAQAPAA4AAAAAAAAAAQAQAA4AAAAAAAAAAQARAA4AAAAAAAAAAQASAA4AAAAAAAAAAQATAA4AAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAABAAQAAsAAAAAAAAABAANAAsAAAAAAAAAAQALAA4AAAAAAAAAAQALAAsAAAAAAAAABgASAAsAAAAAAAAABAATAAsAAAAAAAAABAAUAAsAAAAAAAAAAQAVAAsAAAAAAAAAAQARAAsAAAAAAAAAAQAOABEAAAAAAAAAAQAPABEAAAAAAAAAAQAQABEAAAAAAAAAAQARABEAAAAAAAAAAQASABEAAAAAAAAAAQALABMAAAAAAAAABQALABQAAAAAAAAABQALABUAAAAAAAAAAQALABIAAAAAAAAAAQAOABQAAAAAAAAAAQAPABQAAAAAAAAAAQAQABQAAAAAAAAAAQARABQAAAAAAAAAAQASABQAAAAAAAAAAQAXAAoAAAAAAAAAAgAYAAoAAAAAAAAAAgALAA8AAAAAAAAABQALABAAAAAAAAAABQALABEAAAAAAAAAAQATABEAAAAAAAAAAwAXAA4AAAAAAAAABgALABYAAAAAAAAABgAZAA8AAQAAAAAAAAAbAA8AAwAAAAAAAAAYABIABAAAAAAAAAAaABIACgAAAAAAAAAWABcACAAAAAAAAAAYABcACQAAAAAAAAAaABcABgAAAAAAAAAaABQABQAAAAAAAAAYABQABwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAZAAoAAAAAAAAAAgAOAA4AAAAAAAAAAQAPAA4AAAAAAAAAAQAQAA4AAAAAAAAAAQARAA4AAAAAAAAAAQASAA4AAAAAAAAAAQATAA4AAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAABAAQAAsAAAAAAAAABAANAAsAAAAAAAAAAQALAA4AAAAAAAAAAQALAAsAAAAAAAAABgASAAsAAAAAAAAABAATAAsAAAAAAAAABAAUAAsAAAAAAAAAAQAVAAsAAAAAAAAAAQARAAsAAAAAAAAAAQAOABEAAAAAAAAAAQAPABEAAAAAAAAAAQAQABEAAAAAAAAAAQARABEAAAAAAAAAAQASABEAAAAAAAAAAQALABMAAAAAAAAABQALABQAAAAAAAAABQALABUAAAAAAAAAAQALABIAAAAAAAAAAQAOABQAAAAAAAAAAQAPABQAAAAAAAAAAQAQABQAAAAAAAAAAQARABQAAAAAAAAAAQASABQAAAAAAAAAAQAXAAoAAAAAAAAAAgAYAAoAAAAAAAAAAgALAA8AAAAAAAAABQALABAAAAAAAAAABQALABEAAAAAAAAAAQATABEAAAAAAAAAAwAXAA4AAAAAAAAABgALABYAAAAAAAAABgAZAA8AAQAAAAAAAAAbAA8AAwAAAAAAAAAYABIABAAAAAAAAAAaABIACgAAAAAAAAAWABcACAAAAAAAAAAYABcACQAAAAAAAAAaABcABgAAAAAAAAAaABQABQAAAAAAAAAYABQABwAAAAAAAAAMAAoAAAAAAAAABwA=")
 tile_set = SubResource("TileSet_gnsnf")
 
 [node name="StartingItems" type="Node2D" parent="." unique_id=356123399]
@@ -324,6 +327,9 @@ item = 11
 
 [node name="Chicken" parent="StartingItems" unique_id=674639922 instance=ExtResource("6_2pltu")]
 position = Vector2(368, 464)
+
+[node name="SprayBottle" parent="StartingItems" unique_id=1798977111 instance=ExtResource("28_sgmg2")]
+position = Vector2(528, 560)
 
 [node name="OrderManager" parent="." unique_id=1344228537 node_paths=PackedStringArray("orderUI") instance=ExtResource("15_ordmg")]
 position = Vector2(148867, 354)

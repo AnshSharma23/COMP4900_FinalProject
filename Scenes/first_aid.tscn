@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4o40ntr8o3ff"]
 
 [ext_resource type="Script" uid="uid://cxe7bhnbnrljr" path="res://Scripts/first_aid.gd" id="1_r3gtw"]
-[ext_resource type="Texture2D" uid="uid://df64450ybofpt" path="res://assets/Sheet.png" id="2_r3gtw"]
+[ext_resource type="Texture2D" uid="uid://bmcrd8fle0pjc" path="res://assets/first_aid_kit.png" id="2_r3gtw"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_2kwap"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
@@ -12,8 +12,8 @@ collision_layer = 3
 script = ExtResource("1_r3gtw")
 
 [node name="FirstAidSprite" type="Sprite2D" parent="." unique_id=1377221152]
-position = Vector2(7.6293945e-06, -0.9999924)
-scale = Vector2(0.050130203, 0.050130203)
+position = Vector2(-4.768371e-07, 5)
+scale = Vector2(0.81249994, 0.81249994)
 texture = ExtResource("2_r3gtw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
