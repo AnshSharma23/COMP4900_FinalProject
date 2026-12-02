@@ -33,6 +33,7 @@ func _is_valid_interactable(node: Node) -> bool:
 		or node is TrashCan
 		or node is Countertop
 		or node is Sharpener
+		or node is FirstAid
 	)
 
 
