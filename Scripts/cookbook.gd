@@ -2,7 +2,7 @@ extends Control
 
 @export var cookbook_scale: float = 1.3
 const BASE_VIEWPORT_SIZE := Vector2(1280.0, 720.0)
-const BASE_COOKBOOK_OFFSET := 245.0
+const BASE_COOKBOOK_OFFSET := 225.0
 
 var s_c_chicken_t = str(Food.CHICKEN_CUT_SAFE_TEMP)
 var s_w_chicken_t = str(Food.CHICKEN_WHOLE_SAFE_TEMP)
