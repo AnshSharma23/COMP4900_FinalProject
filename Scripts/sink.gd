@@ -35,13 +35,16 @@ func wash_food():
 			floor_debris = false
 			salmonella = false
 			e_coli = false
-			_play_sfx()
+			$WashSFX.pitch_scale = randf_range(0.95, 1.05)
+			$WashSFX.play()
 			_trigger_running_visual()
 			container_wash()
 
 func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1
-	_play_sfx()
+	floor_debris = false
+	$WashHandsSFX.pitch_scale = randf_range(0.95, 1.05)
+	$WashHandsSFX.play()
 	_trigger_running_visual()
 
 func wash_dish():
@@ -49,17 +52,14 @@ func wash_dish():
 		var dish := held_item[0] as BowlPlate
 		dish.container_disinfect()
 		floor_debris = false
-		_play_sfx()
+		$WashSFX.pitch_scale = randf_range(0.95, 1.05)
+		$WashSFX.play()
 		_trigger_running_visual()
 		container_wash()
 
 func _trigger_running_visual() -> void:
 	$ObjectSprite.texture = SINK_RUNNING_TEXTURE
 	_running_timer = RUNNING_DURATION
-
-func _play_sfx() -> void:
-	$WashSFX.pitch_scale = randf_range(0.95, 1.05)
-	$WashSFX.play()
 
 func AssignSink(chef: Chef):
 	if ownedBy != null:

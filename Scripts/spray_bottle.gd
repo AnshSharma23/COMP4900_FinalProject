@@ -1,15 +1,19 @@
 class_name SprayBottle extends usable_object
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+# Spray bottle should never get dirty
+func _process(_delta: float) -> void:
 	salmonella = false
 	e_coli = false
 	floor_debris = false
 	blood = false
 	clean_level = 1
 	washable = false
+
+# Connects to player so the attached SFX actually plays
+func _play_spray_sfx() -> void:
+	$SpraySFX.pitch_scale = randf_range(0.9, 1.1)
+	$SpraySFX.play()

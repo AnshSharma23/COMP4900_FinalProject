@@ -127,6 +127,7 @@ func check_order_submission(given_meal:BowlPlate):
 		else:
 			recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
 		mistake_history.append(recent_order_submission_mistakes)
+		$BadOrderSFX.play()
 		given_meal.clear_plate()
 
 func calculate_reviews()->float:
