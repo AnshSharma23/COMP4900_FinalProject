@@ -42,8 +42,12 @@ func _ready():
 	# coloring for the players so people don't get mixed up
 	if playerNum == 1:
 		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
+		$StateIndicators/Interact.text = "[Q]"
+		$StateIndicators/Pickup_Dropoff.text = "[E]"
 	elif playerNum == 2:
 		$Sprite.self_modulate = Color(1, 0.78, 0.78, 1)
+		$StateIndicators/Interact.text = "[U]|(X)"
+		$StateIndicators/Pickup_Dropoff.text = "[O]|(A)"
 	super._ready()
 
 # Player interaction loop, all mechanics handled here!
