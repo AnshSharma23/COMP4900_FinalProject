@@ -42,8 +42,12 @@ func _ready():
 	# coloring for the players so people don't get mixed up
 	if playerNum == 1:
 		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
+		$StateIndicators/Interact.text = "[Q]"
+		$StateIndicators/Pickup_Dropoff.text = "[E]"
 	elif playerNum == 2:
 		$Sprite.self_modulate = Color(1, 0.78, 0.78, 1)
+		$StateIndicators/Interact.text = "[U]|(X)"
+		$StateIndicators/Pickup_Dropoff.text = "[O]|(A)"
 	super._ready()
 
 # Player interaction loop, all mechanics handled here!
@@ -298,12 +302,12 @@ func state_represent():
 	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
 	else: sprite_contaminated.visible = false
 	
-	if sharpness < 0.7:
+	if sharpness <= 0.7: 
 		sprite_knife.visible = true
-		if sharpness <= 0.4:
+		if sharpness <= MIN_SHARPNESS: 
 			sprite_knife_indicator_background.modulate = Color.RED
-		elif sharpness == 0.5:
-			sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
+		#elif sharpness == (MIN_SHARPNESS + 0.1): 
+			#sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
 		else:
 			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
 	else:

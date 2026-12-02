@@ -87,16 +87,24 @@ func check_order_submission(given_meal:BowlPlate):
 					if given_meal.salmonella:
 						#"Contaminated with Salmonella, make sure to cook your CUT CHICKEN to "+str(Food.CHICKEN_CUT_SAFE_TEMP)+" degrees C and WHOLE CHICKEN to " +str(Food.CHICKEN_WHOLE_SAFE_TEMP)+" degrees C"
 						recent_order_submission_mistakes.append("Salmonella Contaminated Order, Clean Workspace And Cook Chicken Properly!")
-						review = "\nCUSTOMER NOTE: Got really sick! NEVER COMING AGAIN"
+						review = review+"Got really sick probably from salmonella! NEVER COMING AGAIN."
 					if given_meal.e_coli:
 						#"Contaminated with E.Coli, make sure to cook your CUT BEEF/PORK to "+str(Food.BEEF_PORK_CUT_SAFE_TEMP)+" degrees C and WHOLE BEEF PORK to "+str(Food.BEEF_PORK_WHOLE_SAFE_TEMP)+" degrees C" 
 						recent_order_submission_mistakes.append("E.Coli Contaminated Order, Clean Workspace And Cook Beef/Pork Properly!")
-						review = "\nCUSTOMER NOTE: Got really sick! THIS PLACE SUCKS"
+						review = review+"Super sick from the e.coli! THIS PLACE SUCKS."
 					if given_meal.floor_debris:
 						recent_order_submission_mistakes.append("Dirty Unwashed Food In Order, Wash Your Food Properly!")
-						review = "\nCUSTOMER NOTE: Everything tasted gross and unwashed"
+						review = review+"Everything tasted gross and unwashed"
 						#print("Floor Debris Contaminated Order Submitted")
-						
+					if given_meal.blood:
+						recent_order_submission_mistakes.append("Blood Contaminated The Order, Heal Yourself And Ensure Your Knife Is Sharp!")
+						review = review+"I noticed blood in my food, I think I caught something and might be dying soon"
+					if given_meal.burnt_item:
+						recent_order_submission_mistakes.append("Burnt Food Given Out, Make Sure Food Temps <= 180ºC!")
+						review = review+"Thanks for the carbon in my meal!!!!"
+						#print("Floor Debris Contaminated Order Submitted")
+					review = "CUSTOMER NOTE (0 Stars):\n'"+review+"'"
+					recent_order_submission_mistakes.append(review)
 					reviews.append(0.00)
 					mistake_history.append(recent_order_submission_mistakes)
 					
@@ -117,6 +125,7 @@ func check_order_submission(given_meal:BowlPlate):
 		else:
 			recent_order_submission_mistakes.append("No Order Of This Meal! (Check The Active Orders)")
 		mistake_history.append(recent_order_submission_mistakes)
+		given_meal.clear_plate()
 
 
 func calculate_reviews()->float:

@@ -19,7 +19,6 @@ var ingredients_strings = []
 
 @onready var timer:Timer = $Timer
 
-
 const cooked_cut_chicken = preload("res://assets/chicken_cooked_cut.png")
 const cooked_cut_beef = preload("res://assets/beef_raw_whole.png")
 const cooked_cut_pork = preload("res://assets/pork_cooked_cut.png")

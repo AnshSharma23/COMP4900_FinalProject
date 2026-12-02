@@ -41,35 +41,35 @@ scale = Vector2(0.99999994, 0.99999994)
 modulate = Color(0.49, 0.49, 0.49, 0.322)
 show_behind_parent = true
 texture_filter = 1
-position = Vector2(4.814825e-35, -16.000002)
+position = Vector2(4.814825e-35, -23.000002)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_3smsa")
 flip_v = true
 
 [node name="salmonella" type="Sprite2D" parent="StateIndicators" unique_id=1608245481]
-position = Vector2(-16.000002, -24.000004)
+position = Vector2(-16.000002, -31.000004)
 scale = Vector2(0.31249997, 0.31249997)
 texture = ExtResource("3_6t5aa")
 
 [node name="floor_debris" type="Sprite2D" parent="StateIndicators" unique_id=27672445]
 modulate = Color(0.23529412, 0.2901961, 0.105882354, 1)
 texture_filter = 1
-position = Vector2(16, -24.000004)
-scale = Vector2(0.32031253, 0.265625)
+position = Vector2(16.937502, -30.625004)
+scale = Vector2(0.37890634, 0.28906253)
 texture = ExtResource("3_6t5aa")
 flip_h = true
 flip_v = true
 
 [node name="e_coli" type="Sprite2D" parent="StateIndicators" unique_id=319962521]
-position = Vector2(-6.000001, -25.000004)
-scale = Vector2(0.31249997, 0.31249997)
+position = Vector2(-4.500001, -30.500004)
+scale = Vector2(0.40624997, 0.40625003)
 texture = ExtResource("4_vgqql")
 
 [node name="blood" type="Sprite2D" parent="StateIndicators" unique_id=1000548732]
 modulate = Color(1, 0, 0, 1)
 texture_filter = 1
-position = Vector2(5, -25.000004)
-scale = Vector2(0.375, 0.234375)
+position = Vector2(6.0000005, -30.875004)
+scale = Vector2(0.43750003, 0.30468756)
 texture = ExtResource("4_vgqql")
 flip_h = true
 flip_v = true
@@ -91,14 +91,14 @@ scale = Vector2(1.5702482, 1.5702482)
 texture = ExtResource("6_3smsa")
 
 [node name="Interact" type="Label" parent="StateIndicators" unique_id=684925140]
-offset_left = -40.000004
+offset_left = -71.00001
 offset_top = -8.0
-offset_right = -16.000004
+offset_right = -14.000008
 offset_bottom = 15.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-text = "[Q]"
-horizontal_alignment = 1
+text = "[Q]|(X)"
+horizontal_alignment = 2
 
 [node name="Pickup_Dropoff" type="Label" parent="StateIndicators" unique_id=2085601891]
 offset_left = 16.0
@@ -107,8 +107,7 @@ offset_right = 40.0
 offset_bottom = 15.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-text = "[E]"
-horizontal_alignment = 1
+text = "[E]|(A)"
 
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
 visible = false
