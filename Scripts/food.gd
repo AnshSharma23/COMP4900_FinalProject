@@ -250,7 +250,7 @@ func initialize_food():
 	match item:
 		Item.Chicken:
 			food_type = FoodTypes.Meat
-			#washable = false
+			washable = true
 			cuttable = true
 			cookable = true
 			salmonella = true
@@ -258,7 +258,7 @@ func initialize_food():
 
 		Item.Beef:
 			food_type = FoodTypes.Meat
-			#washable = false
+			washable = true
 			cuttable = true
 			cookable = true
 			e_coli = true
@@ -266,7 +266,7 @@ func initialize_food():
 
 		Item.Pork:
 			food_type = FoodTypes.Meat
-			#washable = false
+			washable = true
 			cuttable = true
 			cookable = true
 			e_coli = true

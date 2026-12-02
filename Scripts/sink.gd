@@ -20,7 +20,18 @@ func _process(delta: float) -> void:
 func wash_food():
 	if held_item.size() == 1:
 		var f:Food = held_item.get(0)
-		if f.washable:
+		if f.food_type == Food.FoodTypes.Meat:
+			for area in $ContaminationZone.get_overlapping_areas():
+				if area.get_parent() is usable_object:
+					var obj = area.get_parent()
+					if f.salmonella: obj.salmonella = true
+					if f.e_coli: obj.e_coli = true
+				if area.get_parent().get_parent().get_parent() is Countertop:
+					var countertop = area.get_parent().get_parent().get_parent()
+					if f.salmonella: countertop.salmonella = true
+					if f.e_coli: countertop.e_coli = true
+			
+		elif f.washable:
 			f.washed = true
 			f.food_wash()
 			f.check_safe_to_eat()
