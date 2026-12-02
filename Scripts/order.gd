@@ -19,7 +19,6 @@ var ingredients_strings = []
 
 @onready var timer:Timer = $Timer
 
-
 const cooked_cut_chicken = preload("res://assets/chicken_cooked_cut.png")
 const cooked_cut_beef = preload("res://assets/beef_raw_whole.png")
 const cooked_cut_pork = preload("res://assets/pork_raw_whole.png")
@@ -69,7 +68,7 @@ func _ready() -> void:
 			ui_ing1.texture = cut_lettuce
 			ui_ing1.visible = true
 			
-			ui_ing1.texture = cooked_cut_chicken
+			ui_ing2.texture = cooked_cut_chicken
 			ui_ing2.visible = true
 			
 			ui_ing3.texture = cut_cheese

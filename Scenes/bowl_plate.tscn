@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ujv11vv0hmly" path="res://Scenes/container.tscn" id="1_ry5ex"]
 [ext_resource type="Script" uid="uid://ba3yb1wbst00f" path="res://Scripts/bowl_plate.gd" id="2_hkgb7"]
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="3_hkgb7"]
+[ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="4_cf2r3"]
 [ext_resource type="Texture2D" uid="uid://5u77cfle13nq" path="res://assets/MealProgress/quarter.png" id="4_xyk3u"]
 [ext_resource type="Texture2D" uid="uid://bfl6mtgxgcha0" path="res://assets/MealProgress/Third.png" id="5_hxfly"]
 [ext_resource type="Texture2D" uid="uid://cx0h7cplmtrg7" path="res://icon.svg" id="5_ok4uq"]
@@ -191,6 +192,23 @@ texture = ExtResource("3_hkgb7")
 expand_mode = 1
 flip_h = true
 
+[node name="BurntBits" type="Sprite2D" parent="ObjectSprite" index="4" unique_id=242083884]
+modulate = Color(0.2508722, 0.1371662, 0.05813404, 1)
+texture_filter = 1
+position = Vector2(-8.536339, 21.855703)
+rotation = -0.33161256
+scale = Vector2(3.4456632, 2.390437)
+texture = ExtResource("4_cf2r3")
+flip_h = true
+flip_v = true
+
+[node name="ExtraBurntBits" type="Sprite2D" parent="ObjectSprite/BurntBits" index="0" unique_id=1543255136]
+texture_filter = 1
+position = Vector2(8.961136, -14.491856)
+scale = Vector2(0.9399288, 1.3644843)
+texture = ExtResource("4_cf2r3")
+flip_h = true
+
 [node name="Contaminated" parent="." index="2" unique_id=672100723]
 scale = Vector2(2.5, 2.5)
 
@@ -204,5 +222,9 @@ flip_v = false
 
 [node name="salmonella" parent="Contaminated" index="2" unique_id=1549238909]
 scale = Vector2(0.3, 0.3)
+
+[node name="blood" parent="Contaminated" index="3" unique_id=59690464]
+position = Vector2(-0.8999998, 0.1999999)
+scale = Vector2(0.50624996, 0.4125)
 
 [editable path="InteractionPoints"]

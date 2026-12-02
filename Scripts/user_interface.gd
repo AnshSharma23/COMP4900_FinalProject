@@ -135,9 +135,10 @@ func _on_feedback_updated(feedback_array:Array):
 		var feedback_info:String = "#"+str(feedback_array.size())+": " + str(recent_feedback.get(0))
 		var index = 1
 		
-		while index < recent_feedback.size():
+		while index < recent_feedback.size()-1:
 			feedback_info = feedback_info+"\n > "+str(recent_feedback.get(index))
 			index +=1 
+		feedback_info = feedback_info+"\n~~~~~~~\n"+str(recent_feedback.get(index))
 		if $RecentFeedback/Feedback.text != feedback_info:
 			print("feedback update")
 			feedback_print(feedback_info, submissionFeedbackTime)

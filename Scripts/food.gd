@@ -64,6 +64,7 @@ var cookable = false
 var cut = false
 var visual_cooked = false
 var cooked = false
+var burnt = false
 var washed = false
 
 var temp = 0; #CELSIUS
@@ -119,15 +120,15 @@ func check_safe_to_eat() -> bool:
 	check_cooked_temps()
 	check_bacteria()
 	if item == Item.Chicken or item == Item.Beef or item == Item.Pork or item == Item.Pasta:
-		if !is_contaminated() && cooked && !blood:
+		if !is_contaminated() && cooked && !blood && !burnt:
 			return true
 			
 	elif item == Item.Lettuce || item == Item.Bell_Pepper || item == Item.Carrot || item == Item.Tomato || item == Item.Cucumber:
-		if !is_contaminated() && clean_level >= 1 && !floor_debris && !blood:
+		if !is_contaminated() && clean_level >= 1 && !floor_debris && !blood && !burnt:
 			return true
 
 	elif item == Item.Bread || item == Item.Tortilla || Item.Cheese || Item.Cream:
-		if !is_contaminated() && !floor_debris && !blood:
+		if !is_contaminated() && !floor_debris && !blood && !burnt:
 			return true
 			
 	return false
@@ -196,6 +197,12 @@ func check_cooked_temps():
 	
 	elif item == Item.Tomato && temp >= TOMATO_SAUCE_OPTIMAL_TEMP:
 		cooked = true
+	
+	if temp > 180:
+		burnt = true
+		$ObjectSprite.modulate = Color(0.101, 0.057, 0.037)
+	else:
+		$ObjectSprite.modulate = Color(1.0, 1.0, 1.0)
 	
 	check_bacteria()
 	
