@@ -419,7 +419,6 @@ text = "Orders Contaminated with Salmoella/E.Coli/Dirt/Blood will yield NO $ &"
 metadata/_edit_use_anchors_ = true
 
 [node name="Conaminants" type="Node2D" parent="Cookbook" unique_id=2023044319]
-visible = false
 position = Vector2(1079, 539)
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=1285144578]
@@ -446,10 +445,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = -46.0
-offset_right = 191.0
-offset_bottom = 65.0
+offset_left = 16.0
+offset_top = -47.0
+offset_right = 185.0
+offset_bottom = 64.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -498,9 +497,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -7.0
+offset_left = -11.0
 offset_top = 104.0
-offset_right = 189.0
+offset_right = 197.0
 offset_bottom = 176.0
 grow_horizontal = 0
 grow_vertical = 0
@@ -508,10 +507,9 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 text = ">Check Meat With Thermometer
->Wash All Produce Before Use
+>Wash All PRODUCE Before Use
 >Clean Hands And Counters To Avoid Cross Contamination
 "
-metadata/_edit_use_anchors_ = true
 
 [node name="Removal" type="RichTextLabel" parent="Cookbook/Conaminants" unique_id=872378433]
 anchors_preset = 3
@@ -519,17 +517,16 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -14.0
-offset_top = 57.0
-offset_right = 195.0
-offset_bottom = 106.0
+offset_left = -16.0
+offset_top = 58.0
+offset_right = 189.0
+offset_bottom = 107.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_mxagd")
 theme_override_font_sizes/normal_font_size = 11
-text = "You cannot wash meat, any bacteria must be cooked. Dirt can be washed off produce yet Blood/Bacteria cannot!"
-metadata/_edit_use_anchors_ = true
+text = "You SHOULDN'T wash meat, any bacteria must be cooked. Dirt can be washed off produce yet Blood/Bacteria cannot!"
 
 [node name="PlayerIndicators" type="Node2D" parent="Cookbook" unique_id=563204036]
 visible = false
