@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ds4rw5s6qylo3"]
 
 [ext_resource type="PackedScene" uid="uid://cnv8h57b7g4xk" path="res://Scenes/usable_object.tscn" id="1_ao2wg"]
-[ext_resource type="Script" uid="uid://de2hw8wlnc6qc" path="res://spray_bottle.gd" id="2_0e7bo"]
+[ext_resource type="Script" uid="uid://de2hw8wlnc6qc" path="res://Scripts/spray_bottle.gd" id="2_0e7bo"]
 [ext_resource type="Texture2D" uid="uid://k4ox7hhfaw4" path="res://assets/Knife.png" id="3_0e7bo"]
 
 [node name="SprayBottle" unique_id=1798977111 instance=ExtResource("1_ao2wg")]

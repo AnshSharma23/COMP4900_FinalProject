@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4o40ntr8o3ff"]
 
-[ext_resource type="Script" uid="uid://cxe7bhnbnrljr" path="res://Scenes/first_aid.gd" id="1_r3gtw"]
+[ext_resource type="Script" uid="uid://cxe7bhnbnrljr" path="res://Scripts/first_aid.gd" id="1_r3gtw"]
 [ext_resource type="Texture2D" uid="uid://df64450ybofpt" path="res://assets/Sheet.png" id="2_r3gtw"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_2kwap"]
 
