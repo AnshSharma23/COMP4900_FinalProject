@@ -175,7 +175,6 @@ flip_v = true
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
 
 [node name="Label" type="Label" parent="GameOver" unique_id=108022575]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -187,6 +186,7 @@ offset_right = 342.67712
 offset_bottom = 168.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 16
 text = "Game Over"
 label_settings = SubResource("LabelSettings_ga8is")
 horizontal_alignment = 1
@@ -203,9 +203,9 @@ offset_bottom = 145.0
 visible = false
 
 [node name="Sheet" type="Sprite2D" parent="RecentFeedback" unique_id=1065639765]
-position = Vector2(1129.9205, 380)
+position = Vector2(1126, 303.00003)
 rotation = 1.5707964
-scale = Vector2(0.39902115, 0.59598017)
+scale = Vector2(0.6619547, 0.59598017)
 texture = ExtResource("4_4d574")
 flip_v = true
 
@@ -215,16 +215,16 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -297.0
-offset_top = -47.0
-offset_right = -8.0
-offset_bottom = 88.0
+offset_left = -291.0
+offset_top = -164.0
+offset_right = -11.0
+offset_bottom = 60.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 text = "Order Feedback"
-horizontal_alignment = 1
+scroll_following = true
 
 [node name="TextTimer" type="Timer" parent="RecentFeedback" unique_id=2000105498]
 wait_time = 12.0

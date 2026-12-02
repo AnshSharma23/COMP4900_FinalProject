@@ -296,12 +296,12 @@ func state_represent():
 	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
 	else: sprite_contaminated.visible = false
 	
-	if sharpness < 0.7: 
+	if sharpness <= 0.7: 
 		sprite_knife.visible = true
-		if sharpness <= 0.4: 
+		if sharpness <= MIN_SHARPNESS: 
 			sprite_knife_indicator_background.modulate = Color.RED
-		elif sharpness == 0.5: 
-			sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
+		#elif sharpness == (MIN_SHARPNESS + 0.1): 
+			#sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
 		else:
 			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
 	else: 
