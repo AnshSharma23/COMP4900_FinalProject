@@ -30,6 +30,8 @@
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="26_vt8ts"]
 [ext_resource type="Texture2D" uid="uid://cg0tfmjhieme2" path="res://assets/bread_whole.png" id="27_bbjgr"]
 [ext_resource type="Texture2D" uid="uid://cpfkfg32iqo5f" path="res://assets/pasta_dry.png" id="27_jbexl"]
+[ext_resource type="PackedScene" uid="uid://ds4rw5s6qylo3" path="res://Scenes/spray_bottle.tscn" id="28_sgmg2"]
+[ext_resource type="PackedScene" uid="uid://4o40ntr8o3ff" path="res://Scenes/first_aid.tscn" id="29_g6spl"]
 [ext_resource type="FontFile" uid="uid://bfu1qn5osxaio" path="res://assets/fonts/DansHandWriting.ttf" id="30_sgmg2"]
 [ext_resource type="Texture2D" uid="uid://dj3exfiklqns" path="res://assets/beef_raw_whole.png" id="31_beef1"]
 
@@ -125,6 +127,7 @@ scenes/3/scene = ExtResource("15_gpk8t")
 scenes/4/scene = ExtResource("11_an1vu")
 scenes/5/scene = ExtResource("9_4srsv")
 scenes/6/scene = ExtResource("10_mf81u")
+scenes/7/scene = ExtResource("29_g6spl")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_spawner_chicken"]
 resource_name = "spawner_chicken"
@@ -257,7 +260,7 @@ script = ExtResource("3_jbexl")
 
 [node name="FriendlyChef" parent="." unique_id=1295968880 instance=ExtResource("2_ry2jr")]
 z_index = 5
-position = Vector2(271, 400)
+position = Vector2(223, 424)
 collision_layer = 9
 speed = 200.0
 
@@ -292,7 +295,7 @@ tile_map_data = PackedByteArray("AAACAAAAAAAAAAEAAAACAAEAAAAAAAEAAAACAAIAAAAAAAE
 tile_set = SubResource("TileSet_ns551")
 
 [node name="StationTiles" type="TileMapLayer" parent="KitchenMap" unique_id=130077583]
-tile_map_data = PackedByteArray("AAAZAAoAAAAAAAAAAgAOAA4AAAAAAAAAAQAPAA4AAAAAAAAAAQAQAA4AAAAAAAAAAQARAA4AAAAAAAAAAQASAA4AAAAAAAAAAQATAA4AAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAABAAQAAsAAAAAAAAABAANAAsAAAAAAAAAAQALAA4AAAAAAAAAAQALAAsAAAAAAAAABgASAAsAAAAAAAAABAATAAsAAAAAAAAABAAUAAsAAAAAAAAAAQAVAAsAAAAAAAAAAQARAAsAAAAAAAAAAQAOABEAAAAAAAAAAQAPABEAAAAAAAAAAQAQABEAAAAAAAAAAQARABEAAAAAAAAAAQASABEAAAAAAAAAAQALABMAAAAAAAAABQALABQAAAAAAAAABQALABUAAAAAAAAAAQALABIAAAAAAAAAAQAOABQAAAAAAAAAAQAPABQAAAAAAAAAAQAQABQAAAAAAAAAAQARABQAAAAAAAAAAQASABQAAAAAAAAAAQAXAAoAAAAAAAAAAgAYAAoAAAAAAAAAAgALAA8AAAAAAAAABQALABAAAAAAAAAABQALABEAAAAAAAAAAQATABEAAAAAAAAAAwAXAA4AAAAAAAAABgALABYAAAAAAAAABgAZAA8AAQAAAAAAAAAbAA8AAwAAAAAAAAAYABIABAAAAAAAAAAaABIACgAAAAAAAAAWABcACAAAAAAAAAAYABcACQAAAAAAAAAaABcABgAAAAAAAAAaABQABQAAAAAAAAAYABQABwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAZAAoAAAAAAAAAAgAOAA4AAAAAAAAAAQAPAA4AAAAAAAAAAQAQAA4AAAAAAAAAAQARAA4AAAAAAAAAAQASAA4AAAAAAAAAAQATAA4AAAAAAAAAAQAOAAsAAAAAAAAAAQAPAAsAAAAAAAAABAAQAAsAAAAAAAAABAANAAsAAAAAAAAAAQALAA4AAAAAAAAAAQALAAsAAAAAAAAABgASAAsAAAAAAAAABAATAAsAAAAAAAAABAAUAAsAAAAAAAAAAQAVAAsAAAAAAAAAAQARAAsAAAAAAAAAAQAOABEAAAAAAAAAAQAPABEAAAAAAAAAAQAQABEAAAAAAAAAAQARABEAAAAAAAAAAQASABEAAAAAAAAAAQALABMAAAAAAAAABQALABQAAAAAAAAABQALABUAAAAAAAAAAQALABIAAAAAAAAAAQAOABQAAAAAAAAAAQAPABQAAAAAAAAAAQAQABQAAAAAAAAAAQARABQAAAAAAAAAAQASABQAAAAAAAAAAQAXAAoAAAAAAAAAAgAYAAoAAAAAAAAAAgALAA8AAAAAAAAABQALABAAAAAAAAAABQALABEAAAAAAAAAAQATABEAAAAAAAAAAwAXAA4AAAAAAAAABgALABYAAAAAAAAABgAZAA8AAQAAAAAAAAAbAA8AAwAAAAAAAAAYABIABAAAAAAAAAAaABIACgAAAAAAAAAWABcACAAAAAAAAAAYABcACQAAAAAAAAAaABcABgAAAAAAAAAaABQABQAAAAAAAAAYABQABwAAAAAAAAAIAAoAAAAAAAAABwAHAAsAAAAAAAAAAQAGAAsAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_gnsnf")
 
 [node name="StartingItems" type="Node2D" parent="." unique_id=356123399]
@@ -336,6 +339,9 @@ item = 11
 [node name="Chicken" parent="StartingItems" unique_id=674639922 instance=ExtResource("6_2pltu")]
 position = Vector2(368, 464)
 
+[node name="SprayBottle" parent="StartingItems" unique_id=1798977111 instance=ExtResource("28_sgmg2")]
+position = Vector2(240, 368)
+
 [node name="OrderManager" parent="." unique_id=1344228537 node_paths=PackedStringArray("orderUI") instance=ExtResource("15_ordmg")]
 position = Vector2(148867, 354)
 orderUI = NodePath("../UserInterface/TempOrders/GridContainer")
@@ -361,7 +367,7 @@ scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_vvhy6")
 
 [node name="Idle3" type="Area2D" parent="StationManager" unique_id=335669084]
-position = Vector2(304, 368)
+position = Vector2(303, 430)
 script = ExtResource("21_qnvbm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StationManager/Idle3" unique_id=757032943]
