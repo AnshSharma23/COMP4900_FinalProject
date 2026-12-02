@@ -10,12 +10,6 @@ const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
 @onready var starting_items: Node2D = $StartingItems
 @onready var station_manager: StationManager = $StationManager
 
-# Signals
-signal orders_updated(has_active_orders)
-signal money_updated(new_amount)
-signal rating_updated(rating_value)
-signal feedback_updated(rating_value)
-
 # Variable Exports: the set(value) block will auto-signal whenever the var value is changed
 @export var active_orders = false:
 	set(value):
@@ -45,6 +39,11 @@ signal feedback_updated(rating_value)
 
 const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
 
+# Signals
+signal orders_updated(has_active_orders)
+signal money_updated(new_amount)
+signal rating_updated(rating_value)
+signal feedback_updated(rating_value)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -62,6 +61,8 @@ func _ready() -> void:
 	orders_updated.connect(ui._on_orders_updated)
 	rating_updated.connect(ui._on_rating_updated)
 	feedback_updated.connect(ui._on_feedback_updated)
+	
+	ui.total_amount = quota
 
 	# helper for tilemap setup
 	_initialize_kitchen_map()

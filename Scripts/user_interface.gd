@@ -24,6 +24,7 @@ const mealAssemblyFeedbackTime: float = 5.0
 var checkingTemp: bool = false
 var checkingFood: Food = null
 var timer: float = 0.0
+var total_amount: int = 0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -168,7 +169,7 @@ func _on_orders_updated(has_active_orders: bool) -> void:
 
 # Checks if there are orders for the player to tackle (hides UI if none)
 func _on_money_updated(new_amount: int) -> void:
-	$Stats/StatsVBox/MoneyEarned.text = "Money Earned: $" + str(new_amount)
+	$Stats/StatsVBox/MoneyEarned.text = "Money Earned: $" + str(new_amount) + "/" + str(total_amount)
 
 func OnGameEnd(win:bool, rationale:String):
 	$GameOver/Label.visible = true
