@@ -44,6 +44,8 @@ func _ready():
 		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
 	elif playerNum == 2:
 		$Sprite.self_modulate = Color(1, 0.78, 0.78, 1)
+		$StateIndicators/Interact.text = "[U]"
+		$StateIndicators/Pickup_Dropoff.text = "[O]"
 	super._ready()
 
 # Player interaction loop, all mechanics handled here!
@@ -92,7 +94,6 @@ func _process(delta):
 		text_pickdrop.visible = false
 		text_interact.visible = false
 		
-	
 	# picking up items
 	if Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node == null:
 		if target is FoodSpawner:
@@ -270,7 +271,7 @@ func _cut_food(target: CuttingBoard):
 			
 		if self.sharpness <= MIN_SHARPNESS:
 			var nGenerator = RandomNumberGenerator.new()
-			var randint = (nGenerator.randi() % 2)
+			var randint = (nGenerator.randi() % 4) # making the chance lower cuz it seems to proc immediately every time
 			# print(randint)
 			if randint == 0:
 				bleeding = true
@@ -296,15 +297,15 @@ func state_represent():
 	if hands_salmonella || hands_e_coli || hands_floor_debris || hands_blood: sprite_contaminated.visible = true
 	else: sprite_contaminated.visible = false
 	
-	if sharpness < 0.7: 
+	if sharpness <= 0.85:
 		sprite_knife.visible = true
-		if sharpness <= 0.4: 
-			sprite_knife_indicator_background.modulate = Color.RED
-		elif sharpness == 0.5: 
-			sprite_knife_indicator_background.modulate = Color(1.0, 0.443, 0.0)
-		else:
-			sprite_knife_indicator_background.modulate = Color(0.922, 0.635, 0.0)
-	else: 
+		if sharpness <= 0.5: 		# Red between (0.4 -- 0.5)
+			sprite_knife_indicator_background.self_modulate = Color.RED
+		elif sharpness <= 0.65: 	# Orange between (0.5 -- 0.65)
+			sprite_knife_indicator_background.self_modulate = Color(1.0, 0.6, 0.22)
+		else:						# Yellow between (0.65 -- 0.85)
+			sprite_knife_indicator_background.self_modulate = Color(1.0, 1.0, 0.25)
+	else:
 		sprite_knife.visible = false
 
 func hand_contaminate(item: usable_object):

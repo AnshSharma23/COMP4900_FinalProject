@@ -1,10 +1,14 @@
 class_name Sink extends ContainerHolder 
 
+const SINK_CLEAN_TEXTURE := preload("res://assets/sink_clean.png")
+const SINK_RUNNING_TEXTURE := preload("res://assets/sink_running.png")
+const RUNNING_DURATION := 1.0
 
 enum SinkType {Dishes, Hands, Produce}
 @export var type:SinkType
 
 var ownedBy = null
+var _running_timer: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +20,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	super._process(delta)
+	if _running_timer > 0.0:
+		_running_timer -= delta
+		if _running_timer <= 0.0:
+			$ObjectSprite.texture = SINK_CLEAN_TEXTURE
 
 func wash_food():
 	if held_item.size() == 1:
@@ -27,18 +35,32 @@ func wash_food():
 			floor_debris = false
 			salmonella = false
 			e_coli = false
+			_play_sfx()
+			_trigger_running_visual()
 			container_wash()
 
 func wash_hands(player: Chef_Player):
 	player.hand_cleanliness = 1
+	_play_sfx()
+	_trigger_running_visual()
 
 func wash_dish():
 	if held_item.size() == 1 and held_item[0] is BowlPlate:
 		var dish := held_item[0] as BowlPlate
 		dish.container_disinfect()
 		floor_debris = false
+		_play_sfx()
+		_trigger_running_visual()
 		container_wash()
-		
+
+func _trigger_running_visual() -> void:
+	$ObjectSprite.texture = SINK_RUNNING_TEXTURE
+	_running_timer = RUNNING_DURATION
+
+func _play_sfx() -> void:
+	$WashSFX.pitch_scale = randf_range(0.95, 1.05)
+	$WashSFX.play()
+
 func AssignSink(chef: Chef):
 	if ownedBy != null:
 		print("stove owned by " + ownedBy.name + " stolen by " + chef.name)

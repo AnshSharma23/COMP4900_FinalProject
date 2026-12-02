@@ -27,6 +27,14 @@ func _process(delta: float) -> void:
 	check_burnoff_contam()
 	super._process(delta)
 
+# overriden method so the SFX plays
+func add_item(i: usable_object):
+	if super.add_item(i):
+		$SimmerSFX.pitch_scale = randf_range(0.95, 1.05)
+		$SimmerSFX.play()
+		return true
+	return false
+
 func cook_food():
 	if held_item.size() == 1:
 		if $DegreeChange.time_left <= 0 || $DegreeChange.is_stopped():

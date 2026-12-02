@@ -49,6 +49,12 @@ font_size = 96
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_retprompt"]
+font = ExtResource("27_fnlts")
+font_size = 46
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="SystemFont" id="SystemFont_o2krb"]
 font_names = PackedStringArray("Nirmala UI")
 subpixel_positioning = 0
@@ -130,6 +136,7 @@ horizontal_alignment = 2
 [node name="Thermometer" type="CanvasLayer" parent="." unique_id=295555836]
 
 [node name="ThermometerControl" type="Control" parent="Thermometer" unique_id=995474263]
+visible = false
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -189,6 +196,24 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Game Over"
 label_settings = SubResource("LabelSettings_ga8is")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReturnPrompt" type="Label" parent="GameOver" unique_id=108022576]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -90.0
+offset_right = 450.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press ‘ESC’ to return to the Main Menu."
+label_settings = SubResource("LabelSettings_retprompt")
 horizontal_alignment = 1
 vertical_alignment = 1
 

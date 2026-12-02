@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
+[ext_resource type="AudioStream" uid="uid://fuwxhgsyy44r" path="res://assets/music-sfx/game_music_SunshineSamba.mp3" id="2_sgmg2"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
@@ -239,6 +240,12 @@ wait_time = 400.0
 one_shot = true
 autostart = true
 
+[node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=1501423716]
+stream = ExtResource("2_sgmg2")
+volume_db = -4.0
+autoplay = true
+bus = &"Music"
+
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
@@ -303,6 +310,10 @@ type = 3
 
 [node name="CuttingBoard4" parent="StartingItems" unique_id=122619171 instance=ExtResource("8_l5ukw")]
 position = Vector2(368, 560)
+type = 1
+
+[node name="CuttingBoard5" parent="StartingItems" unique_id=596314365 instance=ExtResource("8_l5ukw")]
+position = Vector2(464, 656)
 type = 1
 
 [node name="BowlPlate1" parent="StartingItems" unique_id=1539697765 instance=ExtResource("7_f52ns")]

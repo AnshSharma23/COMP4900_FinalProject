@@ -82,7 +82,6 @@ scale = Vector2(0.0636842, 0.0636842)
 texture = ExtResource("5_x3wgy")
 
 [node name="indicator" type="Sprite2D" parent="StateIndicators/knife" unique_id=974553595]
-modulate = Color(0.92156863, 0.63529414, 0, 1)
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(-11.103353, -11.103307)

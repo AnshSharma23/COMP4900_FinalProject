@@ -39,9 +39,10 @@ script = ExtResource("1_ce3w2")
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1246807215]
 stream = ExtResource("2_48xlc")
-volume_db = -12.0
+volume_db = -16.0
 pitch_scale = 0.95
 autoplay = true
+bus = &"Music"
 
 [node name="BackgroundSprite" type="Sprite2D" parent="." unique_id=354587351]
 z_index = -1

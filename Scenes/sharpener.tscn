@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnon5cr7fl4f6" path="res://Scripts/sharpener.gd" id="1_gxys5"]
 [ext_resource type="Texture2D" uid="uid://wlkhmigq6vm2" path="res://assets/knife_block.png" id="2_gxys5"]
+[ext_resource type="AudioStream" uid="uid://dyi3ced2mgu1c" path="res://assets/music-sfx/sharpening_knife_sfx.mp3" id="3_fmph0"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="3_xc3m1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
@@ -19,6 +20,12 @@ texture = ExtResource("2_gxys5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 shape = SubResource("RectangleShape2D_43he1")
+
+[node name="SharpenSFX" type="AudioStreamPlayer" parent="." unique_id=1400754607]
+stream = ExtResource("3_fmph0")
+volume_db = 14.0
+max_polyphony = 4
+bus = &"SFX"
 
 [node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("3_xc3m1")]
 

@@ -50,6 +50,7 @@ func _ready() -> void:
 	
 	# preset visibility so I can still see stuff in the inspector
 	$GameOver/Label.visible = false
+	$GameOver/ReturnPrompt.visible = false
 	thermometerDisplay.visible = false
 	
 	#Set temperature strings
@@ -169,12 +170,14 @@ func _on_orders_updated(has_active_orders: bool) -> void:
 func _on_money_updated(new_amount: int) -> void:
 	$Stats/StatsVBox/MoneyEarned.text = "Money Earned: $" + str(new_amount)
 
-func OnGameEnd(win:bool, rationale:String):
+func OnGameEnd(win:bool, rationale:String, mistake_count:int = 0):
 	$GameOver/Label.visible = true
+	$GameOver/ReturnPrompt.visible = true
+	var mistake_text := "\nMistakes Made: " + str(mistake_count)
 	if win:
-		$GameOver/Label.text = "You Win!\n" + rationale
+		$GameOver/Label.text = "You Win!\n" + rationale + mistake_text
 	else:
-		$GameOver/Label.text = "You Lose!\n" + rationale
+		$GameOver/Label.text = "You Lose!\n" + rationale + mistake_text
 		
 func _on_time_updated(time: float) -> void:
 	$Stats/StatsVBox/LevelTime.text = "Time Remaining: " + str(snapped(time, 1))
