@@ -102,6 +102,45 @@ text = "(X/Y)"
 horizontal_alignment = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="Cover" type="Node2D" parent="Cookbook" unique_id=1400550619]
+visible = false
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/Cover" unique_id=531375501]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 539.0
+offset_right = 1265.0
+offset_bottom = 565.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+text = "COOKBOOK GUIDE!"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Controls" type="RichTextLabel" parent="Cookbook/Cover" unique_id=1540807481]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1080.0
+offset_top = 675.0
+offset_right = 1256.0
+offset_bottom = 698.3334
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/bold_font_size = 9
+text = "<BACK [V] (RB)				(LB) [B]FORWARD>"
+
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=796867369]
 visible = false
 
@@ -800,6 +839,7 @@ flip_h = true
 flip_v = true
 
 [node name="TemperatureSafety" type="Node2D" parent="Cookbook" unique_id=129894421]
+visible = false
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1975714671]
 anchors_preset = 3

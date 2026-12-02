@@ -16,6 +16,7 @@ var current_page = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# Can make a loop to automatically add the cookbook nodes to cookbook_pages later (HARDCODED)
+	cookbook_pages.append($Cookbook/Cover)
 	cookbook_pages.append($Cookbook/Controls)
 	cookbook_pages.append($Cookbook/HowToPlay)
 	cookbook_pages.append($Cookbook/Conaminants)
@@ -70,3 +71,7 @@ func _process(delta: float) -> void:
 	
 	$Cookbook/PageNum.text = "("+str(current_page+1)+"/"+str(cookbook_pages.size())+")"
 	pass # Replace with function body.
+
+func toggle_TopPrompt(state:bool):
+	$Cookbook/Title.visible = state
+	$Cookbook/PageNum.visible = state
