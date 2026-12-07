@@ -143,7 +143,7 @@ theme_override_font_sizes/normal_font_size = 9
 theme_override_font_sizes/bold_font_size = 9
 text = "<BACK [V] (LB)				(RB) [B]FORWARD>"
 
-[node name="Title2" type="RichTextLabel" parent="Cookbook/Cover" unique_id=208459014]
+[node name="Summary" type="RichTextLabel" parent="Cookbook/Cover" unique_id=208459014]
 texture_filter = 1
 anchors_preset = 3
 anchor_left = 1.0

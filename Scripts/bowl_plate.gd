@@ -33,14 +33,15 @@ func _process(delta: float) -> void:
 	else:
 		$ObjectSprite/BurntBits.visible = false
 		
-	if meal_type == Meal.RUINED && !already_ruined:
+	if meal_type == Meal.RUINED:
 		meal_name = "Ruined Meal"
-		clear_food()
-		state_clean()
 		$ObjectSprite/MealRuined/component_ruined.visible = true
-		$ObjectSprite/MealRuined/component_item.texture = last_added_food_item.get_sprite()
-		$ObjectSprite/MealRuined/component_item.visible = true
-		already_ruined = true
+		if already_ruined == false:
+			clear_food()
+			state_clean()
+			$ObjectSprite/MealRuined/component_item.texture = last_added_food_item.get_sprite()
+			$ObjectSprite/MealRuined/component_item.visible = true
+			already_ruined = true
 		
 	elif meal_type == Meal.CaesarSalad:
 		meal_name = "Caesar Salad"
