@@ -112,17 +112,18 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1064.0
-offset_top = 539.0
+offset_top = 507.0
 offset_right = 1265.0
-offset_bottom = 565.0
+offset_bottom = 562.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
-text = "COOKBOOK GUIDE!"
+text = "
+P.E.R.C
+COOKBOOK GUIDE!"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Controls" type="RichTextLabel" parent="Cookbook/Cover" unique_id=1540807481]
 texture_filter = 1
@@ -141,6 +142,28 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 9
 theme_override_font_sizes/bold_font_size = 9
 text = "<BACK [V] (LB)				(RB) [B]FORWARD>"
+
+[node name="Title2" type="RichTextLabel" parent="Cookbook/Cover" unique_id=208459014]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 572.0
+offset_right = 1265.0
+offset_bottom = 674.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 11
+text = "How to aide for:
+PREPARING Meal Orders,
+CLEAN the kitchen,
+Earn MONEY,
+& Maintain Good RATINGS"
+horizontal_alignment = 1
 
 [node name="Controls" type="Node2D" parent="Cookbook" unique_id=796867369]
 visible = false
@@ -1967,6 +1990,18 @@ position = Vector2(1.3908961, -3.0676684)
 scale = Vector2(0.6780492, 0.67804736)
 texture = ExtResource("25_6sksx")
 
+[node name="component_item" type="TextureRect" parent="Cookbook/Mistakes/RuinedMeal" unique_id=1901342393]
+modulate = Color(0.99979776, 0.24948838, 0.21236655, 1)
+light_mask = 513
+offset_left = -34.8676
+offset_top = -44.03937
+offset_right = 107.33754
+offset_bottom = 99.08859
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("15_yrvoi")
+expand_mode = 1
+flip_h = true
+
 [node name="Ensure" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1596297494]
 texture_filter = 1
 anchors_preset = 3
@@ -1974,18 +2009,17 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -19.0
-offset_top = 68.0
-offset_right = 183.0
-offset_bottom = 105.0
+offset_left = -18.0
+offset_top = 59.0
+offset_right = 188.0
+offset_bottom = 96.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
-text = " Once An Item Is Added To A Plate, It Cannot be taken out
+text = "Once An Item Is Added To A Plate, It Cannot be taken out
 "
-horizontal_alignment = 1
 
 [node name="Removal" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1917070398]
 texture_filter = 1
@@ -1997,13 +2031,13 @@ anchor_bottom = 1.0
 offset_left = -17.0
 offset_top = -10.0
 offset_right = 187.0
-offset_bottom = 65.0
+offset_bottom = 72.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 9
-text = "If an incorrect item is added to a meal in progress, it will ruin the whole meal.
+text = "If an incorrect item (HIGHLIGHTED IN RED) is added to a meal in progress, it will ruin the whole meal in the garbage.
 You MUST throw it out at a garbage can and start the meal over"
 scroll_active = false
 
@@ -2015,21 +2049,20 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -11.0
-offset_top = 124.0
+offset_top = 131.0
 offset_right = 175.0
-offset_bottom = 168.0
+offset_bottom = 170.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
 theme_override_font_sizes/normal_font_size = 12
 text = "If an order has expired, then a 0.5 rating is left"
-horizontal_alignment = 1
 
 [node name="Stars" type="Control" parent="Cookbook/Mistakes" unique_id=937135408]
 layout_mode = 3
 anchors_preset = 0
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.25, 0.25)
 
 [node name="RatingFail" type="TextureProgressBar" parent="Cookbook/Mistakes/Stars" unique_id=1892522663]
 modulate = Color(0.679, 0.2, 0.249, 1)
@@ -2037,10 +2070,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 2.582
 anchor_right = 2.582
-offset_left = 119.99983
-offset_top = 524.99994
-offset_right = 719.9998
-offset_bottom = 620.99994
+offset_left = 47.999832
+offset_top = 427.99994
+offset_right = 647.9998
+offset_bottom = 523.99994
 value = 8.0
 texture_under = ExtResource("2_3mwht")
 texture_progress = ExtResource("3_e0uxa")

@@ -9,6 +9,9 @@ var burnt_item = false
 var undercooked_chicken = false
 var undercooked_pork = false
 
+var last_added_food_item:Food = null
+var already_ruined = false
+var last_item_default_texture
 
 var safe_meal = false
 
@@ -17,6 +20,7 @@ var ownedBy = null
 var meal_name = ""
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	last_item_default_texture = $ObjectSprite/MealRuined/component_item.texture
 	meal_type = Meal.NONE;
 	super._ready()
 
@@ -29,10 +33,15 @@ func _process(delta: float) -> void:
 	else:
 		$ObjectSprite/BurntBits.visible = false
 		
-	if meal_type == Meal.RUINED:
+	if meal_type == Meal.RUINED && !already_ruined:
 		meal_name = "Ruined Meal"
 		clear_food()
+		state_clean()
 		$ObjectSprite/MealRuined/component_ruined.visible = true
+		$ObjectSprite/MealRuined/component_item.texture = last_added_food_item.get_sprite()
+		$ObjectSprite/MealRuined/component_item.visible = true
+		already_ruined = true
+		
 	elif meal_type == Meal.CaesarSalad:
 		meal_name = "Caesar Salad"
 	elif meal_type == Meal.BanhMi:
@@ -70,6 +79,9 @@ func clear_food():
 	$ObjectSprite/BanhMi/component_carrot.visible = false
 	
 	$ObjectSprite/MealRuined/component_ruined.visible = false
+	$ObjectSprite/MealRuined/component_item.visible = false
+	$ObjectSprite/MealRuined/component_item.texture = last_item_default_texture
+	already_ruined = false
 	
 	$ObjectSprite/CaesarSalad/component_full.visible = false
 	$ObjectSprite/Pasta/component_full.visible = false
@@ -321,6 +333,13 @@ func check_Pasta() -> bool:
 		
 	else:
 		return false;
+
+#Overrides the parent method
+func add_item(i: usable_object):
+	if i is Food:
+		var f = i as Food
+		last_added_food_item = f
+	return super.add_item(i)
 
 # helper to make the trash work
 func clear_plate() -> void:

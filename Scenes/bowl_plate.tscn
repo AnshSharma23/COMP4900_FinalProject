@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://l5egw5nwc4en" path="res://assets/tomato_pasta_plated.png" id="6_lhldh"]
 [ext_resource type="Texture2D" uid="uid://dmbdf0gwcvoo" path="res://assets/MealProgress/half.png" id="6_tbs6q"]
 [ext_resource type="Texture2D" uid="uid://w546nft4fl4o" path="res://assets/caesar_salad_plated.png" id="7_hxfly"]
+[ext_resource type="Texture2D" uid="uid://c1wjdoljijxun" path="res://assets/Apple.png" id="10_mpf1t"]
 
 [node name="BowlPlate" unique_id=1815198845 instance=ExtResource("1_ry5ex")]
 script = ExtResource("2_hkgb7")
@@ -192,19 +193,33 @@ texture = ExtResource("3_hkgb7")
 expand_mode = 1
 flip_h = true
 
+[node name="component_item" type="TextureRect" parent="ObjectSprite/MealRuined" index="1" unique_id=533258865]
+visible = false
+modulate = Color(0.99979776, 0.24948838, 0.21236655, 1)
+light_mask = 513
+offset_left = -34.8676
+offset_top = -44.03937
+offset_right = 107.33754
+offset_bottom = 99.08859
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("10_mpf1t")
+expand_mode = 1
+flip_h = true
+
 [node name="BurntBits" type="Sprite2D" parent="ObjectSprite" index="4" unique_id=242083884]
-modulate = Color(0.2508722, 0.1371662, 0.05813404, 1)
+visible = false
+modulate = Color(0.19749498, 0, 0.015801946, 1)
 texture_filter = 1
-position = Vector2(-8.536339, 21.855703)
+position = Vector2(4.311117, 20.776266)
 rotation = -0.33161256
-scale = Vector2(3.4456632, 2.390437)
+scale = Vector2(4.2268467, 2.1928062)
 texture = ExtResource("4_cf2r3")
 flip_h = true
 flip_v = true
 
 [node name="ExtraBurntBits" type="Sprite2D" parent="ObjectSprite/BurntBits" index="0" unique_id=1543255136]
 texture_filter = 1
-position = Vector2(8.961136, -14.491856)
+position = Vector2(-0.26794624, -20.81892)
 scale = Vector2(0.9399288, 1.3644843)
 texture = ExtResource("4_cf2r3")
 flip_h = true

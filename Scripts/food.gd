@@ -119,6 +119,9 @@ func update_sprite() -> void:
 	$ObjectSprite/CUT.visible = cut and not has_cut_art
 	$ObjectSprite/COOK.visible = visual_cooked and not has_cooked_art
 
+func get_sprite() -> Texture2D:
+	return $ObjectSprite.texture
+
 func checked_washed():
 	if clean_level >= 1:
 		washed = true;

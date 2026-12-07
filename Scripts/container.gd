@@ -58,6 +58,7 @@ func remove_item() -> usable_object:
 	return item
 
 func state_clean(clean_level_input:float = 1.0):
+	floor_debris = false
 	clean_level = clean_level_input
 
 func container_dirty(dirty_value:float = 0.0):
