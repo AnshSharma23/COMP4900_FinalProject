@@ -183,7 +183,7 @@ scale = Vector2(1, 1.0000001)
 
 [node name="component_ruined" type="TextureRect" parent="ObjectSprite/MealRuined" index="0" unique_id=326993916]
 visible = false
-modulate = Color(0, 0, 0, 1)
+modulate = Color(0.078431375, 0.078431375, 0.078431375, 0.60784316)
 offset_left = -63.923943
 offset_top = -71.56397
 offset_right = 198.60861
@@ -197,10 +197,10 @@ flip_h = true
 visible = false
 modulate = Color(0.99979776, 0.24948838, 0.21236655, 1)
 light_mask = 513
-offset_left = -34.8676
-offset_top = -44.03937
-offset_right = 107.33754
-offset_bottom = 99.08859
+offset_left = -29.056337
+offset_top = -38.534447
+offset_right = 91.271095
+offset_bottom = 82.57384
 scale = Vector2(0.53124994, 0.49999997)
 texture = ExtResource("10_mpf1t")
 expand_mode = 1

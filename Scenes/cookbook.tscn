@@ -617,6 +617,76 @@ text = "You SHOULDN'T wash meat, any bacteria must be cooked off. Dirt can be wa
 fit_content = true
 scroll_active = false
 
+[node name="TemperatureSafety" type="Node2D" parent="Cookbook" unique_id=129894421]
+visible = false
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1975714671]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1064.0
+offset_top = 476.0
+offset_right = 1265.0
+offset_bottom = 502.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/bold_font_size = 12
+text = "Cooking Safety"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SafeTemps" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=132687937]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1072.0
+offset_top = 499.0
+offset_right = 1276.0
+offset_bottom = 688.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
+theme_override_font_sizes/normal_font_size = 11
+text = "Safe To Eat Temperatures:
+Cut Chicken  = 74.0ºC
+Whole Chicken  = 74.0ºC
+Cut Pork = 71.0ºC
+Whole Pork Piece = 71.0ºC
+Fresh Pasta (Eggs) = 71.0ºC
+****FOOD BURNS ABOVE 180ºC****
+
+Creating Optimal Tomato Sauce:
+Tomato Sauce = 88ºC
+"
+
+[node name="Ensure" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1414298094]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1063.0
+offset_top = 672.0
+offset_right = 1264.0
+offset_bottom = 712.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+text = "Remember To Use The Thermometer When Cooking!"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="PlayerIndicators" type="Node2D" parent="Cookbook" unique_id=563204036]
 visible = false
 
@@ -833,6 +903,148 @@ texture = ExtResource("11_mds5x")
 flip_h = true
 flip_v = true
 
+[node name="Mistakes" type="Node2D" parent="Cookbook" unique_id=2092368727]
+visible = false
+position = Vector2(1079, 539)
+
+[node name="Title" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=807365401]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 183.0
+offset_bottom = -39.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/bold_font_size = 12
+text = "Mistakes (It Happens!)"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Names" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2134676326]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 61.0
+offset_top = -34.0
+offset_right = 230.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
+theme_override_font_sizes/normal_font_size = 12
+text = "= Ruined Meal"
+metadata/_edit_use_anchors_ = true
+
+[node name="RuinedMeal" type="Sprite2D" parent="Cookbook/Mistakes" unique_id=154667067]
+position = Vector2(44.000008, -23.000008)
+scale = Vector2(0.22430548, 0.22430548)
+texture = ExtResource("25_6sksx")
+
+[node name="RuinedMeal" type="Sprite2D" parent="Cookbook/Mistakes/RuinedMeal" unique_id=2086816496]
+modulate = Color(0.078431375, 0.078431375, 0.078431375, 0.60784316)
+position = Vector2(1.3908961, -3.0676684)
+scale = Vector2(0.6780492, 0.67804736)
+texture = ExtResource("25_6sksx")
+
+[node name="component_item" type="TextureRect" parent="Cookbook/Mistakes/RuinedMeal" unique_id=1901342393]
+modulate = Color(0.99979776, 0.24948838, 0.21236655, 1)
+light_mask = 513
+offset_left = -34.8676
+offset_top = -44.03937
+offset_right = 107.33754
+offset_bottom = 99.08859
+scale = Vector2(0.53124994, 0.49999997)
+texture = ExtResource("15_yrvoi")
+expand_mode = 1
+flip_h = true
+
+[node name="Ensure" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1596297494]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = 59.0
+offset_right = 188.0
+offset_bottom = 96.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+text = "Once An Item Is Added To A Plate, It Cannot be taken out
+"
+
+[node name="Removal" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1917070398]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -17.0
+offset_top = -10.0
+offset_right = 187.0
+offset_bottom = 72.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
+theme_override_font_sizes/normal_font_size = 9
+text = "If an incorrect item (HIGHLIGHTED IN RED) is added to a meal in progress, it will ruin the whole meal in the garbage.
+You MUST throw it out at a garbage can and start the meal over"
+scroll_active = false
+
+[node name="ExpiredOrder" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2074799246]
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = 131.0
+offset_right = 175.0
+offset_bottom = 170.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
+theme_override_font_sizes/normal_font_size = 12
+text = "If an order has expired, then a 0.5 rating is left"
+
+[node name="Stars" type="Control" parent="Cookbook/Mistakes" unique_id=937135408]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(0.25, 0.25)
+
+[node name="RatingFail" type="TextureProgressBar" parent="Cookbook/Mistakes/Stars" unique_id=1892522663]
+modulate = Color(0.679, 0.2, 0.249, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 2.582
+anchor_right = 2.582
+offset_left = 47.999832
+offset_top = 427.99994
+offset_right = 647.9998
+offset_bottom = 523.99994
+value = 8.0
+texture_under = ExtResource("2_3mwht")
+texture_progress = ExtResource("3_e0uxa")
+tint_under = Color(0, 0, 0, 1)
+
 [node name="WorldItems" type="Node2D" parent="Cookbook" unique_id=692158954]
 visible = false
 position = Vector2(1079, 539)
@@ -935,76 +1147,6 @@ scale = Vector2(0.780941, 0.780941)
 texture = ExtResource("13_tho6t")
 flip_h = true
 flip_v = true
-
-[node name="TemperatureSafety" type="Node2D" parent="Cookbook" unique_id=129894421]
-visible = false
-
-[node name="Title" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1975714671]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1064.0
-offset_top = 476.0
-offset_right = 1265.0
-offset_bottom = 502.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/bold_font_size = 12
-text = "Cooking Safety"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="SafeTemps" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=132687937]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1072.0
-offset_top = 499.0
-offset_right = 1276.0
-offset_bottom = 688.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 11
-text = "Safe To Eat Temperatures:
-Cut Chicken  = 74.0ºC
-Whole Chicken  = 74.0ºC
-Cut Pork = 71.0ºC
-Whole Pork Piece = 71.0ºC
-Fresh Pasta (Eggs) = 71.0ºC
-****FOOD BURNS ABOVE 180ºC****
-
-Creating Optimal Tomato Sauce:
-Tomato Sauce = 88ºC
-"
-
-[node name="Ensure" type="RichTextLabel" parent="Cookbook/TemperatureSafety" unique_id=1414298094]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1063.0
-offset_top = 672.0
-offset_right = 1264.0
-offset_bottom = 712.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/bold_font_size = 12
-text = "Remember To Use The Thermometer When Cooking!"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="CaesarSaladAssembly" type="Node2D" parent="Cookbook" unique_id=405269943]
 visible = false
@@ -1936,148 +2078,6 @@ texture = ExtResource("31_tomsauce")
 [node name="Stove" type="Sprite2D" parent="Cookbook/PastaAssembly/Carrot" unique_id=1472667823]
 position = Vector2(111, -22)
 texture = ExtResource("5_gl368")
-
-[node name="Mistakes" type="Node2D" parent="Cookbook" unique_id=2092368727]
-visible = false
-position = Vector2(1079, 539)
-
-[node name="Title" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=807365401]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = -65.0
-offset_right = 183.0
-offset_bottom = -39.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/bold_font_size = 12
-text = "Mistakes (It Happens!)"
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="Names" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2134676326]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 61.0
-offset_top = -34.0
-offset_right = 230.0
-offset_bottom = -12.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 12
-text = "= Ruined Meal"
-metadata/_edit_use_anchors_ = true
-
-[node name="RuinedMeal" type="Sprite2D" parent="Cookbook/Mistakes" unique_id=154667067]
-position = Vector2(44.000008, -23.000008)
-scale = Vector2(0.22430548, 0.22430548)
-texture = ExtResource("25_6sksx")
-
-[node name="RuinedMeal" type="Sprite2D" parent="Cookbook/Mistakes/RuinedMeal" unique_id=2086816496]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1.3908961, -3.0676684)
-scale = Vector2(0.6780492, 0.67804736)
-texture = ExtResource("25_6sksx")
-
-[node name="component_item" type="TextureRect" parent="Cookbook/Mistakes/RuinedMeal" unique_id=1901342393]
-modulate = Color(0.99979776, 0.24948838, 0.21236655, 1)
-light_mask = 513
-offset_left = -34.8676
-offset_top = -44.03937
-offset_right = 107.33754
-offset_bottom = 99.08859
-scale = Vector2(0.53124994, 0.49999997)
-texture = ExtResource("15_yrvoi")
-expand_mode = 1
-flip_h = true
-
-[node name="Ensure" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1596297494]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = 59.0
-offset_right = 188.0
-offset_bottom = 96.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 12
-theme_override_font_sizes/bold_font_size = 12
-text = "Once An Item Is Added To A Plate, It Cannot be taken out
-"
-
-[node name="Removal" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=1917070398]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -17.0
-offset_top = -10.0
-offset_right = 187.0
-offset_bottom = 72.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 9
-text = "If an incorrect item (HIGHLIGHTED IN RED) is added to a meal in progress, it will ruin the whole meal in the garbage.
-You MUST throw it out at a garbage can and start the meal over"
-scroll_active = false
-
-[node name="ExpiredOrder" type="RichTextLabel" parent="Cookbook/Mistakes" unique_id=2074799246]
-texture_filter = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -11.0
-offset_top = 131.0
-offset_right = 175.0
-offset_bottom = 170.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = SubResource("FontVariation_ccqgd")
-theme_override_font_sizes/normal_font_size = 12
-text = "If an order has expired, then a 0.5 rating is left"
-
-[node name="Stars" type="Control" parent="Cookbook/Mistakes" unique_id=937135408]
-layout_mode = 3
-anchors_preset = 0
-scale = Vector2(0.25, 0.25)
-
-[node name="RatingFail" type="TextureProgressBar" parent="Cookbook/Mistakes/Stars" unique_id=1892522663]
-modulate = Color(0.679, 0.2, 0.249, 1)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 2.582
-anchor_right = 2.582
-offset_left = 47.999832
-offset_top = 427.99994
-offset_right = 647.9998
-offset_bottom = 523.99994
-value = 8.0
-texture_under = ExtResource("2_3mwht")
-texture_progress = ExtResource("3_e0uxa")
-tint_under = Color(0, 0, 0, 1)
 
 [node name="CuttingBoards" type="Node2D" parent="Cookbook" unique_id=1324487223]
 visible = false
