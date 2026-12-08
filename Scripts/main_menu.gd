@@ -16,10 +16,12 @@ var bg_original_x := 0.0
 
 var elapsed_time := 0.0
 
+
 # Setup for dynamic menu elements
 func _ready() -> void:
 	title.pivot_offset = title.size / 2.0
 	bg_original_x = bg_sprite.position.x
+
 
 # Dynamic menu effect stuff
 func _process(delta: float) -> void:
@@ -38,13 +40,21 @@ func _process(delta: float) -> void:
 	var bg_lerp := 0.5 * (sin(elapsed_time * BG_MOVE_SPEED) + 1.0)
 	bg_sprite.position.x = lerpf(bg_original_x + BG_OFFSET, bg_original_x - BG_OFFSET, bg_lerp)
 
-# 1p button signal func
+
+# tutorial button signal
+func _on_start_game_tutorial() -> void:
+	print("Tutorial button pressed, no tutorial yet though :(")
+
+
+# 1p button signal
 func _on_start_game_1p() -> void:
 	_launch_main_game(1)
 
-# 2p button signal func
+
+# 2p button signal
 func _on_start_game_2p() -> void:
 	_launch_main_game(2)
+
 
 # Initializes the main game scene with a given number of players
 func _launch_main_game(players: int) -> void:

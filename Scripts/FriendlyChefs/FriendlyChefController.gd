@@ -1,5 +1,7 @@
 class_name FriendlyChef extends Chef
 
+signal ingredient_assigned(ing: Food.Item)
+
 enum ChefTask {Idle, Ingredient, Cleaning}
 enum TaskStep {Fetch, Chop, Wash, Cook, Plate, Trash, Clean, Wait, Idle}
 
@@ -17,7 +19,6 @@ var taskList = []
 var targetStation
 var claimedObject = null
 var atTarget = false
-var targetAngle = rotation
 
 var temp = 0
 
@@ -36,7 +37,7 @@ func _ready():
 	super._ready()
 	
 ## TEMP
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Friendly_Cheese"):
 		print("cheese time")
 		AssignIngredient(Food.Item.Cheese)
@@ -61,16 +62,25 @@ func IdleRole():
 	task = ChefTask.Idle
 	SetRole(ChefTask.Idle)
 	
+func is_assigned_ingredient(ing: Food.Item) -> bool:
+	if reset:
+		return newTask == ChefTask.Ingredient and newIngredient == ing
+	return task == ChefTask.Ingredient and ingredient == ing
+
 func AssignIngredient(ing: Food.Item):
+	if is_assigned_ingredient(ing): 	# don't rebuild task list for the same ingredient
+		return
 	if task != ChefTask.Idle:
 		reset = true
 		newTask = ChefTask.Ingredient
 		newIngredient = ing
 		abandon = true
+		ingredient_assigned.emit(ing)
 		return
 	task = ChefTask.Ingredient
 	ingredient = ing
 	BuildTaskList()
+	ingredient_assigned.emit(ing)
 	
 func BuildTaskList():
 	print("building task list")
@@ -281,11 +291,10 @@ func _physics_process(delta: float):
 	else:
 		velocity = desired_velocity
 		move_and_slide()
-		
+
+	# rotation refactor to work with the new sprite
 	var move_dir = velocity if velocity.length_squared() > 1.0 else dir
-	if move_dir.length_squared() > 0.0001:
-		var angle := Vector2(0, -1).angle_to(move_dir)
-		rotation = lerp_angle(rotation, angle, 1.0 - exp(-10.0 * delta))
+	_update_facing(move_dir, delta, 10.0)
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	if !moving:
@@ -462,14 +471,16 @@ func CheckContinue():
 		abandon = false
 		task = ChefTask.Idle
 		if newTask == ChefTask.Ingredient:
-			AssignIngredient(newIngredient)
+			task = ChefTask.Ingredient
+			ingredient = newIngredient
+			BuildTaskList()
 		else:
 			SetRole(newTask)
 		return false
 	if task != ChefTask.Ingredient:
 		SetRole(task)
 	else:
-		AssignIngredient(ingredient)
+		BuildTaskList()
 	return false
 		
 func ItemStolen(food: Food):

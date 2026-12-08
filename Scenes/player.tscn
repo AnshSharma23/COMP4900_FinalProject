@@ -1,11 +1,51 @@
 [gd_scene format=3 uid="uid://c20ssckmsmb51"]
 
 [ext_resource type="Script" uid="uid://brsko0owdue0n" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/player_chef_up.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://3fv88isrknep" path="res://assets/player_chef_up_right.png" id="3_3smsa"]
 [ext_resource type="Texture2D" uid="uid://p54rgd1t8ylj" path="res://assets/contaminated/salmonella.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://botdb513dxcca" path="res://assets/player_chef_right.png" id="4_ukyrk"]
 [ext_resource type="Texture2D" uid="uid://p7s53mo7ciri" path="res://assets/contaminated/e_coli.png" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://b2eluwftqlhae" path="res://assets/player_chef_down_right.png" id="5_7dp3o"]
 [ext_resource type="Texture2D" uid="uid://k4ox7hhfaw4" path="res://assets/Knife.png" id="5_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://c2hsv4yfktskm" path="res://assets/Indicator.png" id="6_3smsa"]
+[ext_resource type="Texture2D" uid="uid://bt42d0r854dgk" path="res://assets/player_chef_down.png" id="6_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://mm3bdq16pgnh" path="res://assets/player_chef_down_left.png" id="7_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://60wwjmxu00nu" path="res://assets/player_chef_left.png" id="8_qqcod"]
+[ext_resource type="Texture2D" uid="uid://b847qvlb2qaak" path="res://assets/player_chef_up_left.png" id="9_igrcy"]
+[ext_resource type="FontFile" uid="uid://cvfd7iik0judd" path="res://assets/fonts/BoldPixels.ttf" id="14_7dp3o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w3kou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cvnsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3smsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ukyrk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h4iuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fd4e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_igrcy")
+}],
+"loop": 1,
+"name": &"sprite_orientation",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g6spl"]
 radius = 12.0
@@ -23,14 +63,35 @@ bg_color = Color(0.29660922, 0.9231059, 0.41702217, 1)
 [sub_resource type="ViewportTexture" id="ViewportTexture_ga8is"]
 viewport_path = NodePath("SubViewport")
 
+[sub_resource type="LabelSettings" id="LabelSettings_w3kou"]
+font = ExtResource("14_7dp3o")
+font_size = 12
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1902941362 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1833549700]
-position = Vector2(0, -4)
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("2_cvnsp")
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1044094780]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_w3kou")
+animation = &"sprite_orientation"
+frame = 4
+frame_progress = 0.76260024
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
+light_mask = 3
+visibility_layer = 3
+shape = SubResource("CircleShape2D_g6spl")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=515002757]
+collision_mask = 2
+
+[node name="InteractionHitbox" type="CollisionShape2D" parent="InteractionArea" unique_id=512814467]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_w3kou")
 
 [node name="StateIndicators" type="Node2D" parent="." unique_id=484673810]
 show_behind_parent = true
@@ -108,12 +169,6 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 text = "[E]|(A)"
 
-[node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=50218916]
-visible = false
-light_mask = 3
-visibility_layer = 3
-shape = SubResource("CircleShape2D_g6spl")
-
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1175360377]
 radius = 20.0
 
@@ -121,15 +176,6 @@ radius = 20.0
 visible = false
 radius = 17.54
 affect_navigation_mesh = true
-
-[node name="InteractionArea" type="Area2D" parent="." unique_id=515002757]
-visible = false
-collision_mask = 2
-
-[node name="InteractionHitbox" type="CollisionShape2D" parent="InteractionArea" unique_id=512814467]
-visible = false
-position = Vector2(0, -12)
-shape = SubResource("CapsuleShape2D_w3kou")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=229687757]
 size = Vector2i(30, 5)
@@ -143,10 +189,26 @@ max_value = 1.0
 show_percentage = false
 
 [node name="ProgressBarSprite" type="Sprite2D" parent="." unique_id=640990021]
-visible = false
-z_index = 3
-position = Vector2(0, -14)
+z_index = 4
+position = Vector2(0, -22)
 texture = SubResource("ViewportTexture_ga8is")
+
+[node name="ActionLabel" type="Label" parent="ProgressBarSprite" unique_id=1469074945]
+z_index = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -83.625
+offset_top = -20.0
+offset_right = 53.625
+offset_bottom = -2.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Action-ing..."
+label_settings = SubResource("LabelSettings_w3kou")
+horizontal_alignment = 1
 
 [node name="ProgressTimer" type="Timer" parent="." unique_id=1764398860]
 one_shot = true

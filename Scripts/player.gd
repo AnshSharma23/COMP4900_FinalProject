@@ -1,22 +1,28 @@
 class_name Chef_Player extends Chef
 
-const SPEED := 225.0
-const ROTATION_SPEED := 22.5
-# tune this however you see fit, I just don't wanna wait as long while testing
-const FASTEST_CUT_TIME := 1.4
+# tune these however you see fit
+const SPEED := 220.0
+const ROTATION_SPEED := 30.0
+const FASTEST_CUT_TIME := 1.6
 const MIN_SHARPNESS := 0.4
+const SHARPEN_TIME := 1.6
+const HEAL_TIME := 2.4
+const WASH_ITEM_TIME := 0.7
+const WASH_HANDS_TIME := 0.6
+const AI_CHEF_FEEDBACK_TIME := 1.8
 
 var UI
 
-var sharpness = 1.0
-var busy = false
+var sharpness := 1.0
+var busy := false
 
-var hands_salmonella = false
-var hands_e_coli = false
-var hands_floor_debris = false
-var hands_blood = false
+var hands_salmonella := false
+var hands_e_coli := false
+var hands_floor_debris := false
+var hands_blood := false
+var bleeding := false
 
-var bleeding = false
+var feedback_tween: Tween	# Animation object, used to fade out the AI Chef assignment feedback
 
 @onready var agent = $NavigationAgent2D
 @onready var interaction_area: Area2D = $InteractionArea
@@ -31,47 +37,58 @@ var bleeding = false
 
 @onready var text_interact = $StateIndicators/Interact
 @onready var text_pickdrop = $StateIndicators/Pickup_Dropoff
+@onready var action_label: Label = $ProgressBarSprite/ActionLabel
 
 @export var playerNum: int = 1
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	text_pickdrop.visible = false
 	text_interact.visible = false
+	$ProgressBarSprite.visible = false
+	$ProgressBarSprite.self_modulate.a = 0.0
+	action_label.visible = false
 	
-	# coloring for the players so people don't get mixed up
+	# enforce coloring / interaction distinctions based on player number
 	if playerNum == 1:
-		$Sprite.self_modulate = Color(0.74, 0.82, 1, 1)
+		$AnimatedSprite.self_modulate = Color(0.74, 0.82, 1, 1)
 		$StateIndicators/Interact.text = "[Q]"
 		$StateIndicators/Pickup_Dropoff.text = "[E]"
 	elif playerNum == 2:
-		$Sprite.self_modulate = Color(1, 0.78, 0.78, 1)
+		$AnimatedSprite.self_modulate = Color(1, 0.78, 0.78, 1)
 		$StateIndicators/Interact.text = "[U]|(X)"
 		$StateIndicators/Pickup_Dropoff.text = "[O]|(A)"
 	super._ready()
+	interaction_area.rotation = facing_angle
+	call_deferred("_connect_friendly_chefs")
+
 
 # Player interaction loop, all mechanics handled here!
 func _process(delta):
+
 	if bleeding:
 		hands_blood = true
 	state_represent()
 	
-	# progress bar updates (if cutting something), prevent movement
+	### Progress Bar Updates ###
 	if busy:
-		$ProgressBarSprite.global_rotation_degrees = 0
-		$ProgressBarSprite.global_position = self.global_position + Vector2(0,-14.0)
-		if not $ProgressBarSprite.visible:
-			$ProgressBarSprite.visible = true
-		$SubViewport/ProgressBar.set_value_no_signal( 1-($ProgressTimer.time_left/$ProgressTimer.wait_time))
+		var progress = 1.0 - ($ProgressTimer.time_left / $ProgressTimer.wait_time)
+		$SubViewport/ProgressBar.set_value_no_signal(progress)
 		if $ProgressTimer.is_stopped():
 			busy = false
-			$ProgressBarSprite.visible = false
+			$ProgressBarSprite.self_modulate.a = 0.0
+			if feedback_tween == null or not feedback_tween.is_valid():
+				action_label.visible = false
+				$ProgressBarSprite.visible = false
 		return
 
+	### Handle Movement, Setup Needed Info for Player Actions ###
 	movement_controller(delta);
 	var target := _get_interactable()
 	var held_node: Node2D = held_item_slot.get_child(0) if held_item_slot.get_child_count() > 0 else null
 	
+	### Displaying Pickup/Drop & Interaction Tip ###
 	if target != null:
 		var pd_moveableobject = (target is usable_object and target.movable_item)
 		var pd_foodspawner = (target is FoodSpawner and held_node == null)
@@ -100,7 +117,7 @@ func _process(delta):
 		text_pickdrop.visible = false
 		text_interact.visible = false
 		
-	# picking up items
+	### Picking Up Items ###
 	if Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node == null:
 		if target is FoodSpawner:
 			_hold_item(target.spawn_food())
@@ -125,7 +142,7 @@ func _process(delta):
 				var item := target.remove_item() as usable_object
 				if item != null: _hold_item(item)
 	
-	# dropping items
+	### Dropping Items ###
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_pickup_drop") and held_node != null:
 		if target is CuttingBoard and held_node is Food and held_node.cuttable:
 			_place_item_on_station(held_node, target)
@@ -154,7 +171,7 @@ func _process(delta):
 		else:
 			_drop_held_item(held_node)
 	
-	# object interaction
+	### Object Interaction ###
 	elif Input.is_action_just_pressed("p" + str(playerNum) + "_interact"):
 		if _can_spray_object(held_node, target):
 			target.container_disinfect()
@@ -165,10 +182,12 @@ func _process(delta):
 				):
 				target.held_item[0].container_disinfect()
 			(held_node as SprayBottle)._play_spray_sfx()
-		elif target is FirstAid and held_node == null:
+		elif target is FirstAid and held_node == null and bleeding:
 			target.heal(self)
+			_start_action(HEAL_TIME, "Bandaging...")
 		elif target is Sharpener and held_node == null:
 			target.sharpen_knife(self)
+			_start_action(SHARPEN_TIME, "Sharpening...")
 		elif target is CuttingBoard:
 			if target.held_item.size() > 0:
 				_cut_food(target)
@@ -176,14 +195,17 @@ func _process(delta):
 			if target.held_item.size() <= 0:
 				target.wash_hands(self)	# !!!!!!!!!! REMOVE FOR DIFFERENT SINKS (move into a check for correct sink)
 				wash_player_hands_clean()
+				_start_action(WASH_HANDS_TIME, "Washing Hands...")
 			elif target.held_item[0] is Food:
 				target.wash_food()
 				target.container_wash()
 				target.wash_hands(self)
+				_start_action(WASH_ITEM_TIME, "Washing Food...")
 			elif target.held_item[0] is BowlPlate:
 				target.wash_dish()
 				target.container_wash()
 				target.wash_hands(self)
+				_start_action(WASH_ITEM_TIME, "Washing Dish...")
 		elif target is Stove:
 			if target.held_item.size() > 0:
 				_check_temperature(target.held_item[0])
@@ -202,11 +224,11 @@ func movement_controller(delta):
 		"p" + str(playerNum) + "_move_up",
 		"p" + str(playerNum) + "_move_down")
 
-	# smooth rotation handling (via linear interpolation)
+	# call the helper in chef.gd for updating the faced direction
 	if direction.length() > 0.0:
-		var target_angle := Vector2(0, -1).angle_to(direction)
-		rotation = lerp_angle(rotation, target_angle, 1.0 - exp(-ROTATION_SPEED * delta))
-	
+		_update_facing(direction, delta, ROTATION_SPEED)
+		interaction_area.rotation = facing_angle
+
 	# These are built-in to CharacterBody2D 
 	velocity = direction * SPEED	# update built-in velocity attribute so the next func works
 	agent.velocity = velocity 		# for friendly chef avoidance
@@ -268,16 +290,16 @@ func _check_temperature(item: Node2D) -> void:
 
 func _cut_food(target: CuttingBoard):
 	if target.cut_food():
-		busy = true
+		_start_action(FASTEST_CUT_TIME / sharpness, "Cutting...")
 		print("Time to Cut: " + str(FASTEST_CUT_TIME / sharpness))
-		$ProgressTimer.start(FASTEST_CUT_TIME / sharpness)
-		if sharpness > MIN_SHARPNESS:
-			sharpness -= 0.1
-			
+
+		sharpness -= 0.075
+		if sharpness < MIN_SHARPNESS:
+			sharpness = MIN_SHARPNESS
+
 		if self.sharpness <= MIN_SHARPNESS:
 			var nGenerator = RandomNumberGenerator.new()
-			var randint = (nGenerator.randi() % 4) # making the chance lower cuz it seems to proc immediately every time
-			# print(randint)
+			var randint = (nGenerator.randi() % 3)
 			if randint == 0:
 				bleeding = true
 				hands_blood = true
@@ -358,7 +380,7 @@ func _remove_item_from_station(station: Node):
 	hand_contaminate(item)
 	return super._remove_item_from_station(station)
 
-# GOD DAMN THIS IS CRAZY
+# Exhaustively checks everything to see if it can be disinfected
 func _can_spray_object(held_node: Node2D, target: Node2D) -> bool:
 	if (held_node is SprayBottle and (
 			(target is CuttingBoard and target.held_item.size() <= 0 and target.is_contaminated()) or
@@ -374,3 +396,57 @@ func _can_spray_object(held_node: Node2D, target: Node2D) -> bool:
 			))
 		)): return true
 	return false
+
+# Helper for interacting with something that takes time to do
+func _start_action(duration: float, action_text: String) -> void:
+	if feedback_tween != null and feedback_tween.is_valid():
+		feedback_tween.kill()
+		feedback_tween = null
+	busy = true
+	$ProgressBarSprite.visible = true
+	$ProgressBarSprite.self_modulate.a = 1.0
+	action_label.text = action_text
+	action_label.modulate.a = 1.0
+	action_label.visible = true
+	$SubViewport/ProgressBar.set_value_no_signal(0.0)
+	$ProgressTimer.start(duration)
+
+# Setup for polling what ingredient a FriendlyChef is assigned to
+func _connect_friendly_chefs() -> void:
+	if not is_inside_tree():
+		return
+	for chef in get_tree().get_nodes_in_group("chefs"):
+		if chef is FriendlyChef and not chef.ingredient_assigned.is_connected(_on_friendly_chef_assigned):
+			chef.ingredient_assigned.connect(_on_friendly_chef_assigned)
+
+# Interfaces with the helper below
+func _on_friendly_chef_assigned(ing: Food.Item) -> void:
+	match ing:
+		Food.Item.Lettuce:
+			_show_action_feedback("AI Chef assigned to Lettuce.")
+		Food.Item.Cheese:
+			_show_action_feedback("AI Chef assigned to Cheese.")
+		Food.Item.Chicken:
+			_show_action_feedback("AI Chef assigned to Chicken.")
+
+# Helper for fading messages, only called by friendly chef assignments (func above)
+func _show_action_feedback(message: String) -> void:
+	if feedback_tween != null and feedback_tween.is_valid():
+		feedback_tween.kill()
+	$ProgressBarSprite.visible = true
+	$ProgressBarSprite.self_modulate.a = 1.0 if busy else 0.0
+	action_label.text = message
+	action_label.modulate.a = 1.0
+	action_label.visible = true
+
+	feedback_tween = create_tween()
+	feedback_tween.tween_interval(AI_CHEF_FEEDBACK_TIME / 2)
+	feedback_tween.tween_property(action_label, "modulate:a", 0.0, AI_CHEF_FEEDBACK_TIME / 2)
+	feedback_tween.tween_callback(_on_feedback_fade_finished)
+
+# Helper for handling the end of the Tween anim
+func _on_feedback_fade_finished() -> void:
+	feedback_tween = null
+	action_label.visible = false
+	if not busy:
+		$ProgressBarSprite.visible = false

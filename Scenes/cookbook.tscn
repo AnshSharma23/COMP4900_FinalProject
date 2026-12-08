@@ -32,7 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://cpfkfg32iqo5f" path="res://assets/pasta_dry.png" id="23_8j7ia"]
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="24_b1dl6"]
 [ext_resource type="Texture2D" uid="uid://dr1ww7g15p6jc" path="res://assets/plate.png" id="25_6sksx"]
-[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="26_qoo5v"]
+[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/player_chef_up.png" id="26_qoo5v"]
 [ext_resource type="Texture2D" uid="uid://8xppr32w8uqd" path="res://assets/banh_mi_sandwich.png" id="27_banhmi"]
 [ext_resource type="Texture2D" uid="uid://dx0isucomx8ge" path="res://assets/pork_cooked_cut.png" id="28_porkcc"]
 [ext_resource type="Texture2D" uid="uid://bg37qm8rj73a0" path="res://assets/carrot_cut.png" id="29_carrotc"]

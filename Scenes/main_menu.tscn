@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi3e83h6e8g6i"]
 
 [ext_resource type="FontFile" uid="uid://cvfd7iik0judd" path="res://assets/fonts/BoldPixels.ttf" id="1_28flt"]
-[ext_resource type="Script" uid="uid://ct2khqvyy5ub3" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="Script" uid="uid://dsgb1a4ifnby8" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
 [ext_resource type="Texture2D" uid="uid://b0qy72bon0ju6" path="res://assets/menu_bg.png" id="2_1ehe0"]
 [ext_resource type="AudioStream" uid="uid://6jivi26qy1nx" path="res://assets/music-sfx/menu_music.mp3" id="2_48xlc"]
 [ext_resource type="PackedScene" uid="uid://dl3s7k0lekvkj" path="res://Scenes/cookbook.tscn" id="5_n45e2"]
@@ -50,6 +50,39 @@ position = Vector2(640, 360)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("2_1ehe0")
 
+[node name="PlayTutorial" type="Button" parent="." unique_id=1563719878]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -306.5
+offset_top = -387.0
+offset_right = 303.5
+offset_bottom = -288.0
+grow_horizontal = 2
+grow_vertical = 0
+tooltip_text = "Teaches all the key mechanics. Highly recommended for new players."
+
+[node name="ButtonLabelTutorial" type="Label" parent="PlayTutorial" unique_id=24292824]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -347.5
+offset_top = -43.0
+offset_right = 347.5
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play Tutorial (1P)"
+label_settings = SubResource("LabelSettings_dkp6t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PlayGame1P" type="Button" parent="." unique_id=1329535284]
 layout_mode = 1
 anchors_preset = 7
@@ -57,10 +90,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -354.5
-offset_top = -275.0
-offset_right = 255.5
-offset_bottom = -176.0
+offset_left = -306.5
+offset_top = -267.0
+offset_right = 303.5
+offset_bottom = -168.0
 grow_horizontal = 2
 grow_vertical = 0
 tooltip_text = "All controls are on the keyboard, click 'Space' in-game for specifics."
@@ -78,7 +111,7 @@ offset_right = 347.5
 offset_bottom = 43.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Play Single Player"
+text = "Play Single Player (1P)"
 label_settings = SubResource("LabelSettings_dkp6t")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -90,10 +123,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -354.5
-offset_top = -155.0
-offset_right = 255.5
-offset_bottom = -56.0
+offset_left = -306.5
+offset_top = -147.0
+offset_right = 303.5
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 0
 tooltip_text = "Player 1 uses the left side of the keyboard while Player 2 uses the right (or a game controller). "
@@ -111,7 +144,7 @@ offset_right = 347.5
 offset_bottom = 43.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Play Local Co-op (2 Player)"
+text = "Play Local Co-op (2P)"
 label_settings = SubResource("LabelSettings_dkp6t")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -138,5 +171,6 @@ vertical_alignment = 1
 texture_filter = 0
 layout_mode = 1
 
+[connection signal="pressed" from="PlayTutorial" to="." method="_on_start_game_tutorial"]
 [connection signal="pressed" from="PlayGame1P" to="." method="_on_start_game_1p"]
 [connection signal="pressed" from="PlayGame2P" to="." method="_on_start_game_2p"]

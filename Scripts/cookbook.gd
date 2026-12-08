@@ -52,7 +52,7 @@ func _ready() -> void:
 	Tomato Sauce = "+tomato_sauce_t+"ºC"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("cookbook_toggle"):
 		cookbook_hide = !cookbook_hide
 	
@@ -72,7 +72,6 @@ func _process(delta: float) -> void:
 		current_page = (current_page - 1) % cookbook_pages.size()
 		if current_page < 0:
 			current_page = cookbook_pages.size() + current_page
-		print(current_page)
 		for p in cookbook_pages:
 			p.visible = false
 		cookbook_pages.get(current_page).visible = true
