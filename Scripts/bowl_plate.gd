@@ -37,8 +37,8 @@ func _process(delta: float) -> void:
 		meal_name = "Ruined Meal"
 		$ObjectSprite/MealRuined/component_ruined.visible = true
 		if already_ruined == false:
-			clear_food()
-			state_clean()
+			#clear_food()
+			#state_clean()
 			$ObjectSprite/MealRuined/component_item.texture = last_added_food_item.get_sprite()
 			$ObjectSprite/MealRuined/component_item.visible = true
 			already_ruined = true
