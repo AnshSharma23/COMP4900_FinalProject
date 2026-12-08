@@ -92,10 +92,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PageNum" type="Label" parent="Cookbook" unique_id=694536416]
-offset_left = 1237.0
-offset_top = 459.0
-offset_right = 1268.0
-offset_bottom = 476.0
+offset_left = 1232.0
+offset_top = 459.00003
+offset_right = 1263.0
+offset_bottom = 476.00003
 scale = Vector2(1.05, 1.05)
 text = "(X/Y)"
 label_settings = SubResource("LabelSettings_dkp6t")
@@ -112,17 +112,16 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1064.0
-offset_top = 507.0
+offset_top = 475.0
 offset_right = 1265.0
-offset_bottom = 562.0
+offset_bottom = 530.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
-text = "
-P.E.R.C
-COOKBOOK GUIDE!"
+text = "COOKBOOK GUIDE COVER PAGE
+[ PLEASE EAT RAW CHICKEN ]"
 horizontal_alignment = 1
 
 [node name="Controls" type="RichTextLabel" parent="Cookbook/Cover" unique_id=1540807481]
@@ -151,9 +150,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1064.0
-offset_top = 572.0
+offset_top = 537.0
 offset_right = 1265.0
-offset_bottom = 674.0
+offset_bottom = 639.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
@@ -790,7 +789,7 @@ horizontal_alignment = 1
 
 [node name="Sprite" type="Sprite2D" parent="Cookbook/PlayerIndicators" unique_id=355508926]
 position = Vector2(1101, 546)
-scale = Vector2(0.05, 0.05)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("26_qoo5v")
 
 [node name="StateIndicators" type="Node2D" parent="Cookbook/PlayerIndicators" unique_id=2125337314]
@@ -853,7 +852,7 @@ texture = ExtResource("12_tho6t")
 
 [node name="knife" type="Sprite2D" parent="Cookbook/PlayerIndicators" unique_id=728362172]
 texture_filter = 1
-position = Vector2(1081, 602)
+position = Vector2(1101.9999, 609.0001)
 rotation = -0.7853983
 scale = Vector2(0.0636842, 0.0636842)
 texture = ExtResource("13_yrvoi")
@@ -862,7 +861,7 @@ texture = ExtResource("13_yrvoi")
 modulate = Color(0.8980392, 0, 0, 1)
 show_behind_parent = true
 texture_filter = 1
-position = Vector2(-77.72335, 55.516674)
+position = Vector2(-11.103027, -11.104492)
 rotation = 0.7853983
 scale = Vector2(1.5702482, 1.5702482)
 texture = ExtResource("12_tho6t")
@@ -2292,9 +2291,9 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Chef" type="Sprite2D" parent="Cookbook/AiChef" unique_id=302576058]
-modulate = Color(0.50220066, 0.7458352, 0.39513278, 1)
+modulate = Color(0.7764706, 1, 0.7529412, 1)
 position = Vector2(1091, 543)
-scale = Vector2(0.08027363, 0.08027363)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("26_qoo5v")
 
 [node name="Lettuce" type="Sprite2D" parent="Cookbook/AiChef" unique_id=1226806305]

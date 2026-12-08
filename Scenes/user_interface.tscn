@@ -27,6 +27,12 @@ font_size = 46
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_7jfck"]
+font = ExtResource("27_fnlts")
+font_size = 52
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_62x38")
 
@@ -223,5 +229,26 @@ scroll_following = true
 wait_time = 12.0
 one_shot = true
 autostart = true
+
+[node name="TutorialMessages" type="CanvasLayer" parent="." unique_id=1093125619]
+visible = false
+
+[node name="TutorialStepLabel" type="Label" parent="TutorialMessages" unique_id=142820685]
+z_index = 16
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -130.0
+offset_right = 400.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Tutorial Messages Appear Here!"
+label_settings = SubResource("LabelSettings_7jfck")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="RecentFeedback/TextTimer" to="." method="_on_text_timer_timeout"]

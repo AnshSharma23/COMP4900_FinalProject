@@ -20,6 +20,7 @@ const mealAssemblyFeedbackTime: float = 5.0
 @onready var thermometerDisplay = $Thermometer/ThermometerControl
 @onready var thermometerText = $Thermometer/ThermometerControl/Label
 @onready var rating_stars = $Stats/StatsVBox/Stars/Rating
+@onready var tutorial_canvas = $TutorialMessages
 
 var checkingTemp: bool = false
 var checkingFood: Food = null

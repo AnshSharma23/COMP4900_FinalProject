@@ -3,10 +3,10 @@ class_name Chef_Player extends Chef
 # tune these however you see fit
 const SPEED := 220.0
 const ROTATION_SPEED := 30.0
-const FASTEST_CUT_TIME := 1.6
+const FASTEST_CUT_TIME := 1.5
 const MIN_SHARPNESS := 0.4
-const SHARPEN_TIME := 1.6
-const HEAL_TIME := 2.4
+const SHARPEN_TIME := 1.2
+const HEAL_TIME := 2.2
 const WASH_ITEM_TIME := 0.7
 const WASH_HANDS_TIME := 0.6
 const AI_CHEF_FEEDBACK_TIME := 1.8

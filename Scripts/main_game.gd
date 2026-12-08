@@ -66,19 +66,17 @@ func _ready() -> void:
 	feedback_updated.connect(ui._on_feedback_updated)
 	
 	ui.total_amount = quota
+	ui.tutorial_canvas.visible = false
 
 	# helper for tilemap setup
 	_initialize_kitchen_map()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	money_earned = $OrderManager.current_money
 	current_rating = $OrderManager.current_rating
 	all_feedback = $OrderManager.mistake_history
-	
-	#if not all_feedback.is_empty():
-		#feedback_updated.emit(all_feedback)
 	
 	rating_updated.emit(current_rating)
 	if current_rating < rating_failure and !gameOver:

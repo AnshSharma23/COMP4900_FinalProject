@@ -52,6 +52,7 @@ script = ExtResource("1_gnr8f")
 speed = 150.0
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=83707648]
+modulate = Color(0.7764706, 1, 0.7529412, 1)
 position = Vector2(-5.9604645e-08, -7)
 scale = Vector2(0.44, 0.44)
 sprite_frames = SubResource("SpriteFrames_w3kou")

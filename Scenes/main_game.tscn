@@ -249,6 +249,10 @@ stream = ExtResource("2_sgmg2")
 volume_db = -4.0
 autoplay = true
 
+[node name="TutorialMusic" type="AudioStreamPlayer" parent="." unique_id=1725420800]
+stream = ExtResource("2_sgmg2")
+volume_db = -4.0
+
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1822369855]
