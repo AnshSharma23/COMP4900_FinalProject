@@ -2,7 +2,9 @@ extends Node2D
 
 # For interfacing with the main menu
 const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
+
 @export var player_count: int = 2
+@export var is_tutorial: bool = false
 
 @onready var ui: Node2D = $UserInterface
 @onready var floor_tiles: TileMapLayer = $KitchenMap/FloorTiles
@@ -47,17 +49,23 @@ signal feedback_updated(rating_value)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+
+	# determine whether to spawn Player2 or not	
 	if player_count == 1 and has_node("Player2"):
 		var p2 := $Player2
 		remove_child(p2)
 		p2.queue_free()
 
-	# makes the game pausable
+	# makes the game pausable, not implemented yet
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
-	if $GameMusic.stream is AudioStreamMP3:
-		($GameMusic.stream as AudioStreamMP3).loop = true
+	# play the correct music based on if the tutorial was launched
+	var active_music: AudioStreamPlayer = $TutorialMusic if is_tutorial else $GameMusic
+	$GameMusic.stop()		# jic autoplay gets selected on again
+	$TutorialMusic.stop()
+	if active_music.stream is AudioStreamMP3:
+		(active_music.stream as AudioStreamMP3).loop = true
+	active_music.play()
 
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
@@ -65,36 +73,48 @@ func _ready() -> void:
 	rating_updated.connect(ui._on_rating_updated)
 	feedback_updated.connect(ui._on_feedback_updated)
 	
+	# general ui setup
 	ui.total_amount = quota
-	ui.tutorial_canvas.visible = false
+	ui.tutorial_canvas.visible = is_tutorial
+	ui.tutorial_vignette.visible = is_tutorial
 
-	# helper for tilemap setup
+	# if specified, enforce tutorial conditions
+	if is_tutorial:
+		$GameTimer.stop()
+		ui.set_time_text("No Time Limit for the Tutorial.")
+		$OrderManager.enable_tutorial_mode()
+		$FriendlyChef.commands_enabled = false
+
+	# helper for tilemap setup (navigation, station init, placing items)
 	_initialize_kitchen_map()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+
+	# order manager calls
 	money_earned = $OrderManager.current_money
 	current_rating = $OrderManager.current_rating
 	all_feedback = $OrderManager.mistake_history
-	
 	rating_updated.emit(current_rating)
-	if current_rating < rating_failure and !gameOver:
-		$GameTimer.stop()
-	
-	if !gameOver:
-		ui._on_time_updated($GameTimer.time_left)
-	if !gameOver and ($GameTimer.is_stopped() || $GameTimer.time_left<=0):
-		gameOver = true
-		var mistake_count := _get_mistake_count()
-		if current_rating < rating_failure:
-			ui.OnGameEnd(false, "Rating Too Low,\n Ensure Food Is To Eat Safe Next Time!", mistake_count)
-		elif money_earned < quota:
-			ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
-		elif money_earned >= quota:
-			ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
-		
 
+	# only handle game over conditions if we're not in the tutorial
+	if not is_tutorial:
+		if current_rating < rating_failure and !gameOver:
+			$GameTimer.stop()
+		
+		if !gameOver:
+			ui._on_time_updated($GameTimer.time_left)
+		if !gameOver and ($GameTimer.is_stopped() || $GameTimer.time_left<=0):
+			gameOver = true
+			var mistake_count := _get_mistake_count()
+			if current_rating < rating_failure:
+				ui.OnGameEnd(false, "Rating Too Low,\n Ensure Food Is To Eat Safe Next Time!", mistake_count)
+			elif money_earned < quota:
+				ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
+			elif money_earned >= quota:
+				ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
+		
 
 func _get_mistake_count() -> int:
 	var count := 0

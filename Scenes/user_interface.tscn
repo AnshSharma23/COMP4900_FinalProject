@@ -2,10 +2,17 @@
 
 [ext_resource type="Script" uid="uid://mte4k32jxtno" path="res://Scripts/user_interface.gd" id="1_62x38"]
 [ext_resource type="Texture2D" uid="uid://by7gi5vf5jnlq" path="res://assets/rating_unfilled.png" id="2_v7dfl"]
+[ext_resource type="Shader" uid="uid://ce6atacmjbh8j" path="res://Scripts/ui_vignette.gdshader" id="2_xap2s"]
 [ext_resource type="Texture2D" uid="uid://b87q020gm2kcs" path="res://assets/rating_filled.png" id="3_4d574"]
 [ext_resource type="Texture2D" uid="uid://df64450ybofpt" path="res://assets/Sheet.png" id="4_4d574"]
 [ext_resource type="PackedScene" uid="uid://dl3s7k0lekvkj" path="res://Scenes/cookbook.tscn" id="6_7jfck"]
 [ext_resource type="FontFile" uid="uid://bfu1qn5osxaio" path="res://assets/fonts/DansHandWriting.ttf" id="27_fnlts"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w3kou"]
+shader = ExtResource("2_xap2s")
+shader_parameter/vignette_color = Color(1, 1, 1, 0.35)
+shader_parameter/inner_radius = 0.45
+shader_parameter/outer_radius = 1.05
 
 [sub_resource type="LabelSettings" id="LabelSettings_dugkq"]
 font_size = 24
@@ -36,7 +43,20 @@ outline_color = Color(0, 0, 0, 1)
 [node name="UserInterface" type="Node2D" unique_id=459023877]
 script = ExtResource("1_62x38")
 
+[node name="TutorialVignette" type="CanvasLayer" parent="." unique_id=1905506002]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="TutorialVignette" unique_id=103111411]
+material = SubResource("ShaderMaterial_w3kou")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="OrderInformation" type="CanvasLayer" parent="." unique_id=1204048602]
+layer = 2
 
 [node name="Orders" type="Label" parent="OrderInformation" unique_id=314165097]
 visible = false
@@ -49,6 +69,7 @@ text = "Orders!"
 label_settings = SubResource("LabelSettings_dugkq")
 
 [node name="Stats" type="CanvasLayer" parent="." unique_id=1240775639]
+layer = 2
 
 [node name="StatsVBox" type="VBoxContainer" parent="Stats" unique_id=1290653785]
 anchors_preset = 1
@@ -70,11 +91,13 @@ texture = ExtResource("4_4d574")
 flip_v = true
 
 [node name="Stars" type="CanvasLayer" parent="Stats/StatsVBox" unique_id=1276390007]
+layer = 3
 scale = Vector2(0.4, 0.4)
 transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
 
 [node name="Rating" type="TextureProgressBar" parent="Stats/StatsVBox/Stars" unique_id=1170699740]
 modulate = Color(0.2784314, 0.42352942, 0.15294118, 1)
+z_index = 2
 anchors_preset = -1
 anchor_left = 2.582
 anchor_right = 2.582
@@ -105,6 +128,7 @@ text = "Day/Time info"
 horizontal_alignment = 2
 
 [node name="Thermometer" type="CanvasLayer" parent="." unique_id=295555836]
+layer = 2
 
 [node name="ThermometerControl" type="Control" parent="Thermometer" unique_id=995474263]
 visible = false
@@ -151,6 +175,7 @@ texture = ExtResource("4_4d574")
 flip_v = true
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=1384685772]
+layer = 4
 
 [node name="Label" type="Label" parent="GameOver" unique_id=108022575]
 visible = false
@@ -190,6 +215,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TempOrders" type="CanvasLayer" parent="." unique_id=344878084]
+layer = 2
 
 [node name="GridContainer" type="GridContainer" parent="TempOrders" unique_id=633026838]
 offset_top = 44.0
@@ -199,6 +225,7 @@ offset_bottom = 145.0
 [node name="Cookbook" parent="." unique_id=1579365131 instance=ExtResource("6_7jfck")]
 
 [node name="RecentFeedback" type="CanvasLayer" parent="." unique_id=2143239404]
+layer = 2
 visible = false
 
 [node name="Sheet" type="Sprite2D" parent="RecentFeedback" unique_id=1065639765]
@@ -231,6 +258,7 @@ one_shot = true
 autostart = true
 
 [node name="TutorialMessages" type="CanvasLayer" parent="." unique_id=1093125619]
+layer = 2
 visible = false
 
 [node name="TutorialStepLabel" type="Label" parent="TutorialMessages" unique_id=142820685]

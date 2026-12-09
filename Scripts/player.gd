@@ -419,7 +419,7 @@ func _connect_friendly_chefs() -> void:
 		if chef is FriendlyChef and not chef.ingredient_assigned.is_connected(_on_friendly_chef_assigned):
 			chef.ingredient_assigned.connect(_on_friendly_chef_assigned)
 
-# Interfaces with the helper below
+# Interfaces with the helper below, signalled by FriendlyChef
 func _on_friendly_chef_assigned(ing: Food.Item) -> void:
 	match ing:
 		Food.Item.Lettuce:
@@ -428,6 +428,8 @@ func _on_friendly_chef_assigned(ing: Food.Item) -> void:
 			_show_action_feedback("AI Chef assigned to Cheese.")
 		Food.Item.Chicken:
 			_show_action_feedback("AI Chef assigned to Chicken.")
+	$WhistleSFX.pitch_scale = randf_range(0.9, 1.25)
+	$WhistleSFX.play()
 
 # Helper for fading messages, only called by friendly chef assignments (func above)
 func _show_action_feedback(message: String) -> void:

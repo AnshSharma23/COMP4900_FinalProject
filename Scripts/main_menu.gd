@@ -43,23 +43,21 @@ func _process(delta: float) -> void:
 
 # tutorial button signal
 func _on_start_game_tutorial() -> void:
-	print("Tutorial button pressed, no tutorial yet though :(")
-
+	_launch_main_game(1, true)
 
 # 1p button signal
 func _on_start_game_1p() -> void:
 	_launch_main_game(1)
 
-
 # 2p button signal
 func _on_start_game_2p() -> void:
 	_launch_main_game(2)
 
-
 # Initializes the main game scene with a given number of players
-func _launch_main_game(players: int) -> void:
+func _launch_main_game(players: int, tutorial_flag: bool = false) -> void:
 	var game := MAIN_GAME_SCENE.instantiate()
 	game.player_count = players
+	game.is_tutorial = tutorial_flag
 
 	# make main game the current scene
 	var tree := get_tree()

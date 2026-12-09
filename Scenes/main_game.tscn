@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://fuwxhgsyy44r" path="res://assets/music-sfx/game_music_SunshineSamba.mp3" id="2_sgmg2"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
+[ext_resource type="AudioStream" uid="uid://33qvll2sfki3" path="res://assets/music-sfx/tutorial_music.mp3" id="3_nkab7"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
 [ext_resource type="Texture2D" uid="uid://bf06tmqeiqw10" path="res://assets/tilemaps/floor_tilemap.png" id="6_ns551"]
 [ext_resource type="Texture2D" uid="uid://bhs1hmfmio5q1" path="res://assets/tilemaps/wall_tilemap.png" id="7_0bxlt"]
@@ -247,11 +248,11 @@ autostart = true
 [node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=1501423716]
 stream = ExtResource("2_sgmg2")
 volume_db = -4.0
-autoplay = true
 
 [node name="TutorialMusic" type="AudioStreamPlayer" parent="." unique_id=1725420800]
-stream = ExtResource("2_sgmg2")
-volume_db = -4.0
+stream = ExtResource("3_nkab7")
+volume_db = -5.5
+pitch_scale = 1.05
 
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 

@@ -5,10 +5,13 @@ signal ingredient_assigned(ing: Food.Item)
 enum ChefTask {Idle, Ingredient, Cleaning}
 enum TaskStep {Fetch, Chop, Wash, Cook, Plate, Trash, Clean, Wait, Idle}
 
-const TIMEOUT = false
+const TIMEOUT := false
 
 @export var speed: float
+@export var commands_enabled: bool = true
+
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
+
 var manager: StationManager
 
 var moving = false
@@ -38,6 +41,8 @@ func _ready():
 	
 ## TEMP
 func _process(_delta: float) -> void:
+	if not commands_enabled:
+		return
 	if Input.is_action_just_pressed("Friendly_Cheese"):
 		print("cheese time")
 		AssignIngredient(Food.Item.Cheese)
