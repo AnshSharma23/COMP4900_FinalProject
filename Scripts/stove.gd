@@ -4,7 +4,7 @@ const SURFACE_SALMONELLA_SAFE_TEMP = 74.0 # kills salmonella on the surface
 const SURFACE_ECOLI_INSTANT_SAFE_TEMP = 71.0 # kills instanly
 const SURFACE_ECOLI_CARRYOVER_SAFE_TEMP = 65.0 # kills within 3 minutes
 
-const TEMP_INCREMENT_TIMER := 0.4
+const TEMP_INCREMENT_TIMER := 0.5
 const TEMP_INCREMENT_AMOUNT := 0.5
 const ROOM_TEMP := 20.0
 const MAX_TEMP := 200.0

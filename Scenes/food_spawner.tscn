@@ -3,9 +3,19 @@
 [ext_resource type="Script" uid="uid://bwvuassfk5m6g" path="res://Scripts/food_spawner.gd" id="1_4trwk"]
 [ext_resource type="PackedScene" uid="uid://ygr1f7suern7" path="res://Scenes/FriendlyChefs/InteractionPoints.tscn" id="2_2fqga"]
 [ext_resource type="Texture2D" uid="uid://di77alesev4gi" path="res://assets/cooler_unit.png" id="2_7g1lw"]
+[ext_resource type="FontFile" uid="uid://bfu1qn5osxaio" path="res://assets/fonts/DansHandWriting.ttf" id="4_dvmi5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_43he1"]
 size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3kou"]
+size = Vector2(44, 44)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7g1lw"]
+font = ExtResource("4_dvmi5")
+font_size = 18
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="FoodSpawner" type="StaticBody2D" unique_id=1811946630]
 collision_layer = 3
@@ -23,6 +33,32 @@ scale = Vector2(0.75, 0.75)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=877333337]
 shape = SubResource("RectangleShape2D_43he1")
 
+[node name="ShowTooltipArea" type="Area2D" parent="." unique_id=1308785009]
+
+[node name="TooltipZone" type="CollisionShape2D" parent="ShowTooltipArea" unique_id=851089661]
+shape = SubResource("RectangleShape2D_w3kou")
+
 [node name="InteractionPoints" parent="." unique_id=177124599 instance=ExtResource("2_2fqga")]
+
+[node name="FoodName" type="Label" parent="." unique_id=888639533]
+z_index = 10
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -35.0
+offset_right = 50.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Food Name Label"
+label_settings = SubResource("LabelSettings_7g1lw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="ShowTooltipArea" to="." method="_on_tooltip_zone_entered"]
+[connection signal="body_exited" from="ShowTooltipArea" to="." method="_on_tooltip_zone_exited"]
 
 [editable path="InteractionPoints"]

@@ -22,7 +22,7 @@ func _ready() -> void:
 	check_contaminated()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	check_contaminated()
 
 func check_contaminated():
@@ -43,8 +43,8 @@ func unghost():
 
 # Used for placing item on another item while still being visible
 func visual_colission_emplace():
-	scale = Vector2(0.5,0.5)
-	position = Vector2(0,0.5)
+	scale = Vector2(0.5, 0.5)
+	position = Vector2(0, 0.5)
 	z_index = 1
 	$CollisionShape2D.disabled = true
 
@@ -56,8 +56,9 @@ func visual_colission_reset_to_world():
 
 # Used for item is held by the player
 func visual_colission_held():
-	position = Vector2(0,-16) # draw in front of the player sprite
-	scale = Vector2(1,1)
+	position = Vector2(0, -21)
+	scale = Vector2(1, 1)
+	z_index = 0
 	$CollisionShape2D.disabled = true
 	
 func is_contaminated():

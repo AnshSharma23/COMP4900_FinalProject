@@ -1,10 +1,49 @@
 [gd_scene format=3 uid="uid://clse120mcd50h"]
 
 [ext_resource type="Script" uid="uid://b68b1k3vtwnuc" path="res://Scripts/FriendlyChefs/FriendlyChefController.gd" id="1_gnr8f"]
-[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/chef_player.png" id="2_gnr8f"]
+[ext_resource type="Texture2D" uid="uid://c6ef8ijkwtd7x" path="res://assets/player_chef_up.png" id="2_gnr8f"]
+[ext_resource type="Texture2D" uid="uid://3fv88isrknep" path="res://assets/player_chef_up_right.png" id="3_0jalb"]
+[ext_resource type="Texture2D" uid="uid://botdb513dxcca" path="res://assets/player_chef_right.png" id="4_htxyn"]
+[ext_resource type="Texture2D" uid="uid://b2eluwftqlhae" path="res://assets/player_chef_down_right.png" id="5_ril68"]
+[ext_resource type="Texture2D" uid="uid://bt42d0r854dgk" path="res://assets/player_chef_down.png" id="6_45xnh"]
+[ext_resource type="Texture2D" uid="uid://mm3bdq16pgnh" path="res://assets/player_chef_down_left.png" id="7_c4wxp"]
+[ext_resource type="Texture2D" uid="uid://60wwjmxu00nu" path="res://assets/player_chef_left.png" id="8_vvjnh"]
+[ext_resource type="Texture2D" uid="uid://b847qvlb2qaak" path="res://assets/player_chef_up_left.png" id="9_ex2ok"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w3kou"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gnr8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0jalb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_htxyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ril68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_45xnh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_c4wxp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vvjnh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ex2ok")
+}],
+"loop": 1,
+"name": &"sprite_orientation",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sgmg2"]
-radius = 13.0
+radius = 11.0
 
 [node name="FriendlyChef" type="CharacterBody2D" unique_id=1295968880]
 collision_mask = 9
@@ -12,19 +51,21 @@ motion_mode = 1
 script = ExtResource("1_gnr8f")
 speed = 150.0
 
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=83707648]
+modulate = Color(0.7764706, 1, 0.7529412, 1)
+position = Vector2(-5.9604645e-08, -7)
+scale = Vector2(0.44, 0.44)
+sprite_frames = SubResource("SpriteFrames_w3kou")
+animation = &"sprite_orientation"
+frame = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508457587]
+shape = SubResource("CircleShape2D_sgmg2")
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=805189032]
 path_desired_distance = 8.0
 target_desired_distance = 6.0
 avoidance_enabled = true
 radius = 12.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508457587]
-shape = SubResource("CircleShape2D_sgmg2")
-
-[node name="AnimatedSprite2D" type="Sprite2D" parent="." unique_id=591672605]
-modulate = Color(0.50220066, 0.7458352, 0.39513278, 1)
-position = Vector2(-5.9604645e-08, 8.940697e-08)
-scale = Vector2(0.042, 0.042)
-texture = ExtResource("2_gnr8f")
 
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

@@ -2,7 +2,9 @@ extends Node2D
 
 # For interfacing with the main menu
 const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
+
 @export var player_count: int = 2
+@export var is_tutorial: bool = false
 
 @onready var ui: Node2D = $UserInterface
 @onready var floor_tiles: TileMapLayer = $KitchenMap/FloorTiles
@@ -38,6 +40,10 @@ const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
 @export var rating_failure = 1.0
 
 const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
+const TUTORIAL_MANAGER_SCRIPT := preload("res://Scripts/tutorial_manager.gd")
+
+var tutorial_manager: Node = null
+var _tutorial_dish: BowlPlate = null
 
 # Signals
 signal orders_updated(has_active_orders)
@@ -47,17 +53,23 @@ signal feedback_updated(rating_value)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	if player_count == 1 and has_node("Player2"):
+
+	# determine whether to spawn Player2 or not	
+	if (player_count == 1 or is_tutorial) and has_node("Player2"):
 		var p2 := $Player2
 		remove_child(p2)
 		p2.queue_free()
 
-	# makes the game pausable
+	# makes the game pausable, not implemented yet
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
-	if $GameMusic.stream is AudioStreamMP3:
-		($GameMusic.stream as AudioStreamMP3).loop = true
+	# play the correct music based on if the tutorial was launched
+	var active_music: AudioStreamPlayer = $TutorialMusic if is_tutorial else $GameMusic
+	$GameMusic.stop()		# jic autoplay gets selected on again
+	$TutorialMusic.stop()
+	if active_music.stream is AudioStreamMP3:
+		(active_music.stream as AudioStreamMP3).loop = true
+	active_music.play()
 
 	# signal connections for the UI
 	money_updated.connect(ui._on_money_updated)
@@ -65,38 +77,52 @@ func _ready() -> void:
 	rating_updated.connect(ui._on_rating_updated)
 	feedback_updated.connect(ui._on_feedback_updated)
 	
+	# general ui setup
+	if is_tutorial:
+		quota = 100
 	ui.total_amount = quota
+	ui.tutorial_canvas.visible = is_tutorial
+	ui.tutorial_vignette.visible = is_tutorial
 
-	# helper for tilemap setup
+	# if specified, enforce tutorial conditions
+	if is_tutorial:
+		$GameTimer.stop()
+		ui.set_time_text("No Time Limit (Tutorial)")
+		$OrderManager.enable_tutorial_mode()
+		if has_node("FriendlyChef"):
+			$FriendlyChef.set_tutorial_hidden(true)
+		_prepare_tutorial_plates()
+
+	# helper for tilemap setup (navigation, station init, placing items)
 	_initialize_kitchen_map()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+
+	# order manager calls
 	money_earned = $OrderManager.current_money
 	current_rating = $OrderManager.current_rating
 	all_feedback = $OrderManager.mistake_history
-	
-	#if not all_feedback.is_empty():
-		#feedback_updated.emit(all_feedback)
-	
 	rating_updated.emit(current_rating)
-	if current_rating < rating_failure and !gameOver:
-		$GameTimer.stop()
-	
-	if !gameOver:
-		ui._on_time_updated($GameTimer.time_left)
-	if !gameOver and ($GameTimer.is_stopped() || $GameTimer.time_left<=0):
-		gameOver = true
-		var mistake_count := _get_mistake_count()
-		if current_rating < rating_failure:
-			ui.OnGameEnd(false, "Rating Too Low,\n Ensure Food Is To Eat Safe Next Time!", mistake_count)
-		elif money_earned < quota:
-			ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
-		elif money_earned >= quota:
-			ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
-		
 
+	# only handle game over conditions if we're not in the tutorial
+	if not is_tutorial:
+		if current_rating < rating_failure and !gameOver:
+			$GameTimer.stop()
+		
+		if !gameOver:
+			ui._on_time_updated($GameTimer.time_left)
+		if !gameOver and ($GameTimer.is_stopped() || $GameTimer.time_left<=0):
+			gameOver = true
+			var mistake_count := _get_mistake_count()
+			if current_rating < rating_failure:
+				ui.OnGameEnd(false, "Rating Too Low,\n Ensure Food Is To Eat Safe Next Time!", mistake_count)
+			elif money_earned < quota:
+				ui.OnGameEnd(false, "Gotta Earn More Money!", mistake_count)
+			elif money_earned >= quota:
+				ui.OnGameEnd(true, "Successful Work Day Chef!", mistake_count)
+		
 
 func _get_mistake_count() -> int:
 	var count := 0
@@ -151,6 +177,25 @@ func _initialize_kitchen_map() -> void:
 	$FChefNavigationRegion.bake_navigation_polygon()
 
 	_place_starting_items(countertops_by_cell)
+
+	# invoke the tutorial manager if necessary
+	if is_tutorial:
+		tutorial_manager = TUTORIAL_MANAGER_SCRIPT.new()
+		tutorial_manager.name = "TutorialManager"
+		add_child(tutorial_manager)
+		tutorial_manager.setup($Player, _tutorial_dish, ui, $OrderManager, $FriendlyChef, station_manager)
+
+
+# Keeps only BowlPlate3 on the map during the tutorial
+func _prepare_tutorial_plates() -> void:
+	if starting_items == null:
+		return
+	for plate_name in ["BowlPlate1", "BowlPlate2"]:
+		var plate := starting_items.get_node_or_null(plate_name)
+		if plate != null:
+			starting_items.remove_child(plate)
+			plate.queue_free()
+	_tutorial_dish = starting_items.get_node_or_null("BowlPlate3") as BowlPlate
 
 
 # Places every item under the StartingItems node onto the countertop at its tile cell

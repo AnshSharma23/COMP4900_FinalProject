@@ -2,17 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://c20ssckmsmb51" path="res://Scenes/player.tscn" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://d4hb5qfi5fgyy" path="res://Scripts/main_game.gd" id="1_ykeeq"]
-[ext_resource type="PackedScene" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
+[ext_resource type="PackedScene" uid="uid://clse120mcd50h" path="res://Scenes/FriendlyChefs/FriendlyChef.tscn" id="2_ry2jr"]
 [ext_resource type="AudioStream" uid="uid://fuwxhgsyy44r" path="res://assets/music-sfx/game_music_SunshineSamba.mp3" id="2_sgmg2"]
 [ext_resource type="PackedScene" uid="uid://dahod5fjl48ut" path="res://Scenes/user_interface.tscn" id="2_yx7mw"]
 [ext_resource type="Script" uid="uid://c0gp8cgkfqwec" path="res://Scripts/camera_controller.gd" id="3_jbexl"]
+[ext_resource type="AudioStream" uid="uid://33qvll2sfki3" path="res://assets/music-sfx/tutorial_music.mp3" id="3_nkab7"]
 [ext_resource type="PackedScene" uid="uid://djk72xphjwxl3" path="res://Scenes/food.tscn" id="6_2pltu"]
 [ext_resource type="Texture2D" uid="uid://bf06tmqeiqw10" path="res://assets/tilemaps/floor_tilemap.png" id="6_ns551"]
 [ext_resource type="Texture2D" uid="uid://bhs1hmfmio5q1" path="res://assets/tilemaps/wall_tilemap.png" id="7_0bxlt"]
 [ext_resource type="PackedScene" uid="uid://bosohvmb521qk" path="res://Scenes/bowl_plate.tscn" id="7_f52ns"]
 [ext_resource type="PackedScene" uid="uid://jw8wcgi6krha" path="res://Scenes/cutting_board.tscn" id="8_l5ukw"]
 [ext_resource type="PackedScene" uid="uid://ie24ni7u5ot" path="res://Scenes/stove.tscn" id="9_4srsv"]
-[ext_resource type="PackedScene" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
+[ext_resource type="PackedScene" uid="uid://hv8beo17jycu" path="res://Scenes/Countertops/submission_countertop.tscn" id="9_jbexl"]
 [ext_resource type="PackedScene" uid="uid://5l6boy2hro8u" path="res://Scenes/trash.tscn" id="10_mf81u"]
 [ext_resource type="PackedScene" uid="uid://d0mp41otyxh5w" path="res://Scenes/sink.tscn" id="11_an1vu"]
 [ext_resource type="Texture2D" uid="uid://flvqliw2kjok" path="res://assets/chicken_raw_whole.png" id="12_jgkyn"]
@@ -24,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://c7063ft78uokw" path="res://assets/pork_raw_whole.png" id="19_58qbg"]
 [ext_resource type="Script" uid="uid://dapnnyhowatnn" path="res://Scripts/Managers/StationManager.gd" id="19_hm1wn"]
 [ext_resource type="Script" uid="uid://dbaq6fwe8sw0x" path="res://Scripts/FriendlyChefs/IdleSpot.gd" id="21_qnvbm"]
-[ext_resource type="Script" uid="uid://d302hdxi6vjrm" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
+[ext_resource type="Script" uid="uid://talolwwiiy0i" path="res://Scripts/floor_tiles.gd" id="22_flr01"]
 [ext_resource type="Texture2D" uid="uid://bsgnhe1vial4i" path="res://assets/carrot_whole.png" id="23_gnsnf"]
 [ext_resource type="Texture2D" uid="uid://f0dbrex7mg3d" path="res://assets/cucumber_whole.png" id="24_3bgrf"]
 [ext_resource type="Texture2D" uid="uid://kp4yp07x77q3" path="res://assets/tomato_whole.png" id="26_vt8ts"]
@@ -236,6 +237,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1791373978]
 process_mode = 1
+y_sort_enabled = true
 script = ExtResource("1_ykeeq")
 
 [node name="GameTimer" type="Timer" parent="." unique_id=1968317267]
@@ -246,7 +248,11 @@ autostart = true
 [node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=1501423716]
 stream = ExtResource("2_sgmg2")
 volume_db = -4.0
-autoplay = true
+
+[node name="TutorialMusic" type="AudioStreamPlayer" parent="." unique_id=1725420800]
+stream = ExtResource("3_nkab7")
+volume_db = -5.5
+pitch_scale = 1.05
 
 [node name="UserInterface" parent="." unique_id=459023877 instance=ExtResource("2_yx7mw")]
 
@@ -266,13 +272,11 @@ speed = 200.0
 [node name="Player" parent="." unique_id=1811233065 instance=ExtResource("1_1oj5k")]
 z_index = 5
 position = Vector2(832, 396)
-rotation = -1.5707964
 collision_mask = 9
 
 [node name="Player2" parent="." unique_id=1902941362 instance=ExtResource("1_1oj5k")]
 z_index = 5
 position = Vector2(808, 370)
-rotation = -1.5707964
 collision_mask = 9
 playerNum = 2
 
@@ -300,7 +304,7 @@ tile_set = SubResource("TileSet_gnsnf")
 [node name="StartingItems" type="Node2D" parent="." unique_id=356123399]
 
 [node name="CuttingBoard1" parent="StartingItems" unique_id=2130555219 instance=ExtResource("8_l5ukw")]
-position = Vector2(496, 560)
+position = Vector2(464, 560)
 
 [node name="CuttingBoard2" parent="StartingItems" unique_id=1263242210 instance=ExtResource("8_l5ukw")]
 position = Vector2(624, 464)
@@ -312,10 +316,6 @@ type = 3
 
 [node name="CuttingBoard4" parent="StartingItems" unique_id=122619171 instance=ExtResource("8_l5ukw")]
 position = Vector2(368, 560)
-type = 1
-
-[node name="CuttingBoard5" parent="StartingItems" unique_id=596314365 instance=ExtResource("8_l5ukw")]
-position = Vector2(464, 656)
 type = 1
 
 [node name="BowlPlate1" parent="StartingItems" unique_id=1539697765 instance=ExtResource("7_f52ns")]

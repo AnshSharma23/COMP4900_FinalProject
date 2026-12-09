@@ -7,6 +7,7 @@ var ownedBy = null
 var usedBy = null
 
 func _ready() -> void:
+	add_to_group("cutting_boards")
 	initialize_type()
 	super._ready()
 

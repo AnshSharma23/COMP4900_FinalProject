@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6ef8ijkwtd7x"
-path="res://.godot/imported/chef_player.png-199e1132c64b4a087303fe5ed6117c56.ctex"
+path="res://.godot/imported/player_chef_up.png-587bc970bb78cd7af9f8344f26df2ea2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/chef_player.png"
-dest_files=["res://.godot/imported/chef_player.png-199e1132c64b4a087303fe5ed6117c56.ctex"]
+source_file="res://assets/player_chef_up.png"
+dest_files=["res://.godot/imported/player_chef_up.png-587bc970bb78cd7af9f8344f26df2ea2.ctex"]
 
 [params]
 

@@ -8,7 +8,7 @@ func _ready() -> void:
 	pass
 
 # boilerplate
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 # Reset knife sharpness to max

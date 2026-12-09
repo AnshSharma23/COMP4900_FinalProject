@@ -168,8 +168,8 @@ func check_CaesarSalad() -> bool:
 			else:
 				meal_type = Meal.RUINED;
 		
-			if meal_type == Meal.CaesarSalad && !((f.item == Food.Item.Lettuce) || (f.item == Food.Item.Chicken) || (f.item == Food.Item.Cheese)):
-				meal_type = Meal.RUINED;
+		if meal_type == Meal.CaesarSalad && !((f.item == Food.Item.Lettuce) || (f.item == Food.Item.Chicken) || (f.item == Food.Item.Cheese)):
+			meal_type = Meal.RUINED;
 		
 			
 	if cut_lettuce && cut_chicken && cut_cheese && meal_type == Meal.CaesarSalad:

@@ -7,6 +7,7 @@ const pasta_time = 220.0
 var order:BowlPlate.Meal
 var ingredients = []
 var ingredients_strings = []
+var starting_order: BowlPlate.Meal = BowlPlate.Meal.NONE	# added for tutorial purposes
 
 @onready var ui_title = $UI/MealTitle
 @onready var ui_time = $UI/TimeMeasure
@@ -16,7 +17,6 @@ var ingredients_strings = []
 @onready var ui_ing4 = $UI/ING4
 @onready var ui_ing5 = $UI/ING5
 @onready var ui_gain = $UI/Gain
-
 @onready var timer:Timer = $Timer
 
 const cooked_cut_chicken = preload("res://assets/chicken_cooked_cut.png")
@@ -30,8 +30,6 @@ const whole_bread = preload("res://assets/bread_whole.png")
 const cooked_pasta = preload("res://assets/pasta_cooked.png")
 const cut_cheese = preload("res://assets/cheese_cut.png")
 
-
-
 var order_type = "None"
 
 var gain = 0
@@ -41,14 +39,16 @@ var expired = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var nGenerator = RandomNumberGenerator.new()
-	order = BowlPlate.Meal.NONE
-	
-	while order == BowlPlate.Meal.NONE || order == BowlPlate.Meal.RUINED:
-		var n = (nGenerator.randi() % 3)
-		if  n == 0:
-			order  = BowlPlate.Meal.CaesarSalad
-			
+
+	if starting_order != BowlPlate.Meal.NONE and starting_order != BowlPlate.Meal.RUINED:
+		order = starting_order
+	else:
+		var meals := [BowlPlate.Meal.CaesarSalad, BowlPlate.Meal.BanhMi, BowlPlate.Meal.Pasta]
+		order = meals.pick_random()
+
+	# switch case refactor so this works with starting_order, actual logic is identical
+	match order:
+		BowlPlate.Meal.CaesarSalad:
 			var CookedChicken = Food.Item.Chicken
 			var Lettuce = Food.Item.Lettuce
 			var Cheese = Food.Item.Cheese
@@ -78,13 +78,12 @@ func _ready() -> void:
 			
 			ui_ing5.visible = false
 			
-			
 			timer.wait_time = caesar_salad_time
 			timer.start()
-			
-		elif n == 1:
-			order  = BowlPlate.Meal.BanhMi
-			
+
+			print("Ceasar Salad Order Added.")
+
+		BowlPlate.Meal.BanhMi:
 			var CookedPork = Food.Item.Pork
 			var Carrot = Food.Item.Carrot
 			var Cucumber = Food.Item.Cucumber
@@ -104,7 +103,6 @@ func _ready() -> void:
 			
 			gain = 50
 			
-			
 			ui_ing1.texture = whole_bread
 			ui_ing1.visible = true
 			
@@ -119,13 +117,12 @@ func _ready() -> void:
 			
 			ui_ing5.visible = false
 			
-			
 			timer.wait_time = banh_mi_time
 			timer.start()
-			
-		elif n == 2:
-			order  = BowlPlate.Meal.Pasta
-			
+
+			print("Banh Mi Order Added.")
+
+		BowlPlate.Meal.Pasta:
 			var CookedPasta = Food.Item.Pasta
 			var Tomato = Food.Item.Tomato
 			
@@ -139,13 +136,12 @@ func _ready() -> void:
 			
 			gain = 45
 			
-			
 			ui_ing1.texture = cooked_pasta
 			ui_ing1.visible = true
-			
+
 			ui_ing2.texture = whole_tomato
 			ui_ing2.visible = true
-			
+
 			ui_ing3.visible = false
 			
 			ui_ing4.visible = false
@@ -154,14 +150,15 @@ func _ready() -> void:
 			
 			timer.wait_time = pasta_time
 			timer.start()
-		ui_title.text = order_type
 
+			print("Pasta Order Added.")
+			
+	ui_title.text = order_type
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_interface_time_bar()
 	ui_gain.text = "+ $"+str(get_gain())+ "  x"+str(tip)+" TIP"
-	pass 
 
 func get_gain() -> int:
 	if timer.time_left > (timer.wait_time*4)/5:
@@ -176,17 +173,17 @@ func get_gain() -> int:
 		tip = 1
 	return gain * tip;
 
-func get_effecieny() -> float:
+func get_efficiency() -> float:
 	if timer.time_left >= (timer.wait_time*4)/5:
 		return 5.00
 	elif timer.time_left >= (timer.wait_time*3)/5:
-		return 4.00
+		return 4.50
 	elif timer.time_left >= (timer.wait_time*2)/5:
-		return 3.00
+		return 4.00
 	elif timer.time_left >= (timer.wait_time*1)/5:
-		return 2.00
+		return 3.50
 	else:
-		return 1.00
+		return 3.00
 
 func update_interface_time_bar():
 	if order == BowlPlate.Meal.CaesarSalad:
