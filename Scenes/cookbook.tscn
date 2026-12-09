@@ -104,7 +104,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Cover" type="Node2D" parent="Cookbook" unique_id=1400550619]
-visible = false
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/Cover" unique_id=531375501]
 texture_filter = 1
@@ -689,6 +688,7 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="PlayerIndicators" type="Node2D" parent="Cookbook" unique_id=563204036]
+visible = false
 
 [node name="Title" type="RichTextLabel" parent="Cookbook/PlayerIndicators" unique_id=1816122024]
 texture_filter = 1

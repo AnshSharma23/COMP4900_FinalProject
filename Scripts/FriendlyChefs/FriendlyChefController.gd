@@ -1,6 +1,6 @@
 class_name FriendlyChef extends Chef
 
-signal ingredient_assigned(ing: Food.Item)
+signal ingredient_assigned(ing: Food.Item, assigned_by_player: int)
 
 enum ChefTask {Idle, Ingredient, Cleaning}
 enum TaskStep {Fetch, Chop, Wash, Cook, Plate, Trash, Clean, Wait, Idle}
@@ -9,6 +9,9 @@ const TIMEOUT := false
 
 @export var speed: float
 @export var commands_enabled: bool = true
+var _last_input_player: int = 1
+var _saved_collision_layer: int = -1
+var _saved_collision_mask: int = -1
 
 @onready var agent: NavigationAgent2D = $NavigationAgent2D
 
@@ -38,20 +41,68 @@ func _ready():
 	if manager == null:
 		manager = get_tree().get_first_node_in_group("station_manager") as StationManager
 	super._ready()
+
+
+# Hides/disables or reveals/enables the assistant chef for the tutorial
+func set_tutorial_hidden(is_hidden: bool, avoid_position: Vector2 = Vector2.INF) -> void:
+	if _saved_collision_layer < 0:
+		_saved_collision_layer = collision_layer
+		_saved_collision_mask = collision_mask
+
+	var col_shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if is_hidden:
+		visible = false
+		commands_enabled = false
+		moving = false
+		velocity = Vector2.ZERO
+		collision_layer = 0
+		collision_mask = 0
+		if col_shape != null:
+			col_shape.disabled = true
+		if agent != null:
+			agent.avoidance_enabled = false
+		set_physics_process(false)
+	else:
+		if avoid_position != Vector2.INF and global_position.distance_to(avoid_position) < 36.0 and manager != null and not manager.idles.is_empty():
+			var farthest_spot: Node2D = null
+			var max_dist := -1.0
+			for spot in manager.idles:
+				if is_instance_valid(spot) and spot is Node2D:
+					var spot_node := spot as Node2D
+					var d := spot_node.global_position.distance_to(avoid_position)
+					if d > max_dist:
+						max_dist = d
+						farthest_spot = spot_node
+			if farthest_spot != null:
+				global_position = farthest_spot.global_position
+		visible = true
+		collision_layer = _saved_collision_layer
+		collision_mask = _saved_collision_mask
+		if col_shape != null:
+			col_shape.disabled = false
+		set_physics_process(true)
+		commands_enabled = true
 	
+func _input(event: InputEvent) -> void:
+	if (event.is_action_pressed("Friendly_Cheese")
+		or event.is_action_pressed("Friendly_Chicken")
+		or event.is_action_pressed("Friendly_Lettuce")):
+		var is_joypad := event is InputEventJoypadButton or event is InputEventJoypadMotion
+		_last_input_player = 2 if is_joypad else 1
+
 ## TEMP
 func _process(_delta: float) -> void:
 	if not commands_enabled:
 		return
 	if Input.is_action_just_pressed("Friendly_Cheese"):
 		print("cheese time")
-		AssignIngredient(Food.Item.Cheese)
+		AssignIngredient(Food.Item.Cheese, _last_input_player)
 	elif Input.is_action_just_pressed("Friendly_Chicken"):
 		print("chicken time")
-		AssignIngredient(Food.Item.Chicken)
+		AssignIngredient(Food.Item.Chicken, _last_input_player)
 	elif Input.is_action_just_pressed("Friendly_Lettuce"):
 		print("lettuce time")
-		AssignIngredient(Food.Item.Lettuce)
+		AssignIngredient(Food.Item.Lettuce, _last_input_player)
 
 func SetRole(role: ChefTask):
 	if task != ChefTask.Idle:
@@ -72,20 +123,27 @@ func is_assigned_ingredient(ing: Food.Item) -> bool:
 		return newTask == ChefTask.Ingredient and newIngredient == ing
 	return task == ChefTask.Ingredient and ingredient == ing
 
-func AssignIngredient(ing: Food.Item):
+func _has_player_two() -> bool:
+	for p in get_tree().get_nodes_in_group("player"):
+		if p is Chef_Player and p.playerNum == 2:
+			return true
+	return false
+
+func AssignIngredient(ing: Food.Item, assigned_by_player: int = 1):
 	if is_assigned_ingredient(ing): 	# don't rebuild task list for the same ingredient
 		return
+	var target_player := 1 if (assigned_by_player == 2 and not _has_player_two()) else assigned_by_player
 	if task != ChefTask.Idle:
 		reset = true
 		newTask = ChefTask.Ingredient
 		newIngredient = ing
 		abandon = true
-		ingredient_assigned.emit(ing)
+		ingredient_assigned.emit(ing, target_player)
 		return
 	task = ChefTask.Ingredient
 	ingredient = ing
 	BuildTaskList()
-	ingredient_assigned.emit(ing)
+	ingredient_assigned.emit(ing, target_player)
 	
 func BuildTaskList():
 	print("building task list")

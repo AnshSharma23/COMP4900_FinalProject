@@ -1,5 +1,7 @@
 extends Node2D
 
+signal order_fulfilled(meal_type: BowlPlate.Meal, was_safe: bool)
+
 const MAX_ACTIVE_ORDERS := 4
 const MAX_ORDERS_COOLDOWN := 10.0
 const STARTING_ORDER_MEAL: BowlPlate.Meal = BowlPlate.Meal.CaesarSalad	# Set to `BowlPlate.Meal.NONE` to make this random again
@@ -14,6 +16,7 @@ var mistake_history = []
 var order_scene = preload("res://Scenes/order.tscn")
 var tutorial_mode: bool = false
 var tutorial_orders_spawned: int = 0
+var tutorial_orders_fulfilled: int = 0
 
 @export var orderUI: GridContainer
 
@@ -86,7 +89,8 @@ func check_order_submission(given_meal:BowlPlate):
 			var meal_order = o as Order
 					
 			if !meal_order.check_expired() && given_meal.completed && given_meal.meal_type == meal_order.order:
-				if given_meal.check_safe_to_eat_meal():
+				var was_safe := given_meal.check_safe_to_eat_meal()
+				if was_safe:
 					current_money += meal_order.get_gain()
 					reviews.append(meal_order.get_efficiency())
 					$GoodOrderSFX.play()
@@ -121,16 +125,18 @@ func check_order_submission(given_meal:BowlPlate):
 					mistake_history.append(recent_order_submission_mistakes)
 					$BadOrderSFX.play()
 					
+				var fulfilled_meal: BowlPlate.Meal = meal_order.order
 				current_rating = calculate_reviews()
 				given_meal.clear_plate()
 				var was_at_max := active_orders.size() >= MAX_ACTIVE_ORDERS
 				active_orders.erase(o)
 				if tutorial_mode:
-					_spawn_tutorial_order()
+					tutorial_orders_fulfilled += 1
 				else:
 					_start_cooldown_if_was_full(was_at_max)
 				o.queue_free()
 				meal_found = true
+				order_fulfilled.emit(fulfilled_meal, was_safe)
 				break
 	
 	if !meal_found:
@@ -162,12 +168,12 @@ func calculate_reviews()->float:
 func enable_tutorial_mode() -> void:
 	tutorial_mode = true
 	tutorial_orders_spawned = 0
+	tutorial_orders_fulfilled = 0
 	$OrderTimer.stop()
-	_spawn_tutorial_order()
 
 
 # Send out Caesar Salad orders, limited to a max of TUTORIAL_TOTAL_ORDERS = 2
-func _spawn_tutorial_order() -> void:
+func spawn_tutorial_order() -> void:
 	if tutorial_orders_spawned >= TUTORIAL_TOTAL_ORDERS:
 		return
 	var order = order_scene.instantiate()

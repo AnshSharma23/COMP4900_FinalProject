@@ -40,6 +40,10 @@ const MAIN_MENU_SCENE := "res://Scenes/main_menu.tscn"
 @export var rating_failure = 1.0
 
 const FOOD_SPAWNER_SCENE := preload("res://Scenes/food_spawner.tscn")
+const TUTORIAL_MANAGER_SCRIPT := preload("res://Scripts/tutorial_manager.gd")
+
+var tutorial_manager: Node = null
+var _tutorial_dish: BowlPlate = null
 
 # Signals
 signal orders_updated(has_active_orders)
@@ -51,7 +55,7 @@ signal feedback_updated(rating_value)
 func _ready() -> void:
 
 	# determine whether to spawn Player2 or not	
-	if player_count == 1 and has_node("Player2"):
+	if (player_count == 1 or is_tutorial) and has_node("Player2"):
 		var p2 := $Player2
 		remove_child(p2)
 		p2.queue_free()
@@ -74,6 +78,8 @@ func _ready() -> void:
 	feedback_updated.connect(ui._on_feedback_updated)
 	
 	# general ui setup
+	if is_tutorial:
+		quota = 100
 	ui.total_amount = quota
 	ui.tutorial_canvas.visible = is_tutorial
 	ui.tutorial_vignette.visible = is_tutorial
@@ -81,9 +87,11 @@ func _ready() -> void:
 	# if specified, enforce tutorial conditions
 	if is_tutorial:
 		$GameTimer.stop()
-		ui.set_time_text("No Time Limit for the Tutorial.")
+		ui.set_time_text("No Time Limit (Tutorial)")
 		$OrderManager.enable_tutorial_mode()
-		$FriendlyChef.commands_enabled = false
+		if has_node("FriendlyChef"):
+			$FriendlyChef.set_tutorial_hidden(true)
+		_prepare_tutorial_plates()
 
 	# helper for tilemap setup (navigation, station init, placing items)
 	_initialize_kitchen_map()
@@ -169,6 +177,25 @@ func _initialize_kitchen_map() -> void:
 	$FChefNavigationRegion.bake_navigation_polygon()
 
 	_place_starting_items(countertops_by_cell)
+
+	# invoke the tutorial manager if necessary
+	if is_tutorial:
+		tutorial_manager = TUTORIAL_MANAGER_SCRIPT.new()
+		tutorial_manager.name = "TutorialManager"
+		add_child(tutorial_manager)
+		tutorial_manager.setup($Player, _tutorial_dish, ui, $OrderManager, $FriendlyChef, station_manager)
+
+
+# Keeps only BowlPlate3 on the map during the tutorial
+func _prepare_tutorial_plates() -> void:
+	if starting_items == null:
+		return
+	for plate_name in ["BowlPlate1", "BowlPlate2"]:
+		var plate := starting_items.get_node_or_null(plate_name)
+		if plate != null:
+			starting_items.remove_child(plate)
+			plate.queue_free()
+	_tutorial_dish = starting_items.get_node_or_null("BowlPlate3") as BowlPlate
 
 
 # Places every item under the StartingItems node onto the countertop at its tile cell

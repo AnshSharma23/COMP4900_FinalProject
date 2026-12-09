@@ -11,6 +11,8 @@ const WASH_ITEM_TIME := 0.7
 const WASH_HANDS_TIME := 0.6
 const AI_CHEF_FEEDBACK_TIME := 1.8
 
+signal surface_disinfected(target: Node2D)
+
 var UI
 
 var sharpness := 1.0
@@ -95,7 +97,8 @@ func _process(delta):
 		var pd_container = (target is ContainerHolder and target.held_item.size() >= 1)
 		var pd_trashcan = (target is TrashCan and held_node != null and held_node is Food)
 		var pd_dropoff = (target is Countertop and target.held_item.size() <=0 and held_node != null)
-		if pd_moveableobject or pd_foodspawner or pd_container or pd_trashcan or pd_dropoff:
+		var pd_sink = (target is Sink and target.held_item.size() < target.capacity and held_node is usable_object and held_node.washable)
+		if pd_moveableobject or pd_foodspawner or pd_container or pd_trashcan or pd_dropoff or pd_sink:
 			text_pickdrop.visible = true
 		else:
 			text_pickdrop.visible = false
@@ -182,6 +185,7 @@ func _process(delta):
 				):
 				target.held_item[0].container_disinfect()
 			(held_node as SprayBottle)._play_spray_sfx()
+			surface_disinfected.emit(target)
 		elif target is FirstAid and held_node == null and bleeding:
 			target.heal(self)
 			_start_action(HEAL_TIME, "Bandaging...")
@@ -205,6 +209,7 @@ func _process(delta):
 				target.wash_dish()
 				target.container_wash()
 				target.wash_hands(self)
+				wash_player_hands_clean()
 				_start_action(WASH_ITEM_TIME, "Washing Dish...")
 		elif target is Stove:
 			if target.held_item.size() > 0:
@@ -420,7 +425,9 @@ func _connect_friendly_chefs() -> void:
 			chef.ingredient_assigned.connect(_on_friendly_chef_assigned)
 
 # Interfaces with the helper below, signalled by FriendlyChef
-func _on_friendly_chef_assigned(ing: Food.Item) -> void:
+func _on_friendly_chef_assigned(ing: Food.Item, assigned_by_player: int) -> void:
+	if playerNum != assigned_by_player:
+		return
 	match ing:
 		Food.Item.Lettuce:
 			_show_action_feedback("AI Chef assigned to Lettuce.")
